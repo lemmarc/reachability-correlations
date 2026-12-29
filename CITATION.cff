@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite each work by its own edition. Cite the repository version separately when using its software."
+title: "Sign changes and stationary points of reachability covariance in random orientations — software"
+authors:
+  - name: "Lemmarc"
+type: software
+version: "1.0.0"
+repository-code: "https://github.com/lemmarc/reachability-correlations"
+license: "Apache-2.0"
+keywords:
+  - "random-graphs"
+  - "graph-theory"
+  - "probability"
+  - "combinatorics"
+  - "computer-assisted-proof"
+  - "ai-assisted-research"
+  - "reproducible-research"
+references:
+  - type: unpublished
+    title: "Sign changes and stationary points of reachability covariance in random orientations"
+    version: "1.0.0"
+    authors:
+      - name: "Lemmarc"
+    year: 2026
+    notes: "Preprint, version 1.0.0 — December 29, 2026"
