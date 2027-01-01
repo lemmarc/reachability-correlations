@@ -1,0 +1,5 @@
+negative strict lower checks .4861987
+positive strict lower checks .372074662
+ordinary strict lower checks .8788 1.2405 9.3050 50.5010 1.1552 21.3296
+lower strict lower checks -18.322
+tail strict lower checks 20.2186 -7.0651

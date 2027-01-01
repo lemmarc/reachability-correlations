@@ -1,0 +1,5 @@
+OK distinct marks
+OK add one vertex
+OK ordinary difference
+OK combined coefficient
+OK leading slope

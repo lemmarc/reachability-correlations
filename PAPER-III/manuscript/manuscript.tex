@@ -1,0 +1,2831 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Approximating Marked Reachability Across Critical Graph Orders},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\title{Approximating Marked Reachability\\Across Critical Graph Orders}
+\author{Lemmarc}
+\date{Version 1.0.0 --- January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+Can one approximate reachability probabilities across a band of graph orders without visiting each order? Orient each edge of $G(n,2c/n)$ independently and uniformly. We compute the probabilities that specified labels belong to a root strong component or lie in the union of directed walks between two terminals. Given $N=M^3$, a drift bound $C$, a precision $b$ and a mark bound $r$, we construct rational-coefficient polynomials for every mark count through $r$. They apply simultaneously to integers $N\le n\le2N$ with $n\ge\max(5033,r+2)$ and $1\le c\le3/2$ with $(c-1)n^{1/3}\le C$. Values admit relative error $2^{-b}$ and the first two density derivatives admit absolute errors $2^{-b}/n$ and $2^{-b}/n^{2/3}$. Deterministic bit cost is polynomial in $\log(2N)+C^3+b+r$. Deleting descendants under forward coverage controls how a signed fitting error propagates through the mark counts. Two fits per sample then suffice on the approximation branch. For absolute probability errors the degree bound at large orders is independent of the mark count. Polynomial approximation on integer intervals permits summing over forward sizes implicitly. The sufficient degrees are large and the construction gives no practical runtime guarantee.
+\end{abstract}
+\noindent\textit{Keywords.} Random orientations, reachability, polynomial approximation, bit complexity.
+
+
+\section{A band of finite experiments}
+
+A search from $a$ has reached $k$ labels. How many can send a message back? How many can serve as relays on a message to $b_0$? The tests that exposed the first set have already ruled out some return arcs. We ask for the chances that \emph{specified} labels pass these tests, averaged over the graph. Several marks give increasing weight to experiments with many possible relays.
+
+Here the order itself is succinct. A sum indexed by $k$ may be short to write and still take exponential time in the length of the order. We give one finite approximation for a whole band of orders, including two density responses.
+
+\subsection{What the algorithm receives and returns}
+Independently on each unordered pair of $n$ labelled vertices choose either orientation with probability $x$ each, and absence with probability $q=1-2x$. Thus we orient $G(n,2x)$ uniformly, with
+\[
+ x=c/n,\qquad y=1-x,\qquad \lambda=(c-1)n^{1/3}.
+\]
+The mean outdegree is $(1-1/n)c$. Reachability includes the starting vertex. Walks may repeat vertices and arcs. For arbitrary distinct $a,b_0,z_1,\ldots,z_r$ and $0\le j\le r$ define
+\begin{align*}
+ U_j&=\Pr(z_1,\ldots,z_j\text{ all belong to the strong component of }a),\\
+ W_j&=\Pr(a\leadsto b_0,\quad a\leadsto z_i\leadsto b_0\text{ for each }1\le i\le j).
+\end{align*}
+For $W_j$ the walks may differ. With just two directed branches $a\to z_i\to b_0$ for $i=1,2$, both marks qualify although no walk visits both. In $U_j$ there is no test on $b_0$. Write $L_m=W_0$ and $J=W_1$ whenever defined. Then $U_0=1$, and $F_n=J-L_m^2$ is the covariance of the indicators of $a\leadsto z_1$ and $z_1\leadsto b_0$.
+
+
+\begin{center}
+\begin{tabular}{@{}lp{.70\linewidth}@{}}
+\toprule
+Input & Binary integers $M,C\ge1$, $b\ge2$, $r\ge0$. Equivalently give the promised cube $N=M^3$ in place of $M$.\\
+Orders & Every integer $N\le n\le2N$, $n\ge\max(5033,r+2)$.\\
+Densities & Every real $1\le c\le3/2$ with $0\le\lambda\le C$.\\
+Coordinates & $s=n/N$ and $\mu=M(c-1)$.\\
+Output & One dense polynomial in $\mathbb Q[s,\mu]$ per event. Each coefficient is a signed binary numerator and a positive binary denominator.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No graph, label list, density or moment data are supplied. Exact substitution at rational points costs extra depending on their length. With primes denoting $c$ derivatives at fixed $n$, put
+\begin{equation}\label{eq:units}
+ \mathcal E(Y,P)=\max\big\{|Y-P|,\ n|Y'-MP_\mu|,\
+ n^{2/3}|Y''-M^2P_{\mu\mu}|\big\}.
+\end{equation}
+The last two units measure drift derivatives of the error multiplied by $n^{4/3}$. The value error is unscaled.
+
+\begin{theorem}[Simultaneous marked approximation]\label{thm:band}
+Set
+\[
+ d_N=\lceil\log_2(2N)\rceil,\qquad B=10+d_N+C^3+b,\qquad L=B+r .
+\]
+A deterministic algorithm produces all $2(r+1)$ polynomials in bit time polynomial in $L$, including writing the output. Simultaneously for every indicated order, density and event $Y$, its polynomial satisfies $\mathcal E(Y,P)\le2^{-b}$. If $N\ge51^3 B$ the degree in each variable is $O(B)$.
+\end{theorem}
+
+The degree for absolute precision is independent of the mark count on this branch. A large list increases the output length, but above a forward cutoff the entire marked event lies in a negligible tail. Below that cutoff the act of marking is a contraction, even for the errors of signed fits. We will see both statements at the level of individual rows.
+
+Only the order is charged logarithmically among the numerical parameters. The bound is polynomial in the \emph{values} of $C,b,r$. A large drift cap can therefore make it uninformative as a function of order. The lower order restriction is convenient for uniform estimates. We make no optimality claim for it.
+
+\begin{corollary}[Relative values]\label{cor:rel}
+Run the theorem at $b'=b+\max(3,r+1)d_N$. Then $\mathcal E\le2^{-b'}$ and $|Y-P|\le2^{-b}Y$ for each probability, still in polynomial time in the original $L$. The degree condition becomes $N\ge51^3 B'$ with $B'=B+b'-b$, and the bound there is $O(B')$.
+\end{corollary}
+\begin{proof}
+Prescribe the path $a,z_1,\ldots,z_j,b_0$ for $W_j$. For $U_j$ with $j\ge2$ return to $a$ instead. For $U_1$ use the triangle through $b_0$, since a two-cycle is impossible. These witnesses use distinct pairs, even at $j=n-2$. As $x\ge1/(2N)$, each probability is at least $2^{-\max(3,r+1)d_N}$. Now $B'+r=O(L^2)$. On the new large branch the cutoff $K$ in Section~\ref{sec:algorithm} exceeds $r+1$, so the large-mark shortcut never drops a requested probability.
+\end{proof}
+
+
+This adjustment matters. For fixed $C$, every probability here except $U_0$ is at most $L_m=O_C(n^{-2/3})$, by inclusion, symmetry and the forward moment bound in Appendix~\ref{app:tails}. At fixed $b$ an absolute guarantee on values alone would eventually permit returning zero for all of them.
+
+\begin{theorem}[Centered query]\label{thm:center}
+Omit $r$ and the marks from the input and impose only $n\ge5033$ within the band. With $L_0=10+d_N+C^3+b$, one polynomial achieves $\mathcal E(F_n,P)\le2^{-b}$ in polynomial bit time in $L_0$, with degree $O(L_0)$ per variable if $N\ge51^3 L_0$. To approximate also the value after multiplication by $n^{4/3}$ to the original tolerance, increase $b$ by $\lceil(4/3)\log_2(2N)\rceil$ and retest the branch.
+\end{theorem}
+
+There is no relative guarantee for a centered quantity or derivative that could vanish. We prove Theorem~\ref{thm:center} directly, retaining its degree threshold. Theorem~\ref{thm:bounded} separately bounds the number of internal sizes needed for one scaled covariance and two responses independently of $n$. Its proof can be skipped for the band results.
+
+\subsection{Where the information goes}
+
+Three reductions do different jobs.
+\begin{enumerate}
+\item \emph{Hidden sizes.} Given forward coverage on $k$ labels, the size $h$ of the root strong component or of the union of terminal walks has a complicated law. Its extension to $k$ labels uses the same column for either interpretation of $h$. Positive graph sums and analytic approximation in $h$ show that a short list of columns suffices to approximate the two unmarked totals. This step uses the unknown masses in a proof of existence.
+\item \emph{Observable rows.} The two totals are ordinary connected-graph coefficients. Fit them directly on the short list. The coefficients can be signed and need not resemble the true masses. Deleting descendants under coverage bounds what happens when one subsequently inserts a mark. The bound acts on the \emph{error in the totals} before marking. Iteration costs no factor exponential in the number of marks. To perform the fit, represent columns by polynomials on integer intervals in $k$ and sum their products exactly.
+\item \emph{Orders and density.} A fit at one density might vary erratically with density. We interpolate values and compare to a finite analytic sum made with the true weights. Cancellation between sampling without replacement and the density tilt controls growth in complex order. This gives uniform accuracy and permits differentiation of the output.
+\end{enumerate}
+The first step alone leaves inaccessible coefficients, the second alone gives samples, and the third alone would require an oracle. The lists of inner sizes, row samples and order samples have lengths polynomial in the budget. Shorter ranges may be used in full, even at a billion vertices.
+
+\paragraph{Why go beyond one ordinary sum?}
+The marginal needs only the sum of ordinary forward probabilities weighted by $(k-1)/(n-1)$. For a first walk mark, the exact formula \eqref{eq:one-mark} applied to the totals instead involves transforms of the covered strong size at many arguments. Our ordinary access result alone gives no short way to evaluate that array. Deletion lets us use those transforms to \emph{bound} a matrix without computing it. Root survival and the mean number of surviving nonroots reveal why the extension columns are eigenvectors of the rescaled deletion generator.
+
+\paragraph{Reading guide.}
+Sections~\ref{sec:reduction} and~\ref{sec:deletion} give the exact reduction and transfer. Sections~\ref{sec:algorithm}--\ref{sec:surrogate} construct the band answer. Appendix~\ref{app:ordinary} supplies the coefficient algorithm. On first reading one can take the simpler option in \eqref{eq:ordinary-bound} and omit its refinement and the local derivatives. Appendices~\ref{app:tails} and~\ref{app:bounded} use those stronger estimates to remove even a logarithmic order dependence from the support count for a single covariance. This requires allowing larger errors on small forward rows. It does not reduce the input length or give a common fit over the density interval.
+
+
+\subsection{Comparisons}
+
+The exact enumeration problem already has powerful tools. Alm, Janson and Linusson \cite[Sections 5--6, especially Lemma 5.3]{AJL} give the joint root in- and out-set recurrence. Taking the intersection and marking uniformly gives every $U_j$. Their successive path calculation covers $W_1$. The two-terminal marginal also has a classical complete-graph recurrence \cite[Appendix A]{Tanguy}. These comparisons concern the actual finite law. An explicit table by order or component size still has length polynomial in the numerical order. For a wider logical setting see the domain-size polynomial algorithm for undirected connectedness in \cite[Theorem~6]{Lifted}. For the same strict digraph law, Dovgal et al.\ \cite[Proposition~3.19 and Theorem~7.6]{Dovgal} treat global structure, including critical asymptotics for one complex component of prescribed excess. Here we ask about finite labelled membership. The subcritical covariance expansion of \cite[Theorem~1.1]{AJL14} is uniform away from one on the lower side. Its leading coefficient has a pole at one. Substitution into that expansion would not justify an estimate in our window. Sun \cite[Theorem~2.1]{Sun} treats ordinary component counts with uniformity on bounded drift ranges.
+
+For explicit networks, Feng, Fu and Guo \cite[Theorems 2 and 15]{Feng} give randomized relative approximation. Even the undirected result applies to $W_0$ by one-sided exploration. Its stated cost includes a term quadratic in vertex count and inverse quadratic in tolerance. Our restriction to a homogeneous law lets us exploit the probability law without supplying a network.
+
+An analogous distinction between approximation and access arises for graph polynomials. Patel and Regts \cite[Theorem~3.1]{Patel} compute low coefficients on bounded-degree graph inputs. Our access problem involves a possibly very large index specified in binary.
+
+A conic Carath\'eodory argument applied to known vectors of three contributions preserves their sum with at most three generators. Tchakaloff-type results and computational pruning are relevant here \cite{Bayer,Piazzon,BelikPruning}. Even a quadrature algorithm starting from moments \cite[Theorem~11]{BelikQuadrature} would have to obtain them. In our problem we have neither the core masses nor the desired marked moments. The fit uses accessible unmarked totals and a bound on how \emph{all} the requested tests act on their errors. The quotient identities themselves have close precedents in parking function enumeration \cite{KungYan,AAM}. We locate the advance in the combination of stable transfer, implicit coefficient access and uniform finite bit complexity.
+
+
+\section{Two internal sets and one extension matrix}\label{sec:reduction}
+
+Three sizes enter the calculation. The graph has order $n$, the forward
+search from $a$ finds $k$ vertices, and $h$ of these pass a further test.
+For strong membership the test is whether they can reach $a$. For the
+walk query it is whether they can reach $b_0$. In either case, once the
+$h$ vertices have been identified, the same rule governs the remaining
+$k-h$ vertices. This will give us two linear systems with a common
+matrix.
+
+Throughout the finite reductions take $0<x<1/2$. Every smaller graph in
+a calculation uses this same $x$. Write
+\[
+ P_k=\binom{k}{2},\qquad \eta=q/y,\qquad
+ \sigma=-\log\eta,\qquad t=-\log y .
+\]
+In particular, $\eta$ is the probability of absence given that one
+specified direction is forbidden. At fixed $n$ our differentiation
+convention gives
+\[
+ D=xy\,\partial_x=cy\,\partial_c,\qquad
+ D^2=(cy)^2\partial_c^2+qD .
+\]
+We write $(z)_j=\prod_{i=0}^{j-1}(z-i)$, with empty product one.
+
+\subsection{The forward search}
+
+Write $O(v)$ for the set reachable from $v$ and $I(v)$ for the set of
+vertices that can reach $v$. Call a graph \emph{covered} if $O(a)$ is
+the whole vertex set. On $k$ labels let $\pi_k$ be the probability of
+coverage and $\mathbb P_k^+$ the law given coverage, with expectation
+$\mathbb E_k^+$. Under this law put
+\[
+ C_k=|O(a)\cap I(a)|,\qquad
+ \mathcal W_k=O(a)\cap I(b_0),\qquad
+ h_k=\mathbb E_k^+(|\mathcal W_k|-2).
+\]
+The last two definitions require $k\ge2$. Set $h_1=0$. The intersection
+defining $\mathcal W_k$ describes walks exactly, since two paths meeting
+at a vertex can be concatenated even when they share other vertices.
+
+We recall the one-sided search argument of \cite[Section~2]{reachability-correlations-root-1.0.0}.
+Appendix~L there already conditions on the reached set and counts
+possible relays by a cut. We use that reduction below.
+See also Linusson \cite[Lemmas~2.1--2.2]{Linusson} and the finite
+recursions of Alm, Janson and Linusson \cite[Sections~5--6]{AJL}.
+Starting with any fixed set of sources, process discovered vertices in
+order of discovery. At each step test arcs from the current vertex to
+as yet undiscovered labels. Each tested pair is fresh and succeeds with
+probability $x$. The discovery process therefore has the law of the
+same search in the ordinary undirected graph $G(n,x)$. In particular
+$\pi_k$ is the ordinary connectivity probability on $k$ vertices.
+
+For a specified $k$-set containing $a$ to equal $O(a)$, it must be
+covered internally and have no arc going out. These conditions use
+disjoint pairs. Thus its conditional interior law is $\mathbb P_k^+$,
+and the forward size has probabilities
+\begin{equation}\label{eq:forward-law}
+ p_{n,k}=\binom{n-1}{k-1}\pi_k y^{k(n-k)}=a_k u_k,
+ \qquad 1\le k\le n,
+\end{equation}
+where
+\[
+ a_k=\frac{(n)_k}{n}y^{nk-k(k+1)/2},\qquad
+ u_k=\frac{\pi_k y^{-P_k}}{(k-1)!}.
+\]
+No directed walk from $a$ can leave this set. The chance that it
+contains $b_0$, given its size, is $(k-1)/(n-1)$. Given this inclusion,
+the mean number of additional labels on terminal walks is $h_k$.
+By symmetry among the $n-2$ other labels, for $n\ge3$ this gives
+\begin{equation}\label{eq:marginal-joint}
+ L_m=\sum_{k=1}^n p_{n,k}\frac{k-1}{n-1},\qquad
+ J=\sum_{k=2}^n p_{n,k}\frac{(k-1)h_k}{(n-1)(n-2)} .
+\end{equation}
+
+\subsection{Extension of a specified internal set}
+
+Consider the formal series and operator
+\[
+ A(z)=\sum_{k\ge0} y^{-P_k}\frac{z^k}{k!},\qquad
+ \theta=z\partial_z,\qquad
+ \mathcal U(z)=\theta\log A(z)=\sum_{k\ge1}u_kz^k .
+\]
+Indeed, weighting each ordinary graph by $(x/y)$ to the power of its
+edge count gives total weight $y^{-P_k}$ and connected weight
+$\pi_k y^{-P_k}$. Partition into connected components to obtain
+$\log A$, then distinguish a vertex. All coefficient operations below
+use only finite truncations.
+
+On $h$ vertices let $s_h$ be the unconditional probability of strong
+connectivity. For $h\ge2$ let $I_h$ be the unconditional probability
+that every vertex lies on some walk from $a$ to $b_0$. This is the
+initially--finally connected case of weighted digraph enumeration
+\cite[Section~2.4, (11)--(12)]{Ostroff}, with weights $1,x/q,0$
+for absence, each single direction and both directions, and an overall
+factor $q^{P_h}$. The decomposition at a root strong component has a
+precedent in Liskovets \cite[Section~2, Proposition~1 and Theorems~1--2]{Liskovets}
+for digraphs allowing both directions.
+
+Define the internal weights and the second row target by
+\[
+ v_h=\frac{s_h y^{-P_h}}{(h-1)!},\qquad
+ w_h=\frac{(h-1)I_h y^{-P_h}}{(h-1)!}\quad(h\ge2),\qquad
+ g_k=(k-1)u_k ,
+\]
+where $v_1=1$ and $w_1=0$. For positive $k,h$ put
+\[
+ R_{kh}=[z^{k-h}]\frac{A(z)}{A(\eta^h z)}\quad(h\le k),\qquad R_{kh}=0\quad(h>k).
+\]
+In particular $R$ is unit lower triangular.
+
+\begin{proposition}[Common extension]\label{prop:extension}
+On every initial segment of positive sizes,
+\begin{equation}\label{eq:extension}
+ u=Rv,\qquad g=Rw .
+\end{equation}
+The entries are nonnegative, and the two laws under coverage are
+\[
+ \mathbb P_k^+(C_k=h)=\frac{R_{kh}v_h}{u_k},\qquad
+ \mathbb P_k^+(|\mathcal W_k|=h)=\frac{R_{kh}w_h}{g_k}
+ \quad\text{(second law for $k\ge2$)} .
+\]
+\end{proposition}
+
+\begin{proof}
+Fix a proposed internal set of size $h$ containing the required
+terminal or terminals. Under coverage, every outside vertex is
+reachable from $a$. An arc from outside to inside would therefore
+qualify its tail for the internal set, by a return to $a$ or a
+continuation to $b_0$. All these directions must be absent. In
+particular, walks between internal vertices stay inside. The induced
+graph must realize the event defining $s_h$ or $I_h$, respectively.
+Conversely these internal conditions, the forbidden directions and
+coverage of the outside suffice.
+
+Write $m=k-h$. The cut costs $y^{hm}$. Given the cut, each outside
+vertex independently receives an arc from the internal set with
+probability $1-\eta^h$. From these recipients we must cover the
+outside. Conditional on their identities, the search argument gives
+the probability that every component of $G(m,x)$ contains a recipient.
+Averaging the recipients multiplies the weight of each component of
+size $i$ by $1-\eta^{hi}$. Thus the extension probability after the
+cut is
+\[
+ m!\,y^{P_m}[z^m]\exp\left(\sum_{i\ge1}
+ (1-\eta^{hi})\pi_i y^{-P_i}\frac{z^i}{i!}\right)
+ =m!\,y^{P_m}R_{kh}.
+\]
+This includes $m=0$. Multiply by the cut cost and the internal
+probability, sum over $\binom{k-1}{h-1}$ or $\binom{k-2}{h-2}$
+choices of the set, and divide by $\pi_k$. Since
+$P_k=P_h+P_m+hm$, the two resulting masses are as stated.
+Summation over $h$ proves \eqref{eq:extension}, with the first walk
+row zero by convention.
+\end{proof}
+
+Because $R_{kk}=1$, the equations determine both internal vectors
+uniquely by forward substitution. This is an exact finite algorithm.
+It visits every row and offers no estimate of how errors in the rows
+affect the two marked selections.
+
+\subsection{Placing the marks}
+
+Use the polynomials
+\[
+ f_{\ell,j}(z)=\frac{(z-\ell)_j}{(n-\ell)_j},
+ \qquad \ell\in\{1,2\},\qquad 0\le j\le r,\quad n\ge r+2 .
+\]
+Conditional on $k,h$, the $h-1$ strong labels other than $a$ form a
+uniform subset of the $n-1$ nonroots, after averaging over the forward
+set. In the walk problem first place $b_0$ in the forward set. Its
+placement probability cancels the factor $k-1$ in $g_k/u_k$, leaving
+$1/(n-1)$. Conditional on this placement and both sizes the $h-2$
+additional walk labels are uniform among all $n-2$ nonterminals. We
+obtain the exact selections
+\begin{equation}\label{eq:selections}
+ \begin{aligned}
+ U_j&=\sum_{k=1}^n a_k\sum_{h=1}^k R_{kh}v_h f_{1,j}(h),\\
+ W_j&=\frac{1}{n-1}\sum_{k=2}^n a_k\sum_{h=2}^k R_{kh}w_h f_{2,j}(h).
+ \end{aligned}
+\end{equation}
+The placement factor vanishes if $0\le h-\ell<j$. Thus even at
+$j=n-2$ the walk formula is valid, with only $h=n$ contributing.
+For $j=0$ the two sums give $1$ and $L_m$. For $j=1$ the second gives
+$J$ by \eqref{eq:marginal-joint}.
+
+\paragraph{How many relays are available?}
+On successful transmission let $X$ be the number of nonterminals lying on at least one terminal walk. For $j\le r$,
+\[
+ \mathbb E[(X)_j\mid a\leadsto b_0]=(n-2)_j W_j/W_0 .
+\]
+Indeed, sum indicators over ordered tuples and condition on success. Similarly, the number of other labels in the root strong component has unconditional factorial moment $(n-1)_j U_j$. Thus the first two relay queries count individual choices and ordered pairs of distinct choices in expectation. If each evaluated probability has relative error at most $\epsilon<1$, the ratio has relative error at most $2\epsilon/(1-\epsilon)$ by dividing the two multiplicative bounds. Apply Corollary~\ref{cor:rel} with $b+2$ in place of $b$ to meet the original relative tolerance. This postprocessing gives a ratio of evaluated polynomials. For example, use the ratio for $(n-2)W_1/(n^{1/3}W_0)$ to estimate the conditional mean number of eligible nonterminals in units of $n^{1/3}$. The two terminals themselves would add $2/n^{1/3}$ to the scaled mean. A variance obtained by subtraction has no such guarantee.
+
+\paragraph{How many of a given group qualify?}
+For each $0\le j\le r$ let $D_j$ be the probability of success with
+exactly $j$ eligible relays among the $r$ specified labels. One can
+approximate all $D_j$ with relative value error $2^{-b}$ and the same
+absolute derivative tolerances as in \eqref{eq:units}. Their conditional
+probabilities given success also admit relative value error $2^{-b}$.
+The distinction matters when only a limited group is available for
+relaying. In general this count leaves the forward size undetermined, although all $n-2$ nonterminals qualifying forces full coverage.
+
+Indeed, by exchangeability and inclusion--exclusion,
+\[
+ D_j=\binom rj\sum_{i=0}^{r-j}(-1)^i\binom{r-j}i W_{j+i}.
+\]
+The sum of absolute coefficients is at most $3^r$, so the same
+factor bounds amplification in each error unit. For a lower bound
+prescribe a path from $a$ through the first $j$ labels in order to
+$b_0$, and forbid every incoming arc to each remaining specified label.
+No forbidden pair is on the path. At most $rn$ further pairs each
+cost a factor at least $1-2x$. Since $2x\le3/n\le1/2$,
+\[
+ D_j\ge x^{j+1}(1-2x)^{rn}
+ \ge 2^{-(r+1)d_N}e^{-6r}\ge 2^{-(r+1)d_N-9r}.
+\]
+Apply Theorem~\ref{thm:band} at
+$\widetilde b=b+2+(r+1)d_N+11r$. This gives relative value errors at
+most $2^{-b-2}$ for both the combined numerator and $W_0$, and permits
+division as above. The derivative guarantees concern the joint
+polynomials only. With $\widetilde B=B+\widetilde b-b$, their degrees
+are $O(\widetilde B)$ per variable if $N\ge51^3\widetilde B$. All
+combinations use polynomially many rational operations on tables
+of polynomial bit length in $L$, with integer multipliers of
+$O(r+1)$ bits. Even multiplying all denominators in a coefficient
+sum therefore preserves polynomial bit cost.
+
+
+\section{Deletion and stability under marking}\label{sec:deletion}
+
+A signed approximation to $w$ may fit $g$ accurately because of
+cancellation. Multiplying its entries by numbers in $[0,1]$ could
+undo this cancellation. To see why the particular multipliers in
+\eqref{eq:selections} are safe, we move them from the internal sizes
+$h$ to the forward sizes $k$. The matrix that moves a single factor
+has a probabilistic interpretation.
+
+\subsection{The surviving graph}
+
+On a covered graph give each vertex an independent rate-one exponential
+clock, independent of the graph. At a ring delete the ringing vertex
+and all vertices it can reach in the current graph. Retain the induced
+graph on the remaining labels and stop at size zero. Time here measures
+deletions at fixed density. For related uses of ancestor sets and
+factorial moments in epidemics see Ball
+\cite[Lemma~3.1 and Theorem~3.1]{Ball}. For sampling conditioned on
+root connectivity with independent arc trials see Guo and Jerrum
+\cite[Theorem~5]{Guo}.
+
+The rate for a proper cut below is the weight in
+\cite[Appendix~L]{reachability-correlations-root-1.0.0} before charging the lost terminals.
+We need to use it again after conditioning on earlier deletions.
+
+\begin{lemma}[Regeneration]\label{lem:deletion}
+Conditional on the history of ringing labels, waiting times and
+deleted sets, the induced graph at positive size $i$ has the covered
+law on the remaining labels. The size chain on positive states has
+subgenerator $\mathcal B$ with diagonal $-k$ and rates
+\begin{equation}\label{eq:cut-rate}
+ \mathcal B_{ki}=\frac{u_i u_{k-i}}{u_k}
+   \bigl(1-\mathbb E_{k-i}^+\eta^{i C_{k-i}}\bigr)
+   \qquad(1\le i<k).
+\end{equation}
+Its rate of absorption from $k$ is $\mathbb E_k^+ C_k$.
+\end{lemma}
+
+\begin{proof}
+Start at size $k$. Fix a vertex $v$ with a proposed proper out-set $V$
+of size $j=k-i$ containing $v$. It cannot contain $a$, which reaches
+everyone. The complement must be covered from $a$ internally, since
+no arc leaves $V$. The graph on $V$ must be covered from $v$.
+For global coverage it remains to reach $v$ from the complement.
+The first entry of any such path into $V$ must be able to reach $v$
+inside $V$. These possible entry points are precisely the strong
+component of $v$ there. Conversely a single arc from the complement
+to that component suffices.
+
+Given the forbidden directions, each cross pair misses the remaining
+direction with probability $\eta$. Hence the unconditional probability
+of coverage and this specified out-set is
+\[
+ \pi_i\pi_j y^{ij}\bigl(1-\mathbb E_j^+\eta^{iC_j}\bigr).
+\]
+The entrance condition weights the graph on $V$ and leaves the covered
+law on the complement unchanged. Divide by $\pi_k$ and sum over
+$(k-1)\binom{k-2}{j-1}$ choices of $v,V$. This gives the expected
+number of vertices whose deletion leaves size $i$, which is the rate
+\eqref{eq:cut-rate} since each clock has rate one. Exactly the $C_k$
+vertices that reach the root delete the whole graph.
+
+The next waiting time has rate $k$ and the ringing label is uniform,
+independently of the graph. Surviving clocks are fresh by
+memorylessness. Induction now gives the conditional assertion at each
+ring, and observing no further ring up to a given time supplies only
+information about the clocks.
+\end{proof}
+
+\subsection{The matrix of internal size}
+
+Restrict all arrays to $1,\ldots,K$ for any $K\ge1$. Write
+\[
+ \Theta=\operatorname{diag}(1,\ldots,K),\qquad
+ V_u=\operatorname{diag}(u_k),\qquad T=R\Theta R^{-1},\qquad
+ \|z\|_u=\max_{1\le k\le K}|z_k|/u_k .
+\]
+The same norm symbol on matrices denotes the induced norm.
+
+\begin{lemma}\label{lem:conjugation}
+We have $-V_u^{-1}TV_u=\mathcal B$. In particular
+\[
+ T_{kk}=k,\qquad
+ T_{ki}=-u_{k-i}\bigl(1-\mathbb E_{k-i}^+\eta^{i C_{k-i}}\bigr)
+ \quad(i<k),\qquad \|T\|_u\le2K .
+\]
+\end{lemma}
+
+\begin{proof}
+Expose the original clocks and think of a deleted label's later ring as having no effect. The deleted set is always closed under taking descendants in the original graph. Indeed any path from a newly ringing label either stays in the current graph or enters the deleted set and never leaves it. By induction the deleted set at time $\tau$ is exactly the union of the original out-sets of labels whose clocks rang by $\tau$.
+
+Thus a vertex survives if and only if all its original ancestors have clocks exceeding $\tau$. Under coverage the root's ancestors form its strong component. A nonroot terminal's ancestors form its walk set. Let $\phi_1(i)=1$ and $\phi_2(i)=i-1$ on positive sizes, with both functions zero at absorption. Their expectations at time $\tau$ are the probability of root survival and the expected number of surviving nonroots. The latter is $k-1$ times the survival probability of a given nonroot at initial size $k\ge2$. By regeneration and Proposition~\ref{prop:extension},
+\[
+ V_u e^{\tau\mathcal B}\phi_1=R e^{-\tau\Theta}v,\qquad
+ V_u e^{\tau\mathcal B}\phi_2=R e^{-\tau\Theta}w .
+\]
+Differentiate both identities in $\tau$ and compare coefficients of $e^{-h\tau}$, independent as powers of $e^{-\tau}$. We get
+$(-V_u\mathcal B V_u^{-1})R_{\cdot h}=hR_{\cdot h}$ whenever $v_h$ or $w_h$ is positive. The two identities complement one another. The root supplies $v_1=1$, and a spanning directed path between the terminals gives $w_h>0$ for every $h\ge2$. This includes size two, which cannot occur as a strong size. Thus every column is covered.
+Finally the absolute row sum of $\mathcal B$ is
+$k+(k-\mathbb E_k^+C_k)$ by Lemma~\ref{lem:deletion}.
+Taking its maximum proves the norm bound.
+\end{proof}
+
+\subsection{One walk mark}
+
+Consider the approximation $\widehat w$ with $\widehat w_1=0$ and
+let $e=g-R\widehat w$. On row $k\ge2$ the exact numerator for one
+additional walk label, before the placement divisors, is
+\[
+ [R(\Theta-2I)w]_k=[(T-2I)g]_k=g_kh_k .
+\]
+The last equality averages $h-2$ under the walk size law. The error
+when using $\widehat w$ is therefore
+\begin{equation}\label{eq:one-mark}
+ [(T-2I)e]_k=(k-2)e_k-
+ \sum_{i<k} u_{k-i}\bigl(1-\mathbb E_{k-i}^+\eta^{i C_{k-i}}\bigr)e_i .
+\end{equation}
+With $e_i=g_i=(i-1)u_i$, division by $u_k$ recovers the formula for
+$(k-1)h_k$ in \cite[Appendix~L]{reachability-correlations-root-1.0.0}. What allows repeated
+marking here is regeneration after successive deletions and the
+resulting operator bound on arbitrary signed residuals.
+
+For example on row three this is $e_3-(1-\eta^2)e_2$, since
+$e_1=0$ and $C_1=u_1=1$. The contribution of this row to the joint
+probability error is that difference times $a_3/((n-1)(n-2))$.
+
+More generally, if $|e_i|\le\epsilon g_i$ for $2\le i\le k$, the
+off-diagonal terms of \eqref{eq:one-mark} cost at most
+$\epsilon(k-2-h_k)g_k$, by applying the same formula to $g$. Including
+the diagonal gives the bound $\epsilon(2(k-2)-h_k)g_k$. Thus even
+a signed fit controls the first walk moment. To handle many marks we
+use one norm for both systems and include the placement denominators
+at each step.
+
+\subsection{Simultaneous transfer}
+
+\begin{proposition}[Transfer of signed residuals]\label{prop:transfer}
+Suppose either $2K+2(r+1)\le n$, or $3K\le n$ and $r\le K-1$. For either $\ell=1,2$ and real coefficients
+$\alpha_0,\ldots,\alpha_r$ with $\sum_{j=0}^r|\alpha_j|\le1$, put
+$f=\sum_{j=0}^r\alpha_j f_{\ell,j}$. Then
+\[
+ \|f(T)\|_u\le1,\qquad
+ \|R f(\Theta)(z-\widehat z)\|_u
+       \le\|Rz-R\widehat z\|_u .
+\]
+For the strong selection use $\ell=1$, $z=v$. For the walk selection
+use $\ell=2$, $z=w$, $\widehat z_1=0$. In either selection through
+row $K$, the absolute error for the corresponding mixture of queries
+is at most the right-hand side.
+\end{proposition}
+
+\begin{proof}
+A nonempty factorial product has factors with shifts $p=\ell+i$,
+$0\le i<j\le r$, so $p\le r+1$. Under the first hypothesis, by Lemma~\ref{lem:conjugation},
+\[
+ \|T-pI\|_u/(n-p)
+      \le\frac{2K+p}{n-p}\le1 .
+\]
+Under the second hypothesis $1\le p\le K$. Use the exact weighted absolute row sum of $T-pI$,
+\[
+ |k-p|+k-\mathbb E_k^+ C_k\le 2K\le n-p.
+\]
+This proves the same contraction. Multiplication proves the bound for each $f_{\ell,j}$, including
+the empty product $I$. The triangle inequality covers the mixture.
+Since $R f(\Theta)=f(T)R$, the second assertion follows for arbitrary
+signed errors. The zero walk singleton makes the polynomial value at
+$h=1$ irrelevant. Finally $\sum_{k\le K}a_ku_k\le1$ by
+\eqref{eq:forward-law}, and the additional walk divisor $n-1$ can
+only reduce the bound.
+\end{proof}
+
+In particular a single residual bound per family works for every
+individual $j$. The argument uses the full square matrix through $K$,
+even when a fit uses only a few columns. We can fill the other
+coefficients with zeros for the proof. The algorithm need never form
+$T$ or estimate the individual errors in $v_h,w_h$. This transfer is
+pointwise in density. For the band result we will control derivatives
+by interpolation against the true truncated probabilities, without
+differentiating the fitted coefficients.
+
+
+\section{Algorithm and choice of samples}\label{sec:algorithm}
+
+In the centered problem read $B$ as $L_0$ throughout the algorithm. If there are no eligible orders return zero polynomials. Otherwise the following procedure uses two branches. The symbol $d$ is an interpolation count, distinct from the bit count $d_N$.
+
+\begin{center}
+\begin{tabular}{@{}rp{.82\linewidth}@{}}
+\toprule
+& \textbf{Band approximation}\\
+\midrule
+1 & If $N<51^3 B$, evaluate the exact triangular systems at every eligible order on a density grid and return their exact interpolant as detailed below.\\
+2 & Set $K=\lceil(4096N^2B)^{1/3}\rceil$, $d=10^{14}B$, $Q_0=10^5B$. Select up to $d$ orders from $N,\ldots,2N$. Select $d$ density nodes in $\mu/C$ from the grid of step $1/(16d^2)$ by Lemma~\ref{lem:grid}.\\
+3 & For the marked problem set $r_*=\min(r,K-1)$, return zeros for $j>r_*$ and continue through $r_*$. Construct a common list of core sizes by Lemma~\ref{lem:support} with $Q=10d$, $\epsilon=2^{-6d}$. Use it at every pair of nodes.\\
+4 & At a pair set $x=(1+\mu/M)/n$. Generate scaled ordinary columns, targets and selection factors as polynomials on integer intervals, with error at most $2^{-40000d}$ per entry.\\
+5 & Sum products on these intervals. Solve the regularized rational systems in Section~\ref{sec:nodes}. Suppress the singleton only for walks. Insert the factorial weights into the final sums for each $j$. For covariance fit only walks and subtract the square of the ordinary marginal.\\
+6 & Interpolate the resulting node values exactly in $s,\mu$. Return monomial coefficients. Obtain derivative estimates by differentiating these polynomials.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The exact branch}
+
+Here $n\le2\cdot51^3 B$. At order $n$ every event is polynomial in $c$ of degree at most $P_n=\binom n2$, by multiplying the affine probabilities of the pairs. Use $P_n+1$ equally spaced rational points in $[1,3/2]$, or $2P_n+1$ for covariance. Extra points outside the required drift range are physical. Compute $A$ through degree $n$, obtain $u$ and the columns of $R$ by unit series division, then $v,w$ by triangular substitution. For example, with $A_i=[z^i]A$,
+\[
+ u_k=kA_k-\sum_{i=1}^{k-1} A_{k-i}u_i .
+\]
+Apply the exact selections from Section~\ref{sec:reduction}, interpolate first in $\mu$, then on the eligible $s$ grid. A single order uses a constant in $s$.
+
+There are $O(B^3)$ pairs of nodes. Schoolbook products and divisions cost $O(B^3)$ arithmetic operations per pair for all columns and solves, and $O((r+1)B^2)$ more for the selections with pretabulated factorials (use one mark for covariance). Basic rational powers and factorials use $O(B^2\log(B+2))$ bits. At a series inversion each coefficient expands over compositions of length at most $n$. At a triangular solve use increasing index chains instead. In each case the product of input denominators to power $n+1$ clears every term, including terms of partial sums, and the logarithm of the number of terms is polynomial. There are only constantly many such stages. Reduced fractions and explicit products of cardinal factors for the two interpolations therefore have polynomial bit cost. Degrees are $O(B)$ in $s$ and $O(B^2)$ in $\mu$. This also proves exactness at the eligibility boundary.
+
+
+\subsection{Discrete interpolation without scanning the interval}
+
+\begin{lemma}\label{lem:grid}
+On a finite interval of consecutive integers of diameter $U$ one can select $m$ distinct nodes, or all if fewer, with each cardinal polynomial bounded by two in absolute value throughout the integer interval. The bit cost is polynomial in $m$ and $\log(U+2)$ in translated coordinates.
+\end{lemma}
+\begin{proof}
+Start with consecutive points. If the cardinal of one node exceeds two in modulus at another integer, exchange that node for the integer. The absolute Vandermonde determinant grows by the modulus of that cardinal by its product formula. This is the usual maximum-volume exchange \cite[Lemma~1]{Goreinov}. The determinant starts at least one and stays at most $U^{m(m-1)/2}$ when $U\ge1$. To find a violation, split at the other nodes. Between consecutive zeros the log absolute product is concave since each summand is $\log|z-z_i|$. Compare products at adjacent integers by binary search, including the exterior gaps and their endpoints. The zeros themselves cannot violate. Scan in increasing index order with leftmost ties. This costs $O(m^3\log(U+2))$ comparisons and multiplications per scan on $O(m\log(U+2))$-bit integers. The cases of one node or an entire interval chosen need no exchanges.
+\end{proof}
+
+The lemma survives affine rescaling. In particular it acts on density grids and on the integer rows of a dyadic block. At any order the interpolation operator on its grid has norm at most twice the number of chosen nodes in the maximum norm.
+
+\subsection{Scaling before approximation}
+
+On the large branch $M\ge51C$ and $K\le17N^{2/3}B^{1/3}\le N/3$. Thus the whole rectangle $1\le s\le2$, $0\le\mu\le C$ is physical at integer orders. Work with $r_*=\min(r,K-1)$ marks (one for the centered calculation) at \emph{every} order. This is possible since $r_*+2\le N$. At each eligible order the unused labels impose no condition, so these are exactly the required probabilities. This convention applies even when the full list is admissible only at $2N$. The second hypothesis of Proposition~\ref{prop:transfer} holds for the shortened list. The remaining events have forward size greater than $K$ whenever they occur, justifying the zeros by Lemma~\ref{lem:real-cutoffs} below. Define
+\begin{equation}\label{eq:scale}
+\begin{aligned}
+ t&=-\log y,\qquad Z=e^{t/2-1}/t,\qquad S_k=a_k Z^{1-k},\\
+ C^{\rm col}_{kh}&=e^{-h}Z^{k-h}R_{kh},\qquad
+ \Gamma^u_k=Z^{k-1}u_k,\qquad \Gamma^g_k=(k-1)\Gamma^u_k .
+\end{aligned}
+\end{equation}
+The powers of $Z$ cancel upon selection. The normalization offsets the exponential scale of the tree counts. Computing each power as an isolated rational approximation could already exhaust our bit budget. We will compute the combined quantities directly.
+
+
+\section{A common set of internal sizes}\label{sec:rank}
+
+We seek a small set of columns whose linear span comes close to
+\emph{both} target vectors, with a bound on the coefficients needed.
+Two facts about the true distribution make this possible. First, a row
+at a larger order bounds the individual weights even when the columns
+decay rapidly. Second, after removing a small contribution near the
+diagonal, the columns vary smoothly enough in the internal size for
+integer interpolation. The same interpolation nodes work in every row.
+
+\subsection{Bounds from the true distribution}
+
+Fix integers $K\ge2$ and $Q\ge 1+T_0^2+\log(K+1)$, where
+$0<x\le1/4$ and $xK^{3/2}\le T_0$. Write
+\[
+ \nu_h=e^h Z^{h-1}v_h,\qquad \omega_h=e^h Z^{h-1}w_h.
+\]
+Thus $C^{\rm col}\nu=\Gamma^u$ and $C^{\rm col}\omega=\Gamma^g$,
+with all terms nonnegative. These identities hold at every finite
+order at the same $x$.
+
+\begin{lemma}[Mass and tail bounds]\label{lem:mass}
+For $1\le k\le4K$ we have
+$k^{-3/2}\le\Gamma^u_k\le e^{8Q}$. For $1\le h\le k\le K$,
+\[
+  C^{\rm col}_{kh}\le\exp\bigl(2Q-h^2/(2k)\bigr),\qquad
+  \max(\nu_h,\omega_h)\le\exp\bigl(50Q+3h^2/(8K)\bigr).
+\]
+Consequently the true weights for $h^2\le1024KQ$ are at most $e^{434Q}$
+in these coordinates. For $h^2>1024KQ$ each product of a column entry
+with its true weight is at most $e^{-76Q}$ through row $K$.
+The conditional mass omitted by this latter cutoff in either size law
+is at most $K^{5/2}e^{-76Q}$, starting at row two for the walk law.
+\end{lemma}
+
+\begin{proof}
+Put $\rho=\sigma/t$. We have $x\le t\le4x/3$, $\sigma\le x/q\le2x$
+and $1\le\rho\le1+2x$ by
+$\sigma-t=\log(1+x^2/q)\le2x^2$. We use the simpler bound in
+Lemma~\ref{lem:ordinary-majorant} of Appendix~\ref{app:ordinary}.
+For the formal quotient
+\[
+ P_m(t,a)=[z^m]\frac{A(Ze^{at/2}z)}{A(Ze^{-at/2}z)}
+\]
+it gives, for $m\ge0$ and $a>0$,
+\begin{equation}\label{eq:rank-paired}
+ 0\le P_m(t,a)\le
+ \frac{e^{-m}(m+a)^m}{m!}\exp\bigl(t^2m(m+a)^2/24\bigr).
+\end{equation}
+Indeed the first option in \eqref{eq:ordinary-bound} gives this for
+$m>0$, and $P_0(t,a)=1$. The physical substitutions are
+\[
+ \Gamma^u_k=e^{(k-1)t/2}P_{k-1}(t,1),\qquad
+ C^{\rm col}_{kh}=e^{-h-\sigma h(k-h)/2}P_{k-h}(t,\rho h).
+\]
+For positive integers $m$ we use
+$(m/e)^m\le m!\le e\sqrt m\,(m/e)^m$, by right endpoints and
+trapezoids for the integral of $\log$ on $[1,m]$.
+For $k\le4K$ the upper bound on $\log\Gamma^u_k$ from
+\eqref{eq:rank-paired} is at most
+$1+8T_0/3+128T_0^2/27\le8Q$.
+Counting just the labelled trees in the connected graph expansion gives
+\[
+ \Gamma^u_k\ge \frac{k^{k-1}}{k!}\bigl((x/y)Z\bigr)^{k-1}
+ \ge k^{-3/2},
+\]
+since $t\le x/y$ implies $(x/y)Z\ge e^{-1}$.
+
+For the column take $m=k-h>0$, $a=\rho h$. Then
+\[
+ a-m\log(1+a/m)=\int_0^a\frac{u}{m+u}\,du
+ \ge\frac{a^2}{2(m+a)}\ge\frac{h^2}{2k}.
+\]
+Here $m+a\le3K/2$ and $a-h\le2xh$, so the positive exponent left
+in the column bound is at most $2T_0+T_0^2/6\le2Q$.
+The diagonal entry is $e^{-h}$.
+
+To bound the weights we need a lower estimate for a column.
+Let $Y=z\exp(Y-1)$ with zero constant term, and put
+\[
+ H_h(z)=e^{-hY(z)}\sum_{m\ge0}P_m(t,\rho h)z^m .
+\]
+Every coefficient of $H_h$ is entire in $h$ with nonnegative Taylor
+coefficients. Indeed, by \eqref{eq:ordinary-positive} the logarithm of
+the sum contains $\rho hY$ and the remainder has nonnegative coefficients
+in $z,h$. Removing $hY$ leaves $(\rho-1)hY$ in addition to that remainder.
+For integral $h\ge1$, $Y^h=z^h e^{hY-h}$ gives
+\begin{equation}\label{eq:rank-tree}
+ \begin{aligned}
+ C^{\rm col}_{kh}
+   &=e^{-\sigma h(k-h)/2}
+     \sum_{d=h}^k \bigl([z^{k-d}]H_h\bigr) C^0_d(h),\\
+ C^0_d(h)&=[z^d]Y^h=\frac{h}{d}\frac{e^{-d}d^{d-h}}{(d-h)!}.
+ \end{aligned}
+\end{equation}
+The second equality follows by Lagrange inversion.
+For $d\ge h$,
+\begin{equation}\label{eq:rank-real-tree}
+ \frac{h}{e d^{3/2}}e^{-h^2/d}\le C^0_d(h)\le e^{-h^2/(2d)} .
+\end{equation}
+When $d>h$ the exponent after the factorial bounds is
+$-h+(d-h)\log(d/(d-h))$. The preceding integral gives the upper
+bound, and $-\log(1-h/d)\ge h/d$ gives the lower one.
+At $d=h$ the term equals $e^{-h}$.
+
+Apply the two nonnegative reconstruction identities at row $4K$.
+For each $h\le K$, retaining only $d=4K$ in \eqref{eq:rank-tree}
+gives
+\[
+ \max(\nu_h,\omega_h)\le
+  4K e^{8Q}\,e(4K)^{3/2}
+  \exp\bigl(h^2/(4K)+4T_0 h/\sqrt K\bigr).
+\]
+Using $4T_0 h/\sqrt K\le32T_0^2+h^2/(8K)$ proves the claim.
+The larger row reduces the quadratic growth of the weight enough
+that the product through row $K$ is at most
+$\exp(52Q-h^2/(8K))$. This gives both cutoff estimates.
+For a conditional law we sum at most $K$ discarded terms and divide
+by $\Gamma^u_k$ or $\Gamma^g_k$, each at least $K^{-3/2}$ on its
+respective rows.
+\end{proof}
+
+\subsection{Interpolation in the internal size}
+
+\begin{lemma}[Common support for values]\label{lem:support}
+Assume in addition that $0<\epsilon<1/2$ and
+$Q\ge1+T_0^2+\log((K+1)/\epsilon)$. From $K,Q$ alone one can
+deterministically choose, in bit time polynomial in $Q$, a set
+\[
+ \mathcal I\subseteq\{h\in\{1,\ldots,K\}:h^2\le1024KQ\},\qquad
+ |\mathcal I|=O(Q\log(K+1)).
+\]
+For each admissible $x$ there exist signed vectors $\widehat\nu$,
+$\widehat\omega$ supported there, with
+$\widehat\nu_1=\nu_1$, $\widehat\omega_1=0$ and both maximum norms
+at most $2K e^{434Q}$. They satisfy
+\[
+ \begin{aligned}
+ |(C^{\rm col}\widehat\nu)_k-\Gamma^u_k|
+    &\le\epsilon\Gamma^u_k &&(1\le k\le K),\\
+ |(C^{\rm col}\widehat\omega)_k-\Gamma^g_k|
+    &\le\epsilon\Gamma^g_k &&(2\le k\le K).
+ \end{aligned}
+\]
+\end{lemma}
+
+\begin{proof}
+Intersect the indicated initial segment with $[H,2H)$ for successive
+powers of two $H$ starting at one. Keep every integer on a block if
+$H\le10^5 Q$ or if there are at most $m_0=60000Q$ integers left on it.
+On each other block we will approximate all the functions
+$h\mapsto C^{\rm col}_{kh}$, $1\le k\le K$, by polynomials of degree
+less than $m_0$ at the integer points. This includes their zeros when
+$h>k$.
+
+First bound the remainder $H_h$ after removing the tree series.
+Work on the complex disk $|h-3H/2|\le3H/5$ and put $\beta=5H/2$.
+Since $|h|\le\beta$, positivity and the definition of $H_h$ give,
+for $0\le\ell\le K$,
+\[
+ |[z^\ell]H_h|\le [z^\ell]H_\beta
+  \le\frac{e^{-\beta}P_{\ell+K}(t,\rho\beta)}
+           {e^{-\beta}[z^K]\exp(\beta Y)}
+  \le e^{3300Q}.
+\]
+For the middle inequality take the term with indices $\ell,K$ in
+$H_\beta\exp(\beta Y)$. By \eqref{eq:rank-paired} the numerator is at
+most $\exp(5T_0+16T_0^2/3)$ since $\ell+K+\rho\beta\le6K$.
+By Lagrange inversion the denominator is
+\[
+ e^{-\beta-K}\frac{\beta(K+\beta)^{K-1}}{K!}
+ \ge\frac{\beta}{e\sqrt K(K+\beta)}e^{-\beta^2/(2K)}.
+\]
+Here $\log(1+u)\ge u-u^2/2$ for $u\ge0$, and
+$\beta^2/(2K)\le3200Q$ since $H^2\le1024KQ$.
+The exponential outside the sum in \eqref{eq:rank-tree} has modulus
+at most $\exp(x\beta^2)\le e^{200Q}$, using
+$H/\sqrt K\le32\sqrt Q$ and $H/K\le1$.
+
+To remove the moving endpoint, retain in row $k$ only the terms
+$5H\le d\le k$ of
+\eqref{eq:rank-tree}. For an integer $h$ in the block every discarded
+tree factor is at most $e^{-H/10}$ by \eqref{eq:rank-real-tree}.
+Thus the loss is at most $K\exp(3500Q-H/10)<e^{-6400Q}$.
+If $k<h$, the new sum is empty as required. The retained range is
+independent of the complex variable $h$. In it we replace $(d-h)!$
+by $\Gamma(1+d-h)$ and use the real logarithm of $d$ in $d^{d-h}$.
+
+For $h=a+i\tau$ and $s=d-a$ we have $a\ge0.9H$, $|\tau|\le0.6H$
+and $s\ge0.58d$. The bounds we need are
+\begin{equation}\label{eq:rank-gamma}
+ \frac{\Gamma(1+s)}{|\Gamma(1+s-i\tau)|}\le e^{\tau^2/(2s)},
+ \qquad \Gamma(1+s)\ge e^{-1/2}\sqrt{s}\,(s/e)^s .
+\end{equation}
+For the first, Euler's product gives
+$\prod_{j\ge1}(1+\tau^2/(s+j)^2)^{1/2}$, and
+$\sum_{j\ge1}(s+j)^{-2}\le1/s$. For the second integrate
+$u^s e^{-u}$ from $s$ to $s+\sqrt s$ and use
+$\log(1+v)\ge v-v^2/2$ at $v=(u-s)/s$.
+Consequently the extended tree factor satisfies
+\begin{equation}\label{eq:rank-complex}
+ \begin{aligned}
+ |C^0_d(h)|
+ &\le \frac{e^{1/2}|h|}{d\sqrt s}
+       \exp\bigl(-a^2/(2d)+\tau^2/(2s)\bigr)\\
+ &\le 5H d^{-3/2}\exp(-0.09H^2/d).
+ \end{aligned}
+\end{equation}
+Indeed $-a+s\log(d/s)\le-a^2/(2d)$ as before, $|h|\le2.1H$ and
+$-0.9^2/2+0.6^2/(2\cdot0.58)<-0.09$.
+
+The truncated sum, including its exponential, is holomorphic on the
+disk with modulus at most $e^{3600Q}$ by the preceding bounds.
+All block points lie within $5/6$ of the disk radius from its center.
+Taylor expansion about the center therefore gives a polynomial with
+error on the original integer entries at most
+\[
+ e^{-6400Q}+6e^{3600Q}(5/6)^{m_0}<e^{-6200Q}.
+\]
+Only the existence of these row polynomials is needed. Choose $m_0$
+integer nodes by Lemma~\ref{lem:grid}, using the determinant exchange
+principle of \cite[Definitions~1--2]{Maxvol}. Their cardinal polynomials
+are bounded by two in modulus on the integer block. Interpolating
+the actual entries reproduces each approximating polynomial and
+increases the error bound by a factor at most $1+2m_0$. Thus the
+error per row and column is below $e^{-6100Q}$. There are at most
+$1+\lfloor\log_2 K\rfloor$ blocks, each contributing $O(Q)$ nodes.
+Integer comparisons implement the cutoff. The node procedure on
+each interval costs polynomially many bit operations in $Q$ since
+$\log K\le Q$.
+
+Finally redistribute each weight among the nodes of its block.
+For each $h$ below or at the cutoff let $E_{jh}$ be the cardinal
+multiplier at $h$ for node $j$ of its block, zero for all other $j$.
+On a block kept whole take the identity, and above the cutoff take
+zero columns. Set $\widehat\nu=E\nu$, $\widehat\omega=E\omega$.
+The singleton block preserves both first entries. Lemma~\ref{lem:mass}
+and $|E_{jh}|\le2$ give the asserted coefficient bound. For example,
+the error on the first target is
+\[
+ \Gamma^u_k-(C^{\rm col}\widehat\nu)_k
+ =\sum_{h=1}^K\left(C^{\rm col}_{kh}
+   -\sum_{j\in\mathcal I} C^{\rm col}_{kj}E_{jh}\right)\nu_h .
+\]
+Below and at the cutoff the parentheses give the interpolation error.
+Above it we bound the product directly. Thus the absolute error in
+each row for either vector is at most
+\[
+ K e^{434Q-6100Q}+K e^{-76Q}.
+\]
+Dividing by the corresponding target costs at most $K^{3/2}$, so
+the relative error is below $\epsilon$.
+\end{proof}
+
+The construction computes the support. Its proof of existence uses
+the unknown true weights. In the band algorithm a regularized solve
+on the chosen columns will supply usable coefficients at each node.
+Derivative control there comes from interpolation of the observable
+across densities, without differentiating a choice of fitted weights.
+
+
+\section{Computing a node without a row loop}\label{sec:nodes}
+
+Fix one rational node pair. Approximate \eqref{eq:selections} with $k\le K$ and \emph{all} $h\le k$, and for covariance use the marginal with this same forward cutoff. Denote these values by $Y_K$. We show how to attain absolute error $2^{-d}$ at this pair. No derivatives need to be evaluated here.
+
+\subsection{From a quotient to an interval sum}
+
+Set $\zeta=2^{-40000d}$. Use the support $\mathcal I$ of
+Lemma~\ref{lem:support} with $Q=10d$, $\epsilon=2^{-6d}$ and $T_0=2K^{3/2}/N$. These choices are valid because $x\le2/N$, $T_0^2\le19652B$ and $\log(K+1)\le B$. The width $p=|\mathcal I|$ is $O(d\log(K+1))$. Use Corollary~\ref{cor:ordinary-band} of Appendix~\ref{app:ordinary} to form rational piecewise polynomials in the integer $k$ for
+\[
+ A_0=(C^{\rm col}_{kh})_{k\le K,h\in\mathcal I},\qquad
+ \Gamma^u,\quad\Gamma^g,\quad S
+\]
+with uniform entry errors at most $\zeta$. Write bars for these approximations. Keep zeros above the diagonal exactly.
+
+Here is the main computational point of that appendix. Ordinary series division through degree $k-h$ would already cost too much. Instead, use a symmetric shift $a=h\sigma/t$ of the quotient, and first truncate in $t$ at $J_0=40001d$. Positivity bounds the omitted tail by a majorant at twice $t$. For a retained term write $Y=z\exp(Y-1)$ and $W=(1-Y)^{-1}$. After extracting $\exp(aY)$ the coefficient of $t^j$ is a polynomial of degree at most $3j$ in $W$. Changing variables from $z$ to $Y$ reduces extraction at index $m=k-h$ to a short recurrence initialized with one real integral. The recurrence runs in the degree of approximation. The possibly huge index enters as a parameter. The rooted totals use $a=1$, $m=k-1$.
+
+The appendix combines exponentials before computing them, rounds the diagonal $e^{-h}$ separately, and supplies the selection calculation for $S$. Taylor bounds on complex disks about dyadic blocks give interpolation count $D_0=O(B^2)$ per block. This leaves only $O(1+\log K)$ pieces for each column. The domain is discrete. There is no need to match values between adjacent blocks.
+
+To compute a scalar product, intersect the pieces and multiply the two rational polynomials on an intersection $[l,u]$. Compute $H_i=\sum_{k=l}^u k^i$ through the product degree by
+\[
+ (u+1)^{i+1}-l^{i+1}=\sum_{j=0}^i\binom{i+1}{j}H_j .
+\]
+This identity telescopes. With degree $m_0$ it uses $O((m_0+1)^2)$ operations on integers of $O((m_0+1)\log(K+2))$ bits before multiplying by the rational coefficients. The row count enters through the endpoint lengths. We can form Gram matrices and sum the selection against every column with exactly the same routine.
+
+
+\begin{lemma}[Implicit scalar products]\label{lem:scalar}
+At the specified node, take two columns, targets or selection vectors from the preceding list in any combination, restricted to any common integer interval through $K$. One can compute their scalar product to absolute error $K2^{d+2}\zeta$ in polynomial bit time in $B$, including generating the operands.
+\end{lemma}
+\begin{proof}
+Lemmas~\ref{lem:mass} and~\ref{lem:band-disks} (selection estimate) give a bound $2^d$ per true entry. With $m$ entries the product difference costs at most $m(2^{d+1}+\zeta)\zeta$. Compute the approximating product sum exactly by the recurrence just given. There are $O((1+\log K)D_0)$ nodal evaluations per vector by Corollary~\ref{cor:ordinary-band}. Each costs polynomially many bit operations and the rational denominator argument below applies to all intersections.
+\end{proof}
+
+For example two linear pieces $a+bk$ and $c_0+ek$ on $[l,u]$ contribute
+\[
+ ac_0H_0+(ae+bc_0)H_1+beH_2,\qquad
+ H_0=u-l+1,\quad H_1=(u+l)H_0/2,
+\]
+where $6H_2=u(u+1)(2u+1)-(l-1)l(2l-1)$. This illustrates a Gram entry, without assuming linear fits attain the required precision. Pair $S$ with $\Gamma^g$ and divide by $n-1$ to obtain the forward-truncated marginal. Pair two columns to build the regularized system below. We solve the system of the \emph{approximating} pieces exactly, so we will use the stronger entrywise control to check its answer against the true rows.
+
+\subsection{Finding coefficients from the totals}
+
+For either right side $\Gamma$ restrict to the corresponding rows and columns, removing row and column one for walks. By Lemmas~\ref{lem:mass} and~\ref{lem:support} there exists a vector $z_*$ satisfying
+\[
+ \|z_*\|_2\le2^{8000d},\qquad
+ \|\Gamma-A_0 z_*\|_2\le2^{-4d}.
+\]
+Indeed the coefficient bound is $2K e^{4340d}$ per entry, and $\Gamma_k\le K e^{8Q_0}$ by the mass bound applied separately at $Q_0$. Each Euclidean conversion costs at most $\sqrt K$ and $K\le2^B$.
+
+We do not compute this witness. Instead minimize
+\begin{equation}\label{eq:ridge}
+ \|\bar\Gamma-\bar A_0 z\|_2^2+2^{-20000d}\|z\|_2^2.
+\end{equation}
+Here $\|\bar A_0-A_0\|_2\le K\zeta$ in operator norm. The objective at the witness is at most
+\[
+ (2^{-4d}+\sqrt K\zeta+K\zeta\,2^{8000d})^2+
+ 2^{-20000d}2^{16000d}\le 2^{-7d}.
+\]
+The exact rational minimizer $\widehat z$ therefore has norm at most $2^{10000d}$. Restoring the entry errors gives
+\[
+ \|\Gamma-A_0\widehat z\|_\infty
+ \le 2^{-7d/2}+\sqrt K\zeta+K\zeta\,2^{10000d}\le2^{-2d}.
+\]
+The penalty in \eqref{eq:ridge} bounds the size of the solution even if some unregularized columns are almost dependent.
+
+Restore the zero walk singleton. Undoing the row scale in the weighted norm means dividing each scaled residual by $\Gamma^u_k\ge K^{-3/2}$. Proposition~\ref{prop:transfer} bounds the resulting error by $K^{3/2}2^{-2d}$ for every marked selection. Operationally, for $h\ge\ell$ in the support, compute
+\[
+ B_h=\sum_{k=\ell}^K\bar S_k(\bar A_0)_{kh},\qquad
+ \frac{\sum_h B_h f_{\ell,j}(h)\widehat z_h}{(n-1)^{\ell-1}} .
+\]
+For covariance use the walk expression at $j=1$ and subtract
+$(\sum_{k=2}^K\bar S_k\bar\Gamma^g_k/(n-1))^2$. The marginal before rounding lies in $[0,1]$.
+
+
+By Lemma~\ref{lem:mass} at $Q_0$ and the selection estimate in Lemma~\ref{lem:band-disks}, the true operands $A_0,\Gamma,S$ have modulus at most $2^d$. The factorial weights are at most one. Thus rounding in these last sums, including the square by a difference of squares, costs at most
+\[
+ (K^2 2^{10000d}+3K)2^{d+2}\zeta<2^{-2d}.
+\]
+Combining errors proves the asserted $2^{-d}$ node accuracy. The internal support was used to fit the entire target through $K$. A cutoff used later for complex estimates does not truncate the right side here.
+
+\subsection{Cost of a node}
+
+The following bounds count rational arithmetic after entry construction. Let $D_0$ be the row interpolation count above and $l=1+\lceil\log_2 K\rceil$. Constants allow for both families.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Object & Size or operation count per node\\
+\midrule
+Column pieces and targets & $O((p+1)lD_0)$ coefficients\\
+Gram products and right sides & $O((p+1)^2 lD_0^2)$ operations\\
+Positive definite solves & $O(p^3)$ operations\\
+Column sums against $S$ & $O((p+1)lD_0^2)$ operations\\
+All mark factors and final sums & $O((r+1)(p+1))$ operations\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each pair of partitions has $O(l)$ intersections. All row coefficients and endpoints have polynomial bit length by Appendix~\ref{app:ordinary}. Rational products and sums for a Gram entry can be cleared by a product of polynomially many denominators of polynomial length. For the solve, add the ridge to the diagonal of the Gram matrix and use the right side $\bar A_0^\top\bar\Gamma$. Clear a common denominator for the system. If integer entries now have at most $t_0$ bits, every minor of order $i$ has at most $it_0+O(i\log(i+1))$ bits by determinant expansion. Fraction-free elimination, or elimination in reduced fractions whose entries are ratios of minors, suffices. Positive definiteness supplies nonzero leading pivots. The marking factors for $j\le r_*$ use $O((r+1)d_N)$ bits by successive products. Final sums obey the same denominator argument. Thus time and storage in bits are polynomial in $B$ before marking and in $L$ overall, including intermediate precision. There is no unit-cost real solve.
+
+
+\section{From nodal values to density derivatives}\label{sec:surrogate}
+
+The solves in Section~\ref{sec:nodes} give values at separate points.
+We need a single comparison function that is smooth across the band.
+For this purpose we return to the true weights. A second truncation,
+in the internal size, will keep their growth under complex changes of
+order and density within the interpolation budget.
+
+The node fit retains every hidden size in its target. The analytic comparison cuts off large hidden sizes as well. The final assertion concerns the original untruncated event.
+
+Throughout this section $N\ge51^3 B$. For Theorem~\ref{thm:center}
+take $B=L_0$, with just the one walk mark for $J$.
+Recall that
+\[
+ K=\lceil16N^{2/3}B^{1/3}\rceil\le17N^{2/3}B^{1/3}\le N/3,
+ \qquad Q_0=10^5 B,\qquad d=10^{14}B .
+\]
+We work on $1\le s\le2$, $0\le\mu\le C$, using integer orders
+$n=Ns$ for the probability estimates. This includes the required
+$\mu\le C/s^{1/3}$. Since $M\ge51C$, the whole rectangle has
+$1\le c=1+\mu/M\le1+1/51$.
+
+\subsection{Two truncations of the event probabilities}
+
+Set $H=\min(K,\lfloor\sqrt{1024KQ_0}\rfloor)$.
+For $\ell=1,2$ write
+$f_{\ell,j}(h)=(h-\ell)_j/(n-\ell)_j$.
+Define the finite sums
+\begin{align*}
+ U_{j,*}&=\sum_{k=1}^K S_k
+   \sum_{h=1}^{\min(k,H)} C^{\rm col}_{kh}\nu_h f_{1,j}(h),\\
+ W_{j,*}&=\frac{1}{n-1}\sum_{k=2}^K S_k
+   \sum_{h=2}^{\min(k,H)} C^{\rm col}_{kh}\omega_h f_{2,j}(h).
+\end{align*}
+Here $\nu_h=e^h Z^{h-1}v_h$ and $\omega_h=e^h Z^{h-1}w_h$.
+For the centered quantity take
+\[
+ L_{m,*}=\frac{1}{n-1}\sum_{k=2}^K S_k\Gamma^g_k,\qquad
+ F_* = W_{1,*}-L_{m,*}^2 .
+\]
+In particular the marginal in the square has only the forward cutoff.
+For each computed output $Y$ (only $j\le r_*$ for the marked problem) let $Y_*$ denote its expression above, and
+$Y_K$ the same expression with $H$ replaced by $K$.
+
+\begin{lemma}\label{lem:real-cutoffs}
+At integer orders on the rectangle,
+\[
+ |Y_K-Y_*|\le \Delta,\qquad
+ \Delta=K^{5/2}e^{-76Q_0}.
+\]
+The error between $Y$ and $Y_*$ in each unit of \eqref{eq:units}
+is less than $2^{-b}/4$. The same error bound holds for the zero answer to each $j>r_*$ at every eligible order.
+\end{lemma}
+
+\begin{proof}
+Explore the out-set one vertex at a time. At step $i$ a trial to
+an undiscovered vertex uses a fresh unordered pair. Pad the trials
+to $n-i$ with independent Bernoulli trials of parameter $x$, using
+only padding after extinction. Conditional on any past the number
+of successes then has the same binomial law. Thus the first $K$
+row counts are independent. If more than $K$ labels are reached,
+at least $K$ nonroot labels have been discovered by the end of these
+rows. Put $\alpha=K/(4n)$. Since $c-1\le C/M\le\alpha$, the mean
+of the padded total is
+\[
+ cK\left(1-\frac{K+1}{2n}\right)
+ \le K(1+\alpha)(1-2\alpha)\le K(1-\alpha).
+\]
+Applying exponential Markov with tilt $-\log(1-\alpha)$ and
+$1+u\le e^u$ to the trial factors gives a tail at most
+\[
+ \exp\{K(\log(1-\alpha)+\alpha)\}
+ \le \exp(-K^3/(32n^2))\le e^{-32B}.
+\]
+
+On the retained rows $x\le2/N$ and $x^2K^3\le4\cdot17^3 B$.
+Thus $Q_0$ covers $1+x^2K^3+\log(K+1)$ in Lemma~\ref{lem:mass}.
+That lemma bounds the conditional probability of $h>H$ by $\Delta$
+for either law. When $H=K$ the loss is zero. The marking factors
+lie in $[0,1]$, and the forward probabilities sum to at most one
+on these rows. This proves the first bound, also for $F_*$ since
+the two marginal terms agree.
+
+The cutoffs discard events defined independently of $c$. For the
+difference of marginal squares, use two independent experiments
+and discard outcomes in which both marginal events occur but at
+least one forward size exceeds $K$. Hence even for the covariance
+the total mass of discarded events, counting both signs, is at most
+$3e^{-32B}+\Delta\le4e^{-32B}$. Each configuration probability is
+a product of at most $n^2$ affine factors even on two copies. Their
+absolute relative first derivatives in $c$ are $1/c$ or $2/(n-2c)$,
+both at most one. Differentiating the products at $p$ ordered
+distinct positions therefore costs at most $n^{2p}$ times their
+mass for $0\le p\le2$. Including the multipliers in \eqref{eq:units}
+gives a common bound $4n^5e^{-32B}<2^{-b}/4$ since $n\le2^B$
+and $b\le B$.
+For $j\ge K$, strong success requires at least $j+1$ reached labels and walk success at least $j+2$. The same product differentiation with just the forward tail proves the zero assertion. Henceforth interpolate only the retained queries.
+\end{proof}
+
+\subsection{Complex growth of the finite sums}
+
+\begin{lemma}\label{lem:band-disks}
+Every $Y_*$ is holomorphic on a neighborhood of the closed product
+\[
+ |s-3/2|\le1,\qquad |\mu-C/2|\le C
+\]
+and has modulus at most $\exp(10^{12}B)$ there.
+\end{lemma}
+
+\begin{proof}
+Use $n=Ns$, $c=1+\mu/M$, $x=c/n$, the finite product for $(n)_k$
+and the logarithms given by the series at $x=0$. In particular
+$\log y=-t$ defines the powers in $a_k$. We have
+\[
+ N/2\le |n|\le5N/2,\qquad |c-1|\le3C/(2M),\qquad
+ 1/(3N)\le |x|\le3/N .
+\]
+The logarithm series gives $|t|\le4/N$, $|t/x-1|\le2|x|$ and,
+from $\sigma-t=\log(1+x^2/q)$, $|\sigma/t-1|\le4|x|$.
+Thus $\gamma=nt$ satisfies $|\gamma-1|\le2C/M<1/2$.
+For $j\le K-1$, each denominator factor in a marking ratio has modulus at least $N/2-K\ge N/6$. If the numerator is nonzero, pair the factors for $0\le i<j$ to get
+\[
+ 0<h-\ell-i\le K-\ell-i\le N/2-\ell-i\le |n-\ell-i| .
+\]
+Thus the ratio has modulus at most one regardless of $j$.
+The extra
+divisor $n-1$ has modulus at least one. These estimates keep all
+denominators away from zero. The coefficient extractions at fixed
+indices use only finite operations, so the expressions extend
+holomorphically as asserted.
+
+\paragraph{Selection.}
+Substituting $Z=e^{t/2-1}/t$ gives
+\[
+ S_k=\frac{Z}{n}\prod_{i=0}^{k-1}(1-i/n)
+  \exp\bigl(k(\log\gamma+1-\gamma)+tk^2/2\bigr).
+\]
+Here $|Z/n|<1$. The linear terms in the log of the product combine
+with $tk^2/2$ to give $(\gamma-1)k^2/(2n)+k/(2n)$.
+Since $i/|n|\le2/3$, the log tails cost at most
+$3\sum_{i<k} i^2/|n|^2\le4k^3/N^2$. With
+$|\log\gamma+1-\gamma|\le|\gamma-1|^2$ this yields
+\[
+ \log |S_k|\le
+ 4k(C/M)^2+2(C/M)k^2/N+k/N+4k^3/N^2\le10^6B .
+\]
+The cancellation removes a term of order $k^2/N$ that would be
+too large at the upper end of the sum.
+
+\paragraph{Ordinary coefficients.}
+By \eqref{eq:ordinary-positive} the joint Taylor coefficients of
+$P_m(t,a)$ are nonnegative. Applying \eqref{eq:rank-paired} at
+$|t|,|a|$ and using $m!\ge(m/e)^m$ for $m>0$ gives
+\[
+ |P_m(t,a)|\le
+ \exp\bigl(|a|+|t|^2m(m+|a|)^2/24\bigr),
+\]
+also valid for $m=0$. For the columns in \eqref{eq:ordinary-physical}
+use $a=h\sigma/t$ and $m=k-h$. The factor $e^{-h}$ leaves
+$|a|-h\le12h/N$, and $|\sigma|\le6/N$. For the rooted coefficients
+use $a=1$, $m=k-1$. In both cases $m+|a|\le2K$. Hence
+$|C^{\rm col}_{kh}|$, $|\Gamma^u_k|$ and $|\Gamma^g_k|$ on the
+respective ranges are bounded by the exponential of
+\[
+ 5+\log K+3HK/N+64K^3/(24N^2)\le10^7 B ,
+\]
+using $HK/N\le32\sqrt{4913\cdot10^5}\,B$.
+This is one place where the internal cutoff matters.
+
+\paragraph{True internal weights.}
+Compare at the real point $x_*=4/N$. Every successful graph in
+either internal weight has connected underlying graph and hence
+at least $h-1$ occupied pairs. The strong singleton is included
+and the walk singleton has weight zero. For a graph with $l$
+occupied pairs the density-dependent part of its scaled weight is
+\[
+ (xZ)^{h-1} x^{l-h+1} q^{P_h-l} y^{-P_h},
+ \qquad P_h=\binom h2 .
+\]
+The remaining power of $x$ after pairing with $Z$ has modulus
+at most its value at $x_*$. For $|x|\le4/N$,
+$|t/x-1|\le |x|/(2(1-|x|))$ implies
+$|t/2-\log(t/x)|\le2|x|$. Thus the ratio in modulus from
+$(xZ)^{h-1}$ costs at most $e^{14h/N}$. For the $q,y$ factors use
+$|\log(1-z)|\le2|z|$ for $|z|\le1/2$, giving a further factor
+at most $\exp(42P_h/N)$. The real graph terms are nonnegative,
+so the same comparison holds after summation. At $x_*$ we have
+$x_*^2K^3\le78608B$ and Lemma~\ref{lem:mass} applies with $Q_0$.
+It follows that
+\[
+ \max(|\nu_h|,|\omega_h|)
+ \le\exp\bigl(434Q_0+14h/N+21h^2/N\bigr)
+ \le\exp(10^{10}B),
+\]
+since $h^2/N\le1024Q_0/3$. The comparison avoids taking absolute
+values in a triangular inversion.
+
+Each sum has at most $K^2$ terms. Multiplying the preceding bounds,
+then allowing for the squared marginal and the subtraction, gives
+the stated bound since $\log K\le B$.
+\end{proof}
+
+\subsection{Interpolation on integer orders and continuous densities}
+
+Write $v=\mu/C$ in this subsection. For the order coordinate, apply
+Lemma~\ref{lem:grid} to $N,\ldots,2N$ with $d$ nodes, using all
+orders if fewer, and divide the chosen orders by $N$. Their cardinal
+polynomials have modulus at most two at every required $s$.
+For $v$ use the same rule with $d$ nodes on the grid
+$i/(16d^2)$, $0\le i\le16d^2$. If a density cardinal has maximum
+modulus $A$ on $[0,1]$, Markov's polynomial inequality bounds its
+derivative by $2d^2 A$ there. A nearest grid point is within
+$1/(32d^2)$, so $A\le2+A/16$, whence $A\le32/15<3$.
+The sum of absolute products of cardinals is therefore at most
+$6d^2$ on the integer orders and the full real density interval.
+
+At each pair of nodes use the rational value from
+Section~\ref{sec:nodes}. Interpolate by the tensor product of these
+cardinals and substitute $v=\mu/C$ to obtain $P(s,\mu)$.
+We show that this same polynomial gives both derivatives.
+
+Let $T_d(s,v)$ be the Taylor polynomial of $Y_*(s,Cv)$ about
+$(3/2,1/2)$ retaining degrees below $d$ in each coordinate.
+By Lemma~\ref{lem:band-disks} the coefficients in centered coordinates
+are bounded by $\exp(10^{12}B)$ by Cauchy's formula on unit circles.
+The real radii are both $1/2$. For $p=0,1,2$ this gives
+\[
+ \left|\partial_v^p\bigl(Y_*(s,Cv)-T_d(s,v)\bigr)\right|
+ \le E,\qquad E=200(d+1)^2\,2^{-d}\exp(10^{12}B).
+\]
+Indeed sum $4(j+1)^2 2^{-i-j}$ over $i\ge d$ or $j\ge d$,
+using $\sum_{j\ge0}(j+1)^2 2^{-j}=12$ and
+$d+j+1\le(d+1)(j+1)$.
+
+The computed data approximate $Y_K$ within $2^{-d}$.
+By Lemma~\ref{lem:real-cutoffs} the discrepancy from $T_d$ at
+the nodes is at most $E+2^{-d}+\Delta$. The interpolation reproduces
+$T_d$ at all required orders, even if fewer than $d$ order nodes
+are used, since then every required order is a node. Consequently
+\[
+ |P(s,Cv)-T_d(s,v)|\le6d^2(E+2^{-d}+\Delta)
+\]
+on that same set of orders for every $0\le v\le1$.
+At each fixed order the difference is a polynomial in $v$.
+Applying Markov's inequality up to twice costs at most $(2d^2)^2$.
+Since $\partial_c=(M/C)\partial_v$, the largest additional factor
+for conversion to \eqref{eq:units} is at most
+\[
+ \max\{1,nM/C,n^{2/3}M^2/C^2\}\le4N^{4/3}.
+\]
+Thus in every unit the error relative to $Y_*$ is at most
+\[
+ 4N^{4/3}\bigl(E+24d^6(E+2^{-d}+\Delta)\bigr)<2^{-b}/2.
+\]
+For the numerical inequality, $\log d\le33B$ gives
+$E<\exp(-10^{13}B)$, while $\Delta\le\exp(-10^6B)$.
+Even $4N^{4/3}(1+72d^6)$ has logarithm below $210B$.
+Adding the real truncation error proves the requested accuracy
+on this branch, including both density endpoints.
+
+There are at most $d^2$ node pairs. All have rational coordinates
+of bit length $O(\log(2N)+\log(d+1)+\log(C+1))$. The node selection
+costs polynomial time in $B$ by Lemma~\ref{lem:grid}. Each cardinal
+is an explicit product of fewer than $d$ linear factors with rational
+coefficients of polynomial bit length. Clearing their denominators
+by a product and expanding gives polynomial bit length as well,
+since there are at most $2^d$ terms per coefficient in the expansion.
+The same conclusion holds on summing the at most $d^2$ weighted
+products and rescaling, using the nodal bit bounds. Dense polynomial
+arithmetic therefore gives the rational coefficients in bit time polynomial in $L$ (in $L_0$ for covariance), including the at most $2(r+1)d^2$ entries for
+Theorem~\ref{thm:band} or $d^2$ for Theorem~\ref{thm:center}.
+The degrees are below $d$ in each variable and $B\le L$ in the
+marked case. Only the nodal values enter the algorithm. The Taylor
+coefficients and the true internal weights enter the error proof
+alone.
+
+For the scaled value in Theorem~\ref{thm:center}, put
+$u=\lceil(4/3)\log_2(2N)\rceil$. It is the least integer with
+$2^{3u}\ge(2N)^4$, hence computable by integer comparisons.
+Run the algorithm with $b+u$, including a fresh branch test.
+Then $n^{4/3}2^{-(b+u)}\le2^{-b}$ and the increased input bound
+is still $O(L_0)$.
+
+
+\section{Examples and limits of the construction}
+
+\subsection{A complete three-label calculation}
+
+This example of the finite subroutine is outside the order range of the theorems. Read the three unordered pairs cyclically as $a\to z_1$, $z_1\to b_0$, $b_0\to a$. Write $+,-,0$ for the reference orientation, its reverse and absence, with masses $x,x,q$. Of the 27 words, only $+++$ and $---$ put $z_1$ in the root strong component. For $W_0$ we need a final minus or two initial pluses. For $W_1$ we need two initial pluses or $---$. In the latter word the walk $a,b_0,z_1,a,b_0$ works although no simple path through the mark does.
+
+The triangular calculation gives
+\begin{align*}
+ R_{21}&=x/y,\quad R_{32}=1-\eta^2,\quad
+ R_{31}=(1-\eta^2)/(2y)-\eta R_{21},\\
+ u&=(1,x/y,x^2(3-2x)/(2y^3))^\top,\\
+ v&=(1,0,x^3/y^3)^\top,\qquad
+ w=(0,x/y,(x^2+x^3)/y^3)^\top .
+\end{align*}
+With $a_2=a_3=2y^3$, the divisor for placing $b_0$ is two and only $h=3$ contributes to $W_1$. Both calculations give
+\[
+ U_1=2x^3,\qquad W_0=x+x^2-x^3,\qquad W_1=x^2+x^3 .
+\]
+For example the four density nodes at $c=3x$ give
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$x$ & $U_1$ & $W_0$ & $W_1$\\\midrule
+$1/3$ & $2/27$ & $11/27$ & $4/27$\\
+$7/18$ & $343/2916$ & $2807/5832$ & $1225/5832$\\
+$4/9$ & $128/729$ & $404/729$ & $208/729$\\
+$1/2$ & $1/4$ & $5/8$ & $3/8$\\\bottomrule
+\end{tabular}
+\end{center}
+At the last point use $\eta=0$ directly, or polynomial continuity. Interpolating gives the exact cubics. For $W_1=c^2/9+c^3/27$ at $c=1$ we recover $3W_1'=1$ and $3^{2/3}W_1''=4\cdot3^{2/3}/9$.
+
+\subsection{A small residual fit}
+
+To see what selection does to a fitted error, take $n=20$, $x=1/20$, $K=7$, $r=2$. This rational diagnostic isolates the transfer, outside the theorem's band. For $\ell=1,2$ take rows $\ell,\ldots,7$ and retain columns $\ell,\ldots,6$. Put $A_{kh}^*=R_{kh}/u_k$ and $t_k=1$ for strong, $t_k=k-1$ for walks. Solve
+\[
+ ((A^*)^\top A^*+2^{-40}I)z=(A^*)^\top t
+\]
+exactly and extend by zero. This row scaling and penalty are for illustration. Compute the exact vector $z_0=v$ or $w$ by \eqref{eq:extension}. For $e_j=R f_{\ell,j}(\Theta)(z_0-z)$ each entry below is the ceiling of $10^6$ times the indicated error.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Quantity & $j=0$ & $j=1$ & $j=2$\\\midrule
+Strong $\|e_j\|_u$ & 2315 & 789 & 227\\
+Strong $|\sum a_k(e_j)_k|$ & 2 & 4 & 3\\
+Walk $\|e_j\|_u$ & 62560 & 19030 & 5260\\
+Walk $|\sum a_k(e_j)_k|/19$ & 1 & 5 & 4\\\bottomrule
+\end{tabular}
+\end{center}
+In both cases the selected error can \emph{increase} after marking. It is the unmarked row norm that controls the other entries, not the unmarked selected error. These sums stop at seven. They say nothing about the omitted forward tail.
+
+\subsection{Following a relative query through the algorithm}
+
+Suppose two labels are available to relay a successful transmission.
+What is the conditional probability that exactly one qualifies? It is
+$2(W_1-W_2)/W_0$. Using separate relative approximations at $b$ bits
+could lose the difference. Section~\ref{sec:reduction} instead gives
+the following prescription for $r=2$.
+\[
+ \widetilde b=b+24+3d_N,\qquad
+ \widetilde B=10+d_N+C^3+\widetilde b .
+\]
+Indeed $2(W_1-W_2)\ge 1/(2^{18}\, 8^{d_N})$ by the path and absence
+witness. Four times the absolute error at this precision is
+already small enough for the numerator. The denominator is at least
+$x$, and the ratio bound gives the requested $2^{-b}$ relative error.
+
+For $N<51^3\widetilde B$ use all eligible orders with the exact
+density interpolants. Otherwise put $d=10^{14}\widetilde B$ and
+$K=\lceil(4096N^2\widetilde B)^{1/3}\rceil$. There are at most
+$d^2$ node pairs. At each, the following work suffices for all three
+walk values together.
+\begin{enumerate}
+\item Use the common list of $p=O(d\log(K+1))$ columns, omitting
+the walk singleton. Construct column, target and selection entries
+to absolute tolerance $2^{-40000d}$. Each uses $O(1+\log K)$ pieces
+of degree $O(\widetilde B^2)$ in the row index. Use the short recurrence
+of Appendix~\ref{app:ordinary} for columns and target, and its
+log-factorial formula for the selection.
+\item On each intersection use power sums for the Gram entries and
+the products with the target and selection. This uses
+$O((p+1)^2(1+\log K)\widetilde B^4)$ rational operations after
+entry construction. Solve \eqref{eq:ridge} once with penalty
+$2^{-20000d}$ in $O(p^3)$ operations. The minor bounds in
+Section~\ref{sec:nodes} keep the bit lengths polynomial.
+\item Insert the three weights $f_{2,j}$, $0\le j\le2$, in the
+column sums. Interpolate the three sets of values as in
+Section~\ref{sec:surrogate}. Form the difference and ratio only after
+obtaining the band polynomials. The numerator and denominator each
+have degree $O(\widetilde B)$ per variable.
+\end{enumerate}
+The ratio is a value query. Neither the long row interval nor the
+possibly large order grid needs an unrestricted scan. The next
+example shows how late the savings can start.
+
+
+\subsection{A budget that exposes the constants}
+
+Take $M=1024$, $C=2$, $b=20$ and $r=6$. Since $N=2^{30}$ and $d_N=31$, seven prescribed arcs can cost as little as $2^{-217}$. The relative calculation uses $b'=237$, $L'=292$, $B'=286$. The threshold $51^3B'=37\,938\,186$ is below $N$. The output has fourteen tables. The cutoff is $K=110\,537\,230$, with $H=K$, so no internal tail is charged. The forward charge is at most $4\cdot2^{155}e^{-9152}<2^{-239}$ and the remaining error is below $2^{-238}$ in each unit.
+
+This example uses $d=2.86\cdot10^{16}$ and an entry precision of $1.144\cdot10^{21}$ bits. There are $(N+1)d>3\cdot10^{25}$ node pairs. Every order is selected and the support keeps every internal size. These are consequences of the sufficient constants, compatible with polynomial cost since the counts are then bounded by polynomials in $B'$. For contrast, $M=14$ with the other inputs unchanged gives $B'=142$, so the exact branch uses all 456 eligible orders from 5033 to 5488. For an example of genuine thinning in the estimates, $M=2^{100}$ with the same other inputs gives $B'=2446$ and $d=2.446\cdot10^{17}$ against $2^{300}+1$ possible orders. Here $K>10^{62}$ and $H<10^{37}$. The fitting support uses its own cutoff $\sqrt{1024K(10d)}<10^{43}$, also much smaller than $K$. These calculations trace budgets only. We have not run the full band algorithm at scale.
+
+
+\subsection{What would sampling have to deliver?}
+
+For a matched comparison on the large branch, give a sampler the same interpolation nodes and both analytic cutoffs. Observe the marked event indicators through $r_*$ with both cutoffs imposed in each independent graph at a node. Keep deterministic zeros for larger indices. For failure budget $0<\delta<1$, put
+\[
+ A_1=96d^6(2N)^2,\qquad \xi=2^{-b}/(4A_1).
+\]
+By Hoeffding's inequality \cite{Hoeffding} and a union bound,
+$\lceil\log(4(r+1)d^2/\delta)/(2\xi^2)\rceil$ graphs per node suffice to give all means within $\xi$ simultaneously with probability at least $1-\delta$. Independence among marks is unnecessary. The means estimate $Y_*$ directly. The interpolation and derivative amplification is at most $6d^2(2d^2)^2\,4N^{4/3}\le A_1$, so this adds at most $2^{-b}/4$ to the real cutoff and Taylor errors. For relative values use $b'$ throughout and retest the branch. This sufficient budget for ordinary sampling grows exponentially in the number of bits. It is no lower bound on randomized algorithms.
+
+\subsection{What could transfer?}
+
+The method separates a statistical question from a numerical one. Does the matrix extending an internal set turn the desired multipliers into bounded operators on observable errors? If so, can one access and sum the resulting rows economically? The first question can be tested before devising a fast coefficient routine. Conversely, a rapid unmarked calculation would not justify arbitrary queries on hidden sizes.
+
+Without exchangeability, the location of an outside label could change its entrance probability. The scalar quotient and the uniform placement factors would then require new arguments. For arbitrary events there is no reason to expect the factorial contraction. Even for this law, the logarithmic estimate at fixed drift relies on the cancellation in the complex selection and the forward tail on the $n^{2/3}$ scale. It gives no comparable fixed-cost statement for unbounded drift. A useful next question is whether much smaller certified degrees can be obtained for these same observables. Neither a hardness result outside the stated model nor a practical crossover follows from the construction.
+
+\appendix
+
+
+\section{Access to ordinary columns on integer intervals}\label{app:ordinary}
+
+At an interpolation node the row index may be exponentially larger
+than the input length. We first bound a Taylor series whose coefficients
+can be extracted without visiting the earlier rows. A second interpolation,
+now in the row index, makes the resulting entries summable. The estimates
+for these two steps are different. Positivity controls Taylor truncation
+on integer rows. Only the truncated expression needs an analytic extension
+in the row index.
+
+\subsection{The symmetric quotient and its tree term}
+
+Locally $a$ denotes a shift parameter. With $A$ taken at $y=e^{-t}$ and
+$Z=e^{t/2-1}/t$, put
+\[
+ P(z)=\frac{A(Ze^{at/2}z)}{A(Ze^{-at/2}z)},\qquad
+ P_m(t,a)=[z^m]P(z).
+\]
+The two-argument notation distinguishes this coefficient from a pair
+count. All series in $z$ are formal. For positive integral $a$, the
+quotient before the substitution $z\mapsto Ze^{-at/2}z$ is
+$A(e^{at}z)/A(z)$, the spacing-one case of the parking function
+identity of Kung and Yan \cite[Theorem~6.3]{KungYan} with enumerator
+variable $e^t$. Their factorial moment formulas
+\cite[Theorems~1.1 and 7.1]{AAM} already involve the falling factorial
+ratios used below. We need growing precision and generally nonintegral
+shifts, for which we use the formal quotient directly.
+
+Since $A'(z)=A(e^t z)$ and $e^{-h\sigma}=\eta^h$, we have
+\begin{equation}\label{eq:ordinary-physical}
+ \begin{aligned}
+ C^{\rm col}_{kh}&=e^{-h-atm/2}P_m(t,a)
+     &&(m=k-h\ge0,\ a=h\sigma/t),\\
+ \Gamma^u_k&=e^{tm/2}P_m(t,1)&& (m=k-1).
+ \end{aligned}
+\end{equation}
+The column is zero for $k<h$. Write $Y=z\exp(Y-1)$ with $Y(0)=0$ and
+$W=(1-Y)^{-1}$. Decomposing labelled undirected graphs into components
+gives
+\begin{equation}\label{eq:ordinary-positive}
+ [z^j]\log P(z)=
+ \frac{e^{-j+tj/2}}{j!\,t^j}\,2\sinh(atj/2)
+ \sum_{G\ {\rm connected\ on}\ [j]}(e^t-1)^{|E(G)|}
+ \qquad(j\ge1).
+\end{equation}
+Indeed the total graph weight on $j$ labels is $e^{t\binom j2}$.
+A connected graph supplies at least $j-1$ powers of $t$ and the
+hyperbolic sine at least one. Each coefficient is therefore entire
+in $(t,a)$ with nonnegative Taylor coefficients. At $t=0$ only trees
+survive, with the linear shift giving $a$ times a choice of root.
+The rooted tree decomposition gives $Y$, so $\log P-aY$ still has
+nonnegative coefficients in all three variables. Exponentiation proves
+the analogous positivity and analyticity of each $P_m$.
+
+Under $z=Y e^{1-Y}$ one has $dz/z=(1-Y)dY/Y$. Consequently for $m\ge1$
+\begin{equation}\label{eq:ordinary-tree}
+ \begin{aligned}
+ f_m^0&=[z^m]W e^{aY}=e^{-m}(m+a)^m/m!,\\
+ p_m^0&=[z^m]e^{aY}=P_m(0,a)=a f_m^0/(m+a),\\
+ b_m^0&=[z^m]W=e^{-m}m^m/m!,\qquad [z^m]Y=b_m^0/m .
+ \end{aligned}
+\end{equation}
+At $m=0$ take $f_0^0=p_0^0=b_0^0=P_0(t,a)=1$. In particular
+$\Gamma^u_k\ge p_{k-1}^0|_{a=1}=e b_k^0/k\ge k^{-3/2}$, using
+$k!\le e\sqrt{k}(k/e)^k$ by the trapezoidal bound for $\log$.
+
+\subsection{A uniform bound relative to the tree term}
+
+\begin{lemma}\label{lem:ordinary-majorant}
+For $m\ge1$, $t,a>0$, let $r_0=tm^{3/2}$,
+$B_r=1+r^2/4+r^4/64$ and
+\[
+ H_m(t,a)=1+(m+a)
+ \left(\frac t2+\frac{t^2(4m+a)}{24}\right)\sqrt{2m}.
+\]
+Then
+\begin{equation}\label{eq:ordinary-bound}
+ \frac{P_m(t,a)}{p_m^0}
+ \le e^{t^2m(m+a)^2/24}
+ \min\left\{1+\frac ma,\, B_{r_0}H_m(t,a)\right\}.
+\end{equation}
+In particular the prefactor stays bounded at bounded $t\sqrt m(m+a)$.
+\end{lemma}
+
+\begin{proof}
+Set $\ell(s)=\log(\sinh(ts/2)/(ts/2))$, continuously at zero,
+$L(s)=s\ell(s)$ and $\xi=e^{-at/2}$. Form the ordinary series
+$b(z),f(z)$ with coefficients
+\[
+ b_m=b_m^0 e^{L(m)},\qquad f_m=f_m^0 e^{m\ell(m+a)}.
+\]
+We have $P(z)b(\xi z)=f(z)$. To see this, put $w=Ze^{at/2}z$
+and multiply both $A(w)$ and $A(e^{-at}w)$ by
+$\sum_{l\ge0}(-ye^{-at}w)^l y^{\binom l2}/l!$.
+Relative to $[w^m]A(w)$ the two coefficients become
+$(1-e^{-at}y^m)^m$ and $e^{-atm}(1-y^m)^m$ by the binomial theorem.
+Substitution of $w$ gives $f_m$ and $\xi^m b_m$.
+
+For $u>0$ the second derivative of $\log(\sinh u/u)$ lies in
+$[0,1/3]$. Indeed $u^{-2}-(\sinh u)^{-2}$ decreases from $1/3$ since
+$\sinh^3 u\ge u^3\cosh u$. For the latter inequality compare
+logarithmic derivatives. After multiplication by $u\sinh u\cosh u$
+the difference is $u(3+2\sinh^2u)-3\sinh u\cosh u$, zero at the
+origin with derivative $4\sinh u(u\cosh u-\sinh u)\ge0$. Thus
+\[
+ 0\le\ell''(s)\le t^2/12,\quad
+ 0\le L'(s)\le t^2s^2/8,\quad 0\le L''(s)\le t^2s/4 .
+\]
+Since $P_m\le f_m$ and $\ell(s)\le t^2s^2/24$, we obtain the first
+option in \eqref{eq:ordinary-bound}.
+
+For the second option we quantify the cancellation in the quotient.
+Let $b_m(\rho)=b_m^0 e^{\rho L(m)}$ for $0\le\rho\le1$ and
+$d(\rho)=1-1/b(\rho)$, where reciprocation acts on series.
+The ratios $q_i=b_i(\rho)/b_{i-1}(\rho)$ increase. At $\rho=0$
+they are $e^{-1}(1+1/(i-1))^{i-1}$ with the power taken as one
+at $i=1$, and $L$ is convex. Suppressing $\rho$, the identity
+$b=1+db$ gives $d_1=b_1$ and
+\[
+ d_n=\sum_{j=1}^{n-1}d_j b_{n-1-j}(q_n-q_{n-j})\ge0
+ \qquad(n\ge2)
+\]
+by induction. Moreover $\partial_\rho d=(1-d)^2\partial_\rho b$
+is coefficientwise nonnegative. In fact for $F(0)=0$, expand
+$(1-d)^2\sum F(n)b_n z^n$ using $b=\sum_{p\ge0}d^p$.
+Each composition $n=i_1+\cdots+i_p$ has weight $\prod_s d_{i_s}$
+multiplied by $F(n)$ for $p=1$ and otherwise by
+\[
+ F(n)-F(n-i_1)-F(n-i_p)+F(n-i_1-i_p).
+\]
+These factors are nonnegative for $F=L$.
+
+At $\rho=0$ the inverse gives $d(0)=Y$. Returning to $\rho=1$,
+we have $(1-Y)(b-W)=(d-Y)b\ge0$, whence coefficientwise
+\[
+ 0\le d-Y=(1-d)(1-Y)(b-W)\le (1-Y)^2(b-W).
+\]
+Use the same composition calculation with $Y,W$ and $F=e^L-1$.
+The difference for $p\ge2$ is at most
+$i_1i_p e^{L(n)}(t^2n/4+t^4n^4/64)$ by the bound on $F''$.
+With $\theta=z\partial_z$ the total series of the weights including
+$i_1i_p$ is $(\theta Y)^2 W=Y^2W^3\le YW^3=\theta W$ since
+$YW^3-Y^2W^3=YW^2$. The one-part term and $[z^n]Y=b_n^0/n$ now give
+\[
+ [z^j]Y\le d_j\le ([z^j]Y)e^{L(j)} B_{tj^{3/2}} \qquad(j\ge1).
+\]
+
+For fixed $m$, the numbers $\mu_j=d_j b_{m-j}/b_m$, $1\le j\le m$,
+sum to one. Convexity and $L(0)=0$ give $L(j)+L(m-j)\le L(m)$.
+Hence $\mu_j\le B_{r_0}\mu_j^0$, with superscript zero denoting
+$t=0$. For integer $s$ write
+\[
+ \psi_s=f_s/b_s=(1+a/s)^s e^{\delta(s)},\qquad
+ \delta(s)=s(\ell(s+a)-\ell(s)).
+\]
+Since $P(z)=f(z)(1-d(\xi z))$, we obtain
+\[
+ \frac{P_m}{f_m}=\sum_{j=1}^m\mu_j
+ \left(1-\xi^j\frac{\psi_{m-j}}{\psi_m}\right).
+\]
+The power increases from one at zero and
+$0\le\delta'(s)\le at^2(4s+a)/24$ by the derivative bounds.
+Each parenthesis thus exceeds or equals its nonnegative value at
+$t=0$ by at most $aj(t/2+t^2(4m+a)/24)$. The mean of $j$ at zero is
+\[
+ \frac{[z^m](\theta Y)W}{b_m^0}
+ =\frac{[z^m](W^2-W)}{b_m^0}
+ =\sum_{i=1}^m w_i\le\sqrt{2m},\qquad w_i=(m)_i/m^i .
+\]
+The substitution in \eqref{eq:ordinary-tree} gives the sum. For the
+bound, $i w_i=m(w_i-w_{i+1})$, so $\sum i w_i=m$ and
+$(\sum w_i)^2\le2\sum i w_i$ since $w_i\le1$. At zero the average
+of the parentheses is $p_m^0/f_m^0=a/(m+a)$. Multiplying back by
+$f_m$ proves the second option. When $a>m$ the first prefactor
+is at most two, and when $a\le m$ the second is bounded by
+$B_{r_0}(1+\sqrt2\,r_0+5\sqrt2\,r_0^2/12)$.
+\end{proof}
+
+\subsection{Computing row polynomials}
+
+\begin{lemma}[Ordinary access]\label{lem:access}
+Let $K\ge2$, $1\le h\le K$ and $Q$ be integers, $0<x\le1/4$
+rational and $0<\epsilon<1/2$. Suppose
+\[
+ Q\ge1+x^2K^3+\log(K+1)+\log(1/\epsilon),
+ \qquad h^2\le1024KQ .
+\]
+On $1\le k\le K$ one can construct piecewise rational polynomials in
+$k$ for $C^{\rm col}_{kh},\Gamma^u_k,\Gamma^g_k$ and their first two
+$D$ derivatives, to absolute error $\epsilon$ per entry on the
+integers. The scale $Z$ may be held fixed at its given value or
+differentiated. There are $O(1+\log K)$ pieces per array and the
+bit cost is polynomial in $Q$ and the input length of $x$.
+An integer budget suffices as precision input.
+\end{lemma}
+
+\begin{proof}
+We give the algorithm in stages. Each jet consists of a value and
+its first two derivatives at the specified density.
+
+\smallskip
+\noindent\textit{Truncation before extraction.}
+Let $\tau=x\partial_x$, so $D=y\tau$ and
+$D^2=y^2\tau^2-xy\tau$. The coefficients of $t/x,\sigma/x$ start
+with one and in degree $i$ lie in $[0,2^i]$. For either series $g$,
+$\tau\log g$ and $\tau^2\log g$ are the mean and variance of the
+index under its normalized terms. Summing $i(2x)^i$ and $i^2(2x)^i$
+bounds them by $8x$ and $24x$. The same absolute bounds hold for
+$\log a$ by subtraction for $a=h\sigma/t$, and trivially for $a=1$.
+
+Write $P^{[J]}_m$ for the truncation through degree $J$ in $t$ at
+the physical $a$. By \eqref{eq:ordinary-positive}, every monomial
+$t^j a^l$ in $P_m$ satisfies $l\le j+m$. Each connected factor
+contributes at most one excess power of $a$ over its $t$-degree.
+The first two $\tau$ derivatives of its logarithm are bounded
+in modulus by $5j+8xm$ and $24x(m+2j)$. Positivity therefore gives,
+for $i=0,1,2$,
+\[
+ |\tau^i(P_m-P_m^{[J]})|
+ \le P_m(2t,a)\sup_{j>J}2^{-j}
+       \bigl(1+(5j+8xm)^2+24x(m+2j)\bigr).
+\]
+Here $t\le4x/3$, $\sigma\le2x$, and $1\le\sigma/t\le1+2x$ since
+$\sigma-t=\log(1+x^2/q)$. Thus $m+a\le3K/2$ and
+$t\sqrt m(m+a)\le2\sqrt Q$. In the column,
+$a-h\le2xh$ and $atm\le2xKh\le64Q$.
+By the first option in \eqref{eq:ordinary-bound},
+$e^{-a}P_m(2t,a)\le\exp(2Q/3)$, as
+$e^{-a}f_m^0\le1$.
+
+To hold $Z_0=Z(x)$ fixed, multiply the right sides of
+\eqref{eq:ordinary-physical} at a variable density by $(Z_0/Z)^m$
+before differentiating. At the evaluation point this ratio is one,
+and its first two derivatives cost $O((K+1)^2)$, since
+\[
+ \rho=D\log Z=x(1/2-1/t),\qquad D\rho=y\rho+x^2/t^2.
+\]
+Conversely if $f_0$ uses fixed scale, the varying-scale derivatives
+at this point are
+\[
+ Df=Df_0+m\rho f_0,\qquad
+ D^2f=D^2f_0+2m\rho Df_0+(m^2\rho^2+mD\rho)f_0 .
+\]
+The exponential factors in \eqref{eq:ordinary-physical}, combined
+with $e^a$, and the factor $k-1$ for $\Gamma^g_k$ thus cost at most
+$\exp(O(Q))$ through both derivatives. The product rule and the
+geometric bound above allow $J=O(Q)$ for error below
+$e^{-Q}/4$. For example bound the polynomial in $j$ times
+$2^{-j/2}$ by its sum over all $j\ge0$ and increase $J$ until the
+remaining geometric factor pays for the displayed bounds. Treat
+$m=0$ separately. The rooted singleton is one, the column diagonal
+is $e^{-h}$ rounded to tolerance and all their positive-order jets
+are zero. Rows $k<h$ stay exactly zero.
+
+\smallskip
+\noindent\textit{Order of computation for a column entry.}
+Given $k,h$, first handle the zeros and diagonal. Otherwise set $m=k-h$, $a=h\sigma/t$. The next three steps construct small polynomials $Q_j$, replace each power of their argument by one scalar $I_l$ at index $m$, and restore a common factorial factor. Thus, writing $q_{jl}=[W^l]Q_j$, the expression to evaluate is
+\[
+ e^{a-h-atm/2}(e^{-a}f_m^0)
+       \sum_{j=0}^J t^j\sum_{l=0}^{3j} q_{jl} I_l .
+\]
+The term that appears to require a sum of length $m+1$ is $I_2$. Its integral representation below is essential to the cost.
+\smallskip
+
+\noindent\textit{An extraction independent of the row length.}
+Define
+\[
+ p_s(X)=[v^{2s}]\left(\frac{\sinh(v/2)}{v/2}\right)^X .
+\]
+Formal logarithm and exponentiation give a polynomial of degree at
+most $s$. The two series used in the paired quotient are
+\[
+ \begin{aligned}
+ f(z)&=\sum_{s\ge0}t^{2s}p_s(\theta)(\theta+a)^{2s}We^{aY},\\
+ b(\xi z)&=\sum_{s,l\ge0}t^{2s+l}
+   \frac{(-a/2)^l}{l!}p_s(\theta)\theta^{2s+l}W .
+ \end{aligned}
+\]
+Conjugating $\theta$ by $e^{aY}$ gives
+$(W^3-W^2)\partial_W+a(W-1)$. Each application preserves
+divisibility by $W$ and increases degree by at most two.
+At $t$-degree $j=2s+l$ there are at most $3s+l$ applications,
+with $l=0$ for the numerator. Remove the numerator exponential
+and cancel $W$ from both series. Triangular division gives
+\[
+ P^{[J]}(z)=e^{aY}\sum_{j=0}^J t^j Q_j(W,a),\qquad
+ Q_0=1,\qquad \deg_W Q_j\le3j .
+\]
+Thus at a fixed shift only $O((J+1)^2)$ output coefficients are
+needed. All these operations use polynomial work in $J$ in the
+ring of jets.
+
+For $m\ge1$ put $I_l=[z^m]e^{aY}W^l/f_m^0$. Applying $\theta$ to
+the series gives
+\[
+ I_0=\frac a{m+a},\quad I_1=1,\qquad
+ l I_{l+2}=(m+a)I_l+(l-a)I_{l+1}\quad(l\ge1).
+\]
+The one further initial value is
+\begin{equation}\label{eq:ordinary-integral}
+ I_2=\sum_{j=0}^m\frac{(m)_j}{(m+a)^j}
+ =(m+a)\int_0^\infty e^{-au-m(u-\log(1+u))}\,du .
+\end{equation}
+Indeed the change in \eqref{eq:ordinary-tree} cancels one $W$,
+and integrating the binomial expansion of $(1+u)^m$ gives the
+same finite sum. Use the integral and the recurrence through $3J$.
+Replace $W^l$ by $I_l$ in each $Q_j$ and restore $f_m^0$ with
+the normalization described next.
+
+\smallskip
+\noindent\textit{Removing factorials.}
+For $\operatorname{Re} z>0$ define
+\[
+ E(z)=(z+1/2)\log(1+1/z)-1
+     =\int_0^1\frac{s(1-s)}{2(z+s)^2}\,ds,\qquad
+ G(z)=\sum_{i\ge0}E(z+i).
+\]
+Integration by parts proves the identity. For $w=\operatorname{Re} z$,
+$|G(z)|\le(w^{-2}+w^{-1})/12$. Since
+$\log(\sqrt{m+1}\,b_{m+1}^0/(\sqrt m\,b_m^0))=E(m)$, telescoping
+gives a continuation from positive integers to $\operatorname{Re} m>0$ via
+\begin{equation}\label{eq:ordinary-factorial}
+ b_m^0=\frac{\exp(-1+G(1)-G(m))}{\sqrt m},\qquad
+ e^{-a} f_m^0=b_m^0 \exp\left(-\int_0^a\frac{s}{m+s}\,ds\right).
+\end{equation}
+Use the positive square root on the real axis. Compute the final
+exponent as $m\log(1+a/m)-a$. Combine the remaining exponential
+as $e^{a-h-atm/2}$ or $e^{1+tm/2}$, avoiding a separate $e^a$.
+
+\smallskip
+\noindent\textit{Disk bounds and integer interpolation.}
+Partition the positive $m$ range into intervals $R\le m<2R$ for
+powers of two $R$, clipping the last interval. On
+$|m-3R/2|\le R$ the extension \eqref{eq:ordinary-factorial}
+satisfies $|e^{-a}f_m^0|\le2$ because $\operatorname{Re} m\ge1/2$ and
+$\operatorname{Re}(s/(m+s))\ge0$. The integral \eqref{eq:ordinary-integral} is
+holomorphic there, with $|I_2|\le|m+a|/a$. Its first two shift
+derivatives insert powers of $-u$ and differentiate the scalar
+factor. Since $a\ge1$, their bounds follow from
+$\int_0^\infty u^j e^{-au}\,du=j!/a^{j+1}$. The recurrence now
+bounds all $I_l$ through $3J$ and their first two shift derivatives
+by $(10U)^{O(J+1)}$ for $U=K+J+16$.
+
+For clarity, in the coefficient $1$-norm, $\|p_s\|_1\le4/3$.
+Indeed $\sinh(v/2)/(v/2)-1$ has norm below $1/4$ at radius one.
+Taking absolute coefficients in the formal logarithm and exponential
+then costs at most $\exp(\sum_{i\ge1}4^{-i}/i)=4/3$.
+On $|a'-a|\le1$ each conjugated differential operation, also with
+the added shift, costs at most $12U$ in this norm at degrees
+through $3J+1$. There are at most $2j$ operations per input term
+of positive degree $j$ in $t$. Including the scalar shifts and at
+most $j+1$ terms, each input after cancellation of $W$ has norm
+at most $(100U)^{5j}$. Expanding the unit inverse by compositions
+costs at most a further $2^j$ including the numerator choice.
+Thus $\|Q_j\|_1\le(100U)^{6j}$, with shift derivatives controlled
+by Cauchy's estimate. All jets of the combined exponential factors
+used here have size $\exp(O(Q))$ on the row disk since
+$|m|\le5K/2$ and $xKh\le32Q$. For the fixed-scale correction
+differentiate first at $Z=Z_0$, obtaining polynomials in $m$.
+Altogether a disk bound $B_*$ has
+\[
+ \log B_*=O\bigl(Q+(J+1)\log U\bigr).
+\]
+
+Interpolate each truncated jet at $D_*$ integer nodes of
+Lemma~\ref{lem:grid}, or all points if fewer. A Taylor polynomial
+of degree below $D_*$ gives uniform error $2^{1-D_*}B_*$ by the
+radius ratio $1/2$. Reproduction of this polynomial and a cardinal
+norm at most $2D_*$ give error at most
+\[
+ (1+2D_*)2^{1-D_*}B_*+2D_*2^{-D_*}
+\]
+for nodal errors $2^{-D_*}$. A short interval has only nodal error
+on its integers. Taking $D_*=O(Q+(J+1)\log U)$ makes this less
+than $e^{-Q}/4$. Rational cardinal products with dyadic data,
+including translation to $k$, have polynomial bit length by
+multiplying their integer factors and clearing the denominators.
+Since $e^{-Q}<\epsilon$, this proves the required precision once
+the nodal computation is justified.
+
+\smallskip
+\noindent\textit{Nodal computation and bit lengths.}
+First consider a request for absolute accuracy $2^{-p}$ in
+\eqref{eq:ordinary-integral} at a real integer node. Put
+$L_*=\sqrt m+a$ and substitute $v=L_*u$, keeping this rescaling
+constant when taking shift derivatives. The exponential is at most
+$e^{-v/16}$ for $v\ge1$. Either $a/L_*\ge1/2$ or $m/L_*^2\ge1/4$,
+in which case use $u-\log(1+u)\ge u^2/(2(1+u))$.
+On a disk of radius $1/4$ about any point on the nonnegative
+$v$-axis its modulus is below two. Indeed for $w=v/L_*$,
+\[
+ \operatorname{Re}(w-\log(1+w))\ge
+ -\frac{(\operatorname{Im} w)^2}{2(1+\operatorname{Re} w)^2},
+\]
+so the log modulus is at most $1/4+1/18$.
+Derivatives add at most two powers of $-v/L_*$ and the derivative
+of $(m+a)/L_*$. Truncate at $O(p+\log U)$ by integrating the
+exponential tail with those polynomial factors. Integrate Taylor
+polynomials of degree $O(p+\log U)$ on panels of length $1/4$
+about their midpoints. The radius ratio is at most $1/2$ and the
+number of panels is $O(p+\log U)$. Local series follow by truncated
+logarithm and exponentiation.
+
+For $G(z)$ at real $z\ge1/2$, the tail past $2^{p+3}$ is below
+$2^{-p}/4$. Treat index zero separately. On a dyadic block
+$R\le i<2R$, the disk $|i-3R/2|\le R$ gives
+$|E(z+i)|\le1/(3R^2)$. Taylor expansion of degree $O(p+1)$ on
+each of $O(p+1)$ blocks suffices since the block length costs $R$
+and $\sum_R R^{-1}\le2$. Sum polynomial powers over the integers
+exactly by telescoping $(i+1)^{j+1}-i^{j+1}$ and solving in
+increasing degree. All endpoints and power sums have polynomial
+bit length.
+
+Here is a guard precision rule for these computations. In the outer
+extraction regard the integral and $G$ as single evaluations. Bound
+the binary logarithms of the magnitudes of operands and of reciprocals
+of nonzero divisors from above by an integer $P_*$, enlarging it
+to cover the positive part of each exponential argument.
+The bounds above also apply to partial products and sums by
+absolute coefficients. Divisions use integer indices, $m+a$,
+positive square roots, or factors such as $t\ge x$ with reciprocal
+of polynomial bit length. Thus $P_*$ can be chosen polynomial
+in $Q$ and the input length. For perturbations below
+$2^{-P_*-2}$, each arithmetic or elementary function evaluation
+amplifies errors by at most $2^{O(P_*+1)}$, by the product and
+reciprocal rules and the elementary derivatives on this neighborhood.
+For $g$ operations, add $O((g+1)(P_*+1))$ bits to the desired
+precision, rounding after each operation. The outer count $g$ is
+polynomial and fixes the requested inner accuracy $p$.
+
+Only now size the panels and blocks and apply the same rule inside
+these finite calculations. Their intermediate logarithmic sizes
+are polynomial in $p$ and the outer sizes. Indeed the log series
+at each center uses powers of reciprocals with real denominators
+bounded away from zero, the exponential series after removing its
+constant uses products of at most the truncation degree, and the
+power sums have degree and endpoint bit lengths polynomial in these
+sizes. Square roots use bisection, logarithms use power-of-two
+reduction and a geometric series bound, and exponentials use range
+reduction and the factorial remainder. A negative argument certified
+below the cutoff for absolute error allows returning zero. This
+ordering avoids a precision choice depending on its own panel count.
+All operations, including writing the polynomials, therefore take
+the asserted bit time.
+\end{proof}
+
+\subsection{The selection factor and explicit band precision}
+
+Let $\gamma=nt$. By \eqref{eq:ordinary-factorial} applied to $n$
+and $n-k$, the continuation of $S_k=a_k Z^{1-k}$ to $|k|<n$
+is given by
+\begin{equation}\label{eq:ordinary-selection}
+ \begin{aligned}
+ \log S_k={}&\log(Z/n)+k(\log\gamma+1-\gamma)
+       +(\gamma-1)k^2/(2n)\\
+ &-\sum_{j\ge3}\frac{k^j}{j(j-1)n^{j-1}}
+       -\tfrac12\log(1-k/n)+G(n)-G(n-k).
+ \end{aligned}
+\end{equation}
+Indeed $S_k=(Z/n)(n)_k t^k\exp(k-ntk+tk^2/2)$ on integers.
+Expanding $-(n-k)\log(1-k/n)$ gives the indicated series after
+combining linear and quadratic terms. On dyadic $k$ disks with
+$K\le n/3$ one has $|k|\le5K/2\le5n/6$. At $1\le c\le3/2$,
+$n\ge5033$, the series costs at most $6|k|^3/n^2$ and the log and
+$G$ terms apart from the drift are bounded by absolute constants.
+The drift terms cost at most
+$|k|(\gamma-1)^2/2+|\gamma-1|\,|k|^2/(2n)$.
+Since $\gamma-1=O(c-1+1/n)$, these bounds give
+$\log |S_k|\le O(1+n(c-1)^3+K^3/n^2)$ by Young's inequality.
+Differentiation at fixed $n,k$ costs only polynomial factors in $n$
+through order two, using $Dt=x$, $D^2t=xy$.
+The same integer interpolation and bit estimates thus compute
+the selection jets to $2^{-p}$ in time polynomial in
+$p+\log(n+1)+1+n(c-1)^3+K^3/n^2$ and the length of rational $x$,
+using upper budgets for the real terms. The log series has geometric
+ratio at most $5/6$. Products with row polynomials can be summed on
+the common refinement by the power recurrence above.
+
+\begin{corollary}\label{cor:ordinary-band}
+On the large branch, let $d=10^{14}B$, $\zeta=2^{-40000d}$,
+$J_0=40001d$ and $U_0=N+J_0+16$, using $L_0$ for $B$ in the
+covariance calculation. At each rational node, for every required
+$h\le K$, the values $C^{\rm col}_{kh},\Gamma^u_k,\Gamma^g_k,S_k$
+can each be supplied on integer rows through $K$ to error below
+$\zeta$ in polynomial bit time in $B$ per array. It suffices to
+retain $t$-degrees through $J_0$ and use integer interpolation
+of order at most
+\[
+ D_0=2\bigl(40000d+20(J_0+1)\lceil\log_2(100U_0)\rceil+100\bigr).
+\]
+\end{corollary}
+\begin{proof}
+Here $K\le17N^{2/3}B^{1/3}\le N/3$, $x\le2/N$, $t\le4/N$,
+$m+a\le2K$, and $a-h\le4/3$ for the column. The value remainder
+costs at most $2^{-J_0}P_m(2t,a)$ before the exponential factors.
+The first option in \eqref{eq:ordinary-bound} charges exponent
+at most $(256/24)4913B$. Including the exponential factors and
+even $k-1$ gives at most $2^{-J_0}e^{10^5B}<\zeta/4$.
+Round $e^{-h}$ separately, using zero if $h\ge40000d+2$.
+
+For the truncated values, $U_0$ may replace $U$ in the preceding
+norm estimates. On the row disks $|I_l|\le(10U_0)^{l+1}$ by the
+recurrence and $|I_2|\le|m+a|/a$. The combined exponentials have
+modulus at most $e^3$ since $\operatorname{Re} m>0$ and $|m|\le5K/2$. Together
+with $\|Q_j\|_1\le(100U_0)^{6j}$ and $|e^{-a}f_m^0|\le2$ this
+gives disk bound $B_0=(100U_0)^{20(J_0+1)}$, including the
+rooted factor $k-1$. For the selection, $\gamma-1\le2C/M$,
+so the drift charge is at most
+$4|k|(C/M)^2+(C/M)|k|^2/n$. With $|k|\le5K/2$,
+$C^3\le B$ and the cubic series bound, $e^{10^6B}\le B_0$
+suffices. The interpolation error including nodal rounding to
+$2^{-D_0}$ is at most
+\[
+ (1+2D_0)2^{1-D_0}B_0+2D_0\,2^{-D_0}<\zeta/4 .
+\]
+The estimates use only $D_0=O(B^2)$, $O(1+\log K)$ pieces,
+and node inputs of polynomial bit length. A polynomial number of
+columns still has a common refinement of polynomial size.
+\end{proof}
+
+
+\paragraph{One sufficient working precision for band values.}
+Here are deliberately loose powers to make the nested computation explicit. At a real node put
+\[
+ R_0=100+D_0+J_0+\lceil\log_2(100U_0)\rceil+
+       \text{binary length of the node data}.
+\]
+Count an elementary function evaluated with a prescribed absolute error as one outer operation. For the outer extraction use log magnitude and log reciprocal bound $P=R_0^4$ and at most $g=R_0^8$ operations per sample. Indeed each of $O(J_0^2)$ input terms takes at most $O(J_0)$ applications to a polynomial of length $O(J_0)$, and even schoolbook series division and formation of the $p_s$ by truncated powers take $O((1+J_0)^5)$ operations. The bounds on $Q_j,I_l$ and the absolute products used to derive them cost $O((J_0+1)\log U_0)$ bits of magnitude. In $m\log(1+a/m)-a$ allow $\lceil\log_2 U_0\rceil+2$ bits of loss on the logarithm before subtraction. Compute $\log S_k$ at integer nodes by adding logarithms, replacing $\log (n)_k$ by the difference of log factorials from \eqref{eq:ordinary-factorial}. Compute no product of length $k$. Individual logarithmic terms before cancellation cost $O(\log U_0)$ bits of magnitude. The final positive exponential arguments are bounded by $10^6B+3$. Include the reciprocal of each logarithm argument and the reciprocal square roots in $P$.
+
+Use $p=D_0+20(g+1)(P+1)$ fractional bits for outer arithmetic and request error $2^{-p}$ from each inner call. Indeed with operands perturbed by at most $2^{-P-2}$, a binary operation or elementary function here multiplies the maximum accumulated error by at most $2^{8(P+1)}$, allowing also for adding the new rounding unit. For exponentiation use base two for log magnitude bounds and the natural exponent upper bound $P$. The margin maintains the perturbation condition at every step.
+
+For either inner call put $R_1=10^4(p+R_0)$.
+For $I_2$ integrate to $R_1$ on the quarter-length panels above with degree $R_1$ per panel. The omitted integral is at most $16U_0 e^{-R_1/16}$ and the disk estimate charges at most $4R_1 U_0\,2^{-R_1}$ for panel truncation. At a center use $w=v/L_*$ and evaluate the combined exponent $-aw-m(w-\log(1+w))$. Thus the large multiplier on the logarithm again costs at most $\lceil\log_2 U_0\rceil+2$ bits. For $G$ use the stated dyadic cutoff with Taylor degree $R_1$ on each block, giving summed series error at most $4\cdot2^{-R_1}$. These truncations each leave more than half the inner budget for rounding. Use $P_1=R_1^4$ and $g_1=R_1^8$. There are at most $4R_1$ panels or blocks per call. Truncated powers, integration and power sums take at most cubic work per panel or block by repeated polynomial multiplication. Products of at most $R_1+1$ factors of logarithmic size $O(p+R_0+\log R_1)$, including powers of the dyadic endpoints, and sums over at most exponentially many compositions fit the stated magnitude allowance. Exponentiate the constant term separately. The center exponential is at most one. For the inner Taylor construction at an approximate shift keep the center and scale fixed at the values used for that call. The outer perturbation estimate charges any change of the shift, using the integral derivative bounds. The change of variables itself preserves the exact integral. Thus $p+20(g_1+1)(P_1+1)$ fractional bits inside each call suffice by the same perturbation rule. Counts can equivalently be taken from the generated finite arithmetic expressions before evaluating them. Each elementary evaluation at these precisions has polynomial bit cost by the reductions above.
+
+There are $O(d^2(p_{\rm col}+1)(1+\log K)D_0)$ such samples over the band for $p_{\rm col}=|\mathcal I|$. This bound and the exact costs of Sections~\ref{sec:nodes} and~\ref{sec:surrogate} include all preprocessing. None of these estimates is intended for choosing efficient practical parameters.
+
+\section{Cutoff errors and the adjoint of the walk selection}\label{app:tails}
+
+For a fit at one density we can allow larger residuals on small rows.
+The reason is a cancellation after summation over the forward size.
+We first control the true probabilities omitted at the upper cutoff,
+then derive the weights with which errors in the retained rows enter
+the answer.
+
+Fix $n\ge5033$, $C\ge1$, $1\le c=nx\le3/2$ and
+$0\le\lambda=(c-1)n^{1/3}\le C$. For the local approximation of
+Theorem~\ref{thm:bounded} the symbols $z_i$ denote scaled sizes,
+since no marked labels need indexing. Write
+\[
+ v_0=n^{-1/3},\qquad z_i=v_0^2 i,\qquad D_0=v_0D,\qquad
+ \|Y\|_*=\max\{n^{4/3}|Y|,n|Y'|,n^{2/3}|Y''|\}.
+\]
+Since $D_0=v_0cy\,\partial_c$ and
+$D_0^2-v_0qD_0=v_0^2(cy)^2\partial_c^2$, this norm is comparable
+to $v_0^{-4}\max_{0\le p\le2}|D_0^pY|$ with absolute constants.
+All row multipliers $\chi_k$ are fixed under differentiation. Set
+\[
+ \begin{aligned}
+ (n-1)L_m^\chi&=\sum_{k=1}^n\chi_k p_{n,k}(k-1),\\
+ (n-1)(n-2)J^\chi&=\sum_{k=2}^n\chi_k p_{n,k}(k-1)h_k,\\
+ (n-1)(n-2)\widehat J^\chi
+   &=\sum_{k=2}^n\chi_k a_k[R(\Theta-2I)\widehat w]_k .
+ \end{aligned}
+\]
+Here $\widehat w_1=0$. The subscript of $L_m$ denotes the marginal.
+For $1\le m\le n$, $K_m$ denotes the forward size on
+$m$ labels at the original $x$. We write $\rho=x/y$, $H=1+C$,
+and use $\operatorname{poly}$ for fixed polynomials with nonnegative
+coefficients. Constants in the estimates below are effective.
+
+\subsection{A tree bound for the covered walk}
+
+For positive odds $\rho$ let $B_m$ be the sum of $\rho^{|E(G)|}$
+over connected simple graphs on $m$ labels, and put
+\[
+ f_m(\rho)=\frac{B_m}{\rho^{m-1}m^{m-2}},\qquad f_1=1.
+\]
+The numerator after removing $\rho^{m-1}$ is the Mallows--Riordan
+polynomial at $1+\rho$. For comparison, the coefficientwise Hankel positivity
+conjecture in \cite[slides 28--31, Conjecture~3]{Sokal} uses the divisor $(m-1)!$,
+and the moment representation in \cite[Remark~5.5(c)]{ABRS} treats
+that normalization at arguments in $(0,1)$. Here we need a pointwise
+comparison after division by the number of trees.
+
+\begin{lemma}\label{lem:treesplit}
+For every $\rho>0$ and $m\ge2$,
+$f_{m-1}f_{m+1}>f_m^2$. Thus $f_if_j\le f_{i+j}$ for $i,j\ge1$.
+In the graph model,
+\[
+ h_k\le xk^2+2\sqrt{k}\qquad(2\le k\le n).
+\]
+\end{lemma}
+
+\begin{proof}
+Deleting a marked edge gives
+\[
+ (1+\rho)\partial_\rho B_m
+ =P_m B_m+\tfrac12\sum_{j=1}^{m-1}\binom mj j(m-j)B_jB_{m-j}.
+\]
+Indeed, for a connected remainder we can reinsert any missing edge,
+and for two components we must join them. Define
+\[
+ W_{m,j}=\frac{\binom mj j^{j-1}(m-j)^{m-j-1}}{2m^{m-2}},
+ \qquad b_m=\sum_{j=1}^{m-1}W_{m,j}\frac{f_jf_{m-j}}{f_m}.
+\]
+Marking a tree edge gives $\sum_j W_{m,j}=m-1$. Substitution gives
+\begin{equation}\label{eq:tree-diff}
+ \rho(1+\rho)\partial_\rho\log f_m
+ =\rho\binom{m-1}{2}-(m-1)+b_m .
+\end{equation}
+The formula includes $m=1$ with $b_1=0$.
+
+For each fixed $j$, the weights $W_{r,j}$ have a convex interpolation
+on real $r>j$. Up to the positive factor $j^{j-1}/(2j!)$ it is
+\[
+ r\left[\prod_{\ell=1}^{j-1}(1-\ell/r)\right](1-j/r)^{r-j-1}.
+\]
+The logarithm after division by $r$ is
+\[
+ -j+\sum_{d\ge1}
+ \frac{j^d+j^{d+1}/(d+1)-\sum_{\ell=1}^{j-1}\ell^d}{d r^d}.
+\]
+The sum of powers is at most $\int_0^j s^d\,ds$. Exponentiating
+and restoring $r$ gives a convergent nonnegative combination of
+the convex functions $r^{1-d}$ for $d\ge0$.
+
+Suppose $\alpha_1\ge\cdots\ge\alpha_{m-1}=\alpha_m>0$. Then
+$\sum_{j=1}^{r-1}W_{r,j}\alpha_j\alpha_{r-j}$ has nonnegative
+second difference at $r=m$. Indeed, expand $\alpha_j$ as a
+nonnegative combination of the constant one and the indicators
+of $j\le l$ for $l\le m-2$. The constant term uses $r-1$ and a
+single indicator uses the convex sum $V_l(r)=\sum_{j=1}^l W_{r,j}$.
+Two indicators use
+\[
+ \sum_{j\le l,\ r-j\le d} W_{r,j}
+ =\max\{0,V_l(r)+V_d(r)-(r-1)\}.
+\]
+The initial and final intervals are disjoint or cover the range.
+Symmetry gives the identity and the right side is convex.
+
+Now induct on $m$, starting with $m=2$. Write
+$\Delta=\log(f_{m-1}f_{m+1}/f_m^2)$ and
+$\alpha_j=f_j/(f_m/f_{m-1})^j$. The earlier comparisons imply
+the required monotonicity through $m$, vacuously at the first step.
+Also $\alpha_{m+1}=\alpha_m e^\Delta$. The three sums just compared
+are $\alpha_r b_r$, so taking second differences in \eqref{eq:tree-diff}
+gives
+\[
+ \rho(1+\rho)\partial_\rho\Delta
+ \ge \rho+(1-e^\Delta)b_{m+1}.
+\]
+At $\rho=0$ each $f_j$ extends to one by Cayley's formula.
+Thus $\Delta$ starts at zero and has positive derivative wherever
+$\rho>0$ and $\Delta\le0$. It cannot enter a negative interval or
+have an interior minimum at zero. This proves strict log convexity.
+Multiplying successive ratios, which start at $f_2/f_1=1$, gives
+$f_i f_j\le f_{i+j}$.
+
+For the walk bound, sum below over positive $i+j=k$. Since
+$u_k=B_k/(k-1)!$, we have
+\[
+ \frac{u_i u_j}{u_k}
+ =\frac{2W_{k,i}}{k\rho}\frac{f_i f_j}{f_k},\qquad
+ x\sum ij\frac{u_i u_j}{u_k}\le y(k-1)d_k^{\rm tr},
+\]
+where $d_k^{\rm tr}$ is the mean distance between two prescribed
+distinct labels in a uniform tree. Indeed each edge separates
+$ij$ pairs, so $\sum ij W_{k,i}=\binom k2 d_k^{\rm tr}$.
+The probability of distance exactly $l$ equals
+$(k-2)_{l-1}(l+1)/k^l$. There are $(k-2)_{l-1}$ paths, each
+contained in $(l+1)k^{k-l-2}$ trees by contracting the path and
+weighting each incident edge by its $l+1$ attachment choices in
+the Pr\"ufer code (one tree for $l=k-1$). Telescoping, the tail
+at $l\ge2$ through $k$ is $\prod_{s=2}^l(1-s/k)\le e^{-l^2/(2k)}$.
+Thus $d_k^{\rm tr}\le1+\sqrt{\pi k/2}$.
+
+Let $s_k$ be the mean surplus $|E|-(k-1)$ under connected graph
+weights. The edge deletion identity and $D=\rho\partial_\rho$ give
+\[
+ \frac{xk}{2}\sum\frac{u_i u_j}{u_k}
+ =D\log u_k-xP_k=(k-1)(1-xk/2)+s_k .
+\]
+Applying $T-2I$ to $g$ gives
+\[
+ (k-1)h_k=(k-1)(k-2)
+ -\sum(i-1)\frac{u_i u_j}{u_k}
+        (1-\mathbb E_j^+\eta^{iC_j}).
+\]
+The last factor is at least $1-\eta^i\ge i(1-\eta^k)/k$.
+Use symmetry to replace $i(i-1)$ in the sum by $k(k-1)/2-ij$.
+With $\delta_k=(1-\eta^k)/(kx)$ this yields
+\[
+ h_k\le k-2-\delta_k\big[(k-1)(1-xk/2)+s_k-y d_k^{\rm tr}\big].
+\]
+The binomial bounds and $\eta\le y$ give $1-xk/2\le\delta_k\le1/y$.
+For $xk\le1$ the result follows from
+$h_k\le-1+(k-1)xk+d_k^{\rm tr}$. For $xk>1$ use $h_k\le k-2$.
+\end{proof}
+
+\subsection{Forward sizes at the original density}
+
+\begin{lemma}\label{lem:forward-moments}
+For $1\le m\le n$, fixed $a\ge1$, $r\ge0$ and $Z_0\ge40H$,
+\begin{equation}\label{eq:forward-moments}
+ \begin{aligned}
+ \mathbb E[K_m^a(1+z_{K_m})^r]
+    &\ll_{a,r}v_0^{1-2a} H^{a+r+1},\\
+ \mathbb E[(1+z_{K_m})^r\mathbf1_{\{z_{K_m}>Z_0\}}]
+    &\ll_r Hv_0 e^{-Z_0^3/320}.
+ \end{aligned}
+\end{equation}
+Also $p_{n,i}\ll i^{-3/2}$ when $z_i\le1$.
+\end{lemma}
+
+\begin{proof}
+An ordinary rooted component on $m$ labels can be obtained by restricting
+the ordinary graph on $n$ labels, keeping the root. Both integrands are
+increasing, so it suffices to estimate the expectations at $n$.
+
+Use the order change of R\'ath \cite[Proposition~1.1 and Lemma~2.1]{Rath}.
+Multiplying $p_{n,k}$ by $y^{-lk}(n-k)_l/(n)_l$ gives
+$(1-l/n)p_{n-l,k}$ for $k\le n-l$, and zero otherwise.
+This follows directly by cancelling factors, with zero throughout for
+$l=n$. Sum over $k$ and combine the identities for $0\le l\le n$ with
+weights $\binom nl (\theta v_0)^l(1-\theta v_0)^{n-l}$. We obtain
+\[
+ r_\theta(k)=(1-\theta v_0)^k
+   \big[1+\theta v_0(y^{-k}-1)\big]^{n-k},
+ \qquad \mathbb E r_\theta(K_n)=1-\theta v_0 .
+\]
+This polynomial identity permits negative $\theta$.
+
+For $s=k/n=v_0z_k$ put $\gamma=nt$ and $B(s)=e^{\gamma s}-1$.
+We have $1\le\gamma\le c/y\le1.501$ and $\gamma-1\le Hv_0$.
+Thus
+\[
+ B(s)\le4s,\qquad (1-s)B(s)\le s-s^2/2+5Hv_0s .
+\]
+Use convexity for the first estimate. For the second, expand
+$(1-s)(e^s-1)$ and bound the change in the exponential by
+$5(\gamma-1)s$. Take $\theta=10H+2$. If $\theta v_0\le1/2$,
+\[
+ \log r_\theta(k)
+ \le(5H\theta-\theta^2/2)z_k\le-z_k
+\]
+by retaining the quadratic term of $\log(1-\theta v_0)$.
+Hence $\mathbb E\min(1,z_{K_n})\le 2\theta v_0$ since
+$1-e^{-z}\ge\min(1,z)/2$ for $z\ge0$. This bound is automatic
+for $\theta v_0>1/2$.
+
+For $40H\le Z_0<1/v_0$ put $\alpha=Z_0/40$.
+Then $\alpha v_0 B(s)\le1/10$. Apply
+$\log(1+u)\ge u-u^2/2$ for $u\ge0$ and
+$\log(1-u)\ge-u-u^2$ for $0\le u\le1/10$. Using
+$(1-s)B(s)^2\le16(1-s)s^2\le4s$ gives
+\[
+ \log r_{-\alpha}(k)
+ \ge \alpha z_k^2/2-(5H\alpha+5\alpha^2)z_k
+ \ge Z_0 z_k^2/160\qquad(z_k>Z_0),
+\]
+where the first inequality holds for all $k$. It implies
+$(1-r_{-\alpha}(k))_+\le(1+10\alpha^2)\min(1,z_k)$.
+The mean of $(r_{-\alpha}-1)_+$ exceeds the mean of the negative
+part by $\alpha v_0$. Adding the tail probability therefore gives
+\[
+ \mathbb E[r_{-\alpha}(K_n)\mathbf1_{\{z_{K_n}>Z_0\}}]
+ \ll Hv_0(1+Z_0^2).
+\]
+For $z>Z_0$ absorb $(1+Z_0^2)(1+z)^r$ into half the exponential
+using the boundedness of $(1+z)^{r+2}e^{-z^2/320}$.
+This proves the second estimate of \eqref{eq:forward-moments},
+with empty tail for $Z_0\ge1/v_0$. For the first use
+$K_n^a=v_0^{-2a}z_{K_n}^a$. Through $40H$ the remaining integrand
+is bounded by $(1+40H)^{a+r}\min(1,z_{K_n})$. Above $40H$ use
+the tail estimate with exponent $a+r$.
+
+For the pointwise estimate and the scores below we record an
+ordinary coefficient bound. For any $\rho>0$ and $t=\log(1+\rho)$,
+\eqref{eq:ordinary-physical} and \eqref{eq:ordinary-tree} give
+\[
+ f_j(\rho)=\left(\frac{t}{\rho}\right)^{j-1}
+       \frac{P_{j-1}(t,1)}{P_{j-1}(0,1)} .
+\]
+Indeed $u_j=\rho^{j-1}j^{j-2}f_j/(j-1)!$.
+Using $t\le\rho$ and the second bound in \eqref{eq:ordinary-bound},
+\begin{equation}\label{eq:surplus-majorant}
+ 1\le f_j(\rho)\le \exp\big(O(1+\rho^2j^3)\big).
+\end{equation}
+The prefactor there is polynomial in $1+t j^{3/2}$.
+Trees give the lower bound and $j=1$ is immediate.
+At $\rho=x/y$ and $z_i\le1$ this bounds $f_i$ absolutely.
+Now use $p_{n,i}=a_i u_i$, $(n)_i/n^i\le e^{-i(i-1)/(2n)}$,
+$y^{-(i-1)}\le e^{1.501}$ and Stirling's inequality to get
+\[
+ p_{n,i}\ll i^{-3/2}
+ \exp\big(i(\log c+1-c)+(c-1)i^2/(2n)\big).
+\]
+Here the additional linear terms in $i/n$ are bounded absolutely.
+Since $\log c+1-c\le-2(c-1)^2/9$, completing the square bounds
+the exponent by $9i^3/(32n^2)\le9/32$.
+\end{proof}
+
+\subsection{Size scores and returns to the root}
+
+For the ordinary connected surplus $\ell$ at order $j$,
+\[
+ d_j=D\log u_j=j-1+s_j,\qquad
+ s_j=\mathbb E\ell,\qquad Dd_j=\operatorname{Var}(\ell).
+\]
+The exponential moment estimate below can also be obtained by tilting the depth-first tree area in \cite[Lemmas~6, 7 and 14]{ABG}. We give a deduction from the ordinary coefficient estimate. The identities above follow by differentiating the weights in $\rho$. Moreover
+$\mathbb E e^\ell=f_j(e\rho)/f_j(\rho)$, so
+\eqref{eq:surplus-majorant} bounds its logarithm by
+$O(1+x^2j^3)$. Integrating
+$\Pr(\ell>u)\le\min(1,e^{-u}\mathbb E e^\ell)$, splitting at
+$\log\mathbb E e^\ell$, gives
+$\mathbb E\ell^r\ll_r(1+z_j)^{3r}$ for each positive integer $r$.
+At $m=n-i\ge1$, $1\le j\le m$, direct differentiation gives
+\[
+ \begin{aligned}
+ D\log p_{m,j}
+  &= -1+s_j+(xi-\lambda v_0)j+xj(j+1)/2,\\
+ D^2\log p_{m,j}
+  &= Dd_j-xy\big(mj-j(j+1)/2\big).
+ \end{aligned}
+\]
+In particular the drift varies in this differentiation.
+Since $v_0xij=c z_i z_j$ and $v_0^2xmj\le c z_j$, we have
+\begin{equation}\label{eq:tails-size-score}
+ |D_0^p p_{m,j}|\ll p_{m,j}(H+z_i+z_j)^{3p}
+ \qquad(0\le p\le2).
+\end{equation}
+Taking $i=0$ includes the original size distribution.
+
+For the directed law under coverage on $j$ labels, write $N_e$
+for the occupied pair count and $X$ for the $D$ derivative of the
+logarithm of the conditional graph probability. The latter probability
+is proportional, up to an $x$-independent factor, to
+$x^{N_e}q^{P_j-N_e}/(y^{P_j}u_j)$. Thus
+\[
+ \begin{aligned}
+ X&=(yN_e-xP_j)/q-d_j,\qquad DX=(x/q)X-V_j,\\
+ V_j&=\mathbb E_j^+X^2=Dd_j+(x/q)(P_j-d_j).
+ \end{aligned}
+\]
+Indeed differentiating the first expression gives the last two
+identities since $\mathbb E_j^+X=0$ and $\mathbb E_j^+DX=-V_j$.
+In our parameter range $x<.001$ and $xj^2=c\sqrt j\,z_j^{3/2}$, so
+\[
+ V_j\ll(1+z_j)^6+xj^2\ll\sqrt j(1+z_j)^6,
+ \qquad v_0\sqrt{V_j}\ll(1+z_j)^3 .
+\]
+
+\begin{lemma}\label{lem:return-loss}
+For $0<x<1/2$, all $j\ge1$ and $E_j=\{C_j>1\}$,
+\[
+ \Pr_j^+(E_j)\le\rho(j-1),\qquad
+ \mathbb E_j^+[X^2\mathbf1_{E_j}]
+ \le2\rho(j-1)(V_j+\eta^{-2}).
+\]
+If $x<.001$, then for $i\ge1$ and $0\le p\le2$,
+\begin{equation}\label{eq:return-cost}
+ |D^p R^*_{ji}|\ll\rho(j-1)(1+\sqrt{V_j})^p,
+ \qquad R^*_{ji}=\eta^i-\mathbb E_j^+\eta^{iC_j}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Erase all arcs into the root. Coverage is unchanged, since a simple
+path out of the root never returns. Conditional on the erased graph,
+each pair at the root without an outward arc independently permits
+a return with probability $\rho$. The return count $B$ is therefore
+binomial with at most $j-1$ trials, and $E_j$ is exactly $\{B>0\}$.
+This proves the probability bound. The fluctuation of $X$ about its
+conditional mean is $(B-\mathbb E[B\mid\text{erased graph}])/\eta$.
+For the mean part of $X$ use the conditional probability bound and
+Jensen's inequality. For the fluctuation discard the indicator and use
+the conditional variance of $B$, at most $\rho(j-1)$. Twice the sum
+of the two bounds gives the stated second moment.
+
+For integer $d\ge1$, $D\eta^d=-d\rho\eta^{d-1}$ and
+$D^2\eta^d=D\eta^d+d(d-1)\rho^2\eta^{d-2}$.
+The two summands in the second derivative are minus the probability
+of one hit and twice that of two hits in $d$ independent trials of
+success probability $\rho$. Thus the observable
+$\eta^i-\eta^{iC_j}$ and its two explicit derivatives are bounded
+by absolute constants and vanish off $E_j$. The probability
+multipliers for one and two derivatives are $X$ and
+$X^2+(x/q)X-V_j$. Cauchy--Schwarz gives
+$\mathbb E_j^+[|X|\mathbf1_{E_j}]\ll\rho(j-1)(1+\sqrt{V_j})$
+when $x<.001$. The product rule now gives \eqref{eq:return-cost}.
+\end{proof}
+
+\subsection{Upper tails in the three physical units}
+
+Suppose $0\le\chi_k\le1$ and $\chi_k=1$ for $z_k\le Z_0$, where
+$Z_0\ge40H$. Then
+\begin{equation}\label{eq:joint-tail}
+ \|J-J^\chi\|_*+\|L_m^2-(L_m^\chi)^2\|_*
+ \le \operatorname{poly}(H)e^{-Z_0^3/320}.
+\end{equation}
+To see this, the realized walk count excluding endpoints lies in
+$[0,k]$ and has covered mean $h_k$. Using the two probability
+multipliers above and Cauchy--Schwarz gives
+\[
+ |Dh_k|\le\sqrt{k h_k V_k},\qquad
+ |D^2h_k|\le k(2V_k+(x/q)\sqrt{V_k}).
+\]
+Lemma~\ref{lem:treesplit} gives $h_k\ll\sqrt k(1+z_k)^2$.
+Use $V_k\ll\sqrt k(1+z_k)^6$ and $v_0\sqrt k=\sqrt{z_k}$.
+For $p=0,1,2$ the bounds on $|D_0^p h_k|$ are respectively
+$\sqrt k$ times $O((1+z_k)^{2})$, $O((1+z_k)^{9/2})$ and
+$O((1+z_k)^7)$. Hence by \eqref{eq:tails-size-score},
+\[
+ |D_0^p(p_{n,k}(k-1)h_k)|\ll p_{n,k} k^{3/2}(H+z_k)^8 .
+\]
+The common factor $v_0^{-4}/((n-1)(n-2))$ is $O(v_0^2)$.
+On $z_k>Z_0$, $H+z_k\le2z_k$ and $k^{3/2}=v_0^{-3}z_k^{3/2}$,
+so the second bound of \eqref{eq:forward-moments} pays for the joint
+tail. For the marginal, use \eqref{eq:tails-size-score} and both
+bounds of \eqref{eq:forward-moments} with $k=v_0^{-2}z_k$ and
+$1/(n-1)=O(v_0^3)$. They give
+\[
+ |D_0^p(L_m+L_m^\chi)|\le v_0^2\operatorname{poly}(H),\qquad
+ |D_0^p(L_m-L_m^\chi)|\le v_0^2\operatorname{poly}(H)e^{-Z_0^3/320}.
+\]
+Differentiate the product of the sum and difference and multiply by
+$v_0^{-4}$ to finish \eqref{eq:joint-tail}.
+
+\subsection{Transposing the selected error}
+
+Moving an operator to the output functional is a familiar way to
+weight residuals. Compare the finite element setting of
+\cite[Theorem~2.1]{YanoDarmofal}. Here the transpose introduces a
+fresh graph on the exterior labels. Take arbitrary fixed real $\chi_k$,
+$n\ge3$ and $0<x<1/2$. For $2\le i\le n$ set $m=n-i$ and define
+\[
+ e_i=1-\frac{(R\widehat w)_i}{g_i},\qquad
+ G_i=(i-2)\chi_i-m\sum_{j=1}^m p_{m,j}\chi_{i+j}
+                   (1-\mathbb E_j^+\eta^{iC_j}),
+\]
+with empty sum at $m=0$. Then
+\begin{equation}\label{eq:exterior-error}
+ (n-1)(n-2)(J^\chi-\widehat J^\chi)
+   =\sum_{i=2}^n p_{n,i}(i-1)e_iG_i.
+\end{equation}
+Indeed the difference before selection is
+$(T-2I)(g-R\widehat w)$, with zero singleton.
+In column $i$ the off-diagonal entries of $T$ are
+$-u_j(1-\mathbb E_j^+\eta^{iC_j})$ at rows $i+j$.
+Since $a_{i+j}u_j/a_i=m p_{m,j}$ by cancellation,
+summing first in $j$ proves \eqref{eq:exterior-error}.
+The identity holds through two derivatives when the three entries
+of each signed weight are the value and derivatives of one local
+function.
+
+\begin{proposition}\label{prop:adj-transfer}
+Return to the parameter range at the start of this appendix.
+Suppose $0\le\chi_i\le1$ and $|\chi_i-\chi_j|\le|z_i-z_j|$.
+For compatible signed weights there is a fixed polynomial $Q$ with
+nonnegative coefficients, independent of the weights, such that
+\begin{equation}\label{eq:adj-transfer}
+ \|J^\chi-\widehat J^\chi\|_*
+ \le v_0\sum_{i=2}^n p_{n,i}(i-1)Q(H+z_i)
+                  \max_{0\le p\le2}|D_0^p e_i|.
+\end{equation}
+The sum of the weights multiplying the maxima is bounded by
+$\operatorname{poly}(H)$, and for $0<\delta\le1$,
+\begin{equation}\label{eq:small-weight}
+ v_0\sum_{\substack{2\le i\le n\\z_i\le\delta}}
+ p_{n,i}(i-1)Q(H+z_i)\le\sqrt\delta\,\operatorname{poly}(H).
+\end{equation}
+Rows above the last nonzero cutoff row can be omitted.
+\end{proposition}
+
+\begin{proof}
+Insert $\eta^i$ in the exterior sum and use the total probability
+of the exterior size. This gives
+\[
+ \begin{aligned}
+ G_i={}&\chi_i[i-2-m(1-\eta^i)]\\
+ &+m(1-\eta^i)\sum_{j=1}^m p_{m,j}(\chi_i-\chi_{i+j})
+   -m\sum_{j=1}^m p_{m,j}\chi_{i+j} R^*_{ji}.
+ \end{aligned}
+\]
+For $m=0$ only the first line remains. For $m=1$ the sole term
+uses $p_{1,1}=1$ and $R^*_{1i}=0$. The bracket on the first line has modulus
+at most
+\[
+ 2+i|1-m\rho|+mi^2\rho^2/2
+ \ll v_0^{-1}(H+z_i)^2 ,
+\]
+by the binomial bounds, $m\rho\le2$ and
+$1-m\rho=(xi-x-\lambda v_0)/y$. The two positive-order $D$ derivatives
+of $1-\eta^i$ have modulus at most $2i\rho$, using
+$(i-1)\rho\eta^{i-2}\le1$. After scaling, the first line and both its
+derivatives are therefore $O(v_0^{-1}(H+z_i)^2)$.
+
+Let $t_i=H+z_i$. In the first sum on the second line the cutoff
+difference costs at most $v_0^2j$. In the last sum
+\eqref{eq:return-cost} gives
+$|D_0^s R^*_{ji}|\ll\rho j(1+z_j)^{3s}$ for $s\le2$.
+Combining these with \eqref{eq:tails-size-score}, the two terms
+together after $p\le2$ scaled derivatives cost at most a constant times
+\[
+ (mi\rho v_0^2+m\rho)\,
+ \mathbb E[K_m(t_i+z_{K_m})^{3p}]
+ \ll v_0^{-1}t_i^{3p+3}.
+\]
+Indeed split the power into a constant multiple of
+$t_i^{3p}+z_{K_m}^{3p}$ and use \eqref{eq:forward-moments}.
+Thus $|D_0^p G_i|\ll v_0^{-1}t_i^{3p+3}$.
+Using \eqref{eq:tails-size-score} again in
+\eqref{eq:exterior-error} and the common factor $O(v_0^2)$ proves
+\eqref{eq:adj-transfer}, with $Q(t)$ an absolute constant times $t^9$.
+
+The total weight estimate follows from \eqref{eq:forward-moments}
+at $a=1$. For \eqref{eq:small-weight} use the pointwise estimate
+of Lemma~\ref{lem:forward-moments} and
+$v_0\sum_{i\le\delta/v_0^2}i^{-1/2}\le2\sqrt\delta$.
+If $\chi_k=0$ for every $k\ge i$, then $G_i$ vanishes identically.
+A single internal zero of $\chi$ need not have this property.
+\end{proof}
+
+
+\section{A bounded set of walk sizes at one order}\label{app:bounded}
+
+The adjoint estimate lets us spend more error on short forward rows. This
+removes an order dependence from the number of walk sizes needed for the
+covariance. The cost of reading an order and evaluating the ordinary
+quantities still depends on that order.
+
+\begin{theorem}[Local covariance approximation]\label{thm:bounded}
+Fix integers $n\ge5033$, $b\ge2$ and a real $C\ge1$. Put
+$\epsilon=2^{-b}$ and $\mathcal A=1+C^3+b$. There are a set
+$\mathcal H\subseteq\{2,\ldots,n\}$ of $O(\mathcal A^2)$ sizes and an upper
+cutoff $\chi\in[0,1]$, $1$-Lipschitz in $z_k=k n^{-2/3}$, depending only
+on $n,C,b$, with the following property. At every real $1\le c\le3/2$
+with $(c-1)n^{1/3}\le C$, there are signed local walk weights on
+$\mathcal H$ for which $\widehat F=\widehat J^\chi-L_m^2$ satisfies
+\[
+ \max\{n^{4/3}|F_n-\widehat F|,\ n|F_n'-\widehat F'|,\
+                   n^{2/3}|F_n''-\widehat F''|\}\le\epsilon .
+\]
+Here $L_m$ is the exact ordinary marginal. Primes denote differentiation
+in $c$ at fixed order. The implied constant is absolute.
+
+Given binary integers $n,C,b$ in this range and a rational $x=c/n$
+in binary on the stated domain, a deterministic algorithm finds the
+support and the normalized weights $e^h Z^{h-1}\widehat w_h$ with their
+first two compatible $D$ derivatives. We encode these triples by rational entries in the sparse branch and by elementary expressions in rational data, exponentials and logarithms in the full branch. It returns rational approximations to
+$n^{4/3}F_n$, $nF_n'$ and $n^{2/3}F_n''$, each within $\epsilon$ including
+the marginal calculation. Its bit cost is polynomial in $\mathcal A$,
+$\log(n+1)$ and the input length of $x$.
+\end{theorem}
+
+If the contribution of each size to three selected numbers were available,
+conic compression at one density would already reduce their sum to at most
+three reweighted vectors \cite[Corollary~2]{Bayer},
+\cite[Theorem~1.1]{Piazzon}. Here we must find the weights from ordinary
+data, and the same support must work at every admissible density. We will
+control entire rows before selection. The three entries of a fitted weight
+describe one local function at the requested density. There is no assertion
+that separate numerical fits vary differentiably with density.
+
+\subsection{Cutoff and error units}
+
+We prove Theorem~\ref{thm:bounded} in stages. Use the notation of
+Appendix~\ref{app:tails}, in particular $v_0=n^{-1/3}$ and $D_0=v_0D$.
+For a fixed integer $\beta$ set
+\[
+ B_0=\lceil\beta\mathcal A^{1/3}\rceil,\qquad
+ \chi_k=\min(1,\max(0,B_0+1-z_k)),\qquad
+ K=\min(n,\lceil (B_0+1)n^{2/3}\rceil).
+\]
+The estimates in \eqref{eq:joint-tail} bound both the joint tail and
+the error in replacing $L_m^2$ by $(L_m^\chi)^2$. Choose $\beta\ge80$
+so that each costs at most $\epsilon/4$ in each of the three units.
+Indeed $B_0\ge40(1+C)$, and if $2^{d_0\mathcal A}$ bounds the two
+polynomial prefactors, $\beta^3\ge320(d_0+3)$ suffices.
+Such exponents are effective, using the degree and coefficient sum of
+each fixed majorant and $1+C\le 2^{\mathcal A}$. All subsequent absolute
+constants may depend on this fixed choice.
+
+If $3K/(2n)>1/1000$, then $n<(1500(B_0+2))^3=O(\mathcal A)$.
+Use all sizes from two through $n$ and the true weights. For rational
+input, compute the ordinary series and solve $Rw=g$, differentiating
+twice by the product rule with the same unit triangular matrix. As in
+the finite interpolation branch, denominator products for the series and
+triangular solves give polynomial bit lengths. There are only a fixed
+number of such solves. The unnormalized entries are rational, so here
+one can report the normalized jets as exact formulas using $e^h Z^{h-1}$
+and its derivatives. Direct rational selection through $n$ gives the
+full probabilities and derivatives, with only the final fractional
+powers of $n$ requiring rounding. This also covers the case $K=n$.
+
+The branch test used the largest allowed arc probability. Henceforth,
+uniformly in the density,
+\[
+ K/n\le 1/1500,\quad xK\le .001,\quad
+ 1\le Kv_0^2\le B_0+2,\quad x^2K^3\le (9/4)(B_0+2)^3=O(\mathcal A).
+\]
+Use the varying scale $Z$ throughout. Write $\omega_h=e^h Z^{h-1}w_h$
+and $\widehat\omega_h=e^h Z^{h-1}\widehat w_h$, with the singleton
+identically zero. For $2\le k\le K$ put
+\begin{equation}\label{eq:bounded-residual}
+ \begin{aligned}
+ N_k&=\Gamma^g_k-\sum_{h\ge2} C^{\rm col}_{kh}\widehat\omega_h
+       =\Gamma^g_k e_k,\\
+ q_k&=2^{\lfloor(\log_2 k)/2\rfloor},\qquad
+ r_{k,p}=q_kD^pN_k\qquad(0\le p\le2).
+ \end{aligned}
+\end{equation}
+Thus $\sqrt k/2\le q_k\le\sqrt k$. No residual is required above $K$
+since the transposed selection vanishes there.
+
+\subsection{Uniform bounds on true weights}
+
+On $|\zeta-x|\le x/4$ evaluate $t,\sigma,Z$ at the complex arc
+parameter $\zeta$, using the logarithms continued from $x$. We need
+two estimates with no power of $K$ in the constants. For $k\le K$,
+\begin{equation}\label{eq:bounded-envelopes}
+ \begin{aligned}
+ |C^{\rm col}_{kh}(\zeta)|&\le e^{O(\mathcal A)}
+                    h k^{-3/2}e^{-h^2/(3k)} &&(1\le h\le k),\\
+ \sum_{h\le k} h e^{-h^2/(8k)}|\omega_h(\zeta)|
+             &\le e^{O(\mathcal A)}k .
+ \end{aligned}
+\end{equation}
+First, the log series gives $|t/\zeta-1|\le2x$, $|t|\le2x$ and
+$|\sigma/t-1|\le4x$, using
+$\sigma-t=\log(1+\zeta^2/(1-2\zeta))$.
+Also $2\operatorname{Re}\zeta\ge3|\zeta|^2$ gives $\operatorname{Re}\sigma\ge0$.
+By \eqref{eq:ordinary-positive} and \eqref{eq:ordinary-bound}, for
+$m=k-h$ and $a=h\sigma/t$ we have
+\[
+ |P_m(t,a)|\le P_m(|t|,|a|)
+              \le e^{O(\mathcal A)} P_m(0,|a|).
+\]
+Indeed $|t|^2m(m+|a|)^2=O(\mathcal A)$, so the refined factor in
+\eqref{eq:ordinary-bound} is polynomial in $1+\mathcal A$ for $|a|\le m$,
+and $1+m/|a|$ suffices otherwise. For $m\ge1$, replacing $|a|$ by $h$
+costs at most $2e^{4xh}$ in the upper bound. The exterior factor
+in \eqref{eq:ordinary-physical} has modulus at most $e^{-h}$. Hence use
+\[
+ e^{-h}P_m(0,h)=\frac hk\,\frac{e^{-k}k^m}{m!}
+     \le \mathrm{const}\,\frac h{k\sqrt m}e^{-h^2/(2k)}
+\]
+by the factorial bound and $h-m\log(1+h/m)\ge h^2/(2k)$.
+When $m<k/2$, $h^2/(6k)\ge k/24$ absorbs $\sqrt{k/m}$ up to an
+absolute constant. The diagonal is $e^{-k}$. This proves the first
+bound. The same ordinary estimate with $a=1$, $m=k-1$ gives
+$|\Gamma^u_k|\le e^{O(\mathcal A)}k^{-3/2}$ through $16K$ on this disk
+and at $2x$, where $t(2x)\le3x$.
+
+For the second bound compare the graph sum for $\omega_h$ to its
+positive value at $2x$. Each contributing graph has at least $h-1$
+arcs. Pair those factors with $Z^{h-1}$. The bounds
+$|\zeta Z(\zeta)|\le e^{-1+5x}$ and $2xZ(2x)\ge e^{-1}$ control their
+ratio, and the remaining occupied factors have ratio at most one.
+The absent-pair and $y$ normalization factors together cost at most
+$20x$ per pair in the logarithm by $|\log(1-z)|\le2|z|$ here. Thus
+\[
+ |\omega_h(\zeta)|\le e^{20xh+10xh^2}\omega_h(2x).
+\]
+At the auxiliary row $16k$, \eqref{eq:rank-tree} and
+\eqref{eq:rank-real-tree} with $\sigma(2x)\le4x$ give
+\[
+ C^{\rm col}_{16k,h}(2x)\ge
+ \frac{h}{e(16k)^{3/2}}\exp\{-h^2/(16k)-32xkh\}.
+\]
+Use $32xkh\le h^2/(32k)+8192x^2k^3$ and $10xk\le .01$.
+Since $1/16+1/32+.01<1/8$, the weighted sum in
+\eqref{eq:bounded-envelopes} is at most
+$e^{O(\mathcal A)}k^{3/2}\Gamma^g_{16k}(2x)$ by positivity and $Rw=g$.
+This proves the claim. In particular, taking $k=l^2\le K$ gives
+\begin{equation}\label{eq:bounded-small}
+ \sum_{h\le l}h|\omega_h(\zeta)|\le e^{O(\mathcal A)}l^2 .
+\end{equation}
+
+\subsection{Allowances for a feasible fit}
+
+Cauchy's estimates on this disk cost factors $1,4,36$ at the center
+for $1,D,D^2$ respectively, since
+$D^2=x^2y^2\partial_x^2+xyq\partial_x$.
+By \eqref{eq:bounded-envelopes}, every subset of the true row sum,
+multiplied by $q_k$, has all three entries bounded by $e^{O(\mathcal A)}$.
+The same holds for $q_k\Gamma^g_k$. On real rows the tree lower bound
+gives $\Gamma^u_k\ge k^{-3/2}$, so $q_k\Gamma^g_k\ge1/4$.
+Successive differentiation of \eqref{eq:bounded-residual} yields
+\[
+ \max_{p\le2}|D_0^p e_k|\le e^{O(\mathcal A)}
+                              \max_{p\le2}|r_{k,p}|.
+\]
+This last argument is real and applies to any compatible proposed jets.
+It requires no lower bound for a complex denominator.
+
+Separate small rows $z_k<\delta$ from the rest, for $0<\delta\le1$.
+By \eqref{eq:adj-transfer} and \eqref{eq:small-weight}, residual ceilings
+$R_{\rm small},R_{\rm reg}$ for $|r_{k,p}|$ on these two ranges
+give joint fit error in each required unit at most
+\begin{equation}\label{eq:bounded-transfer}
+ 2^{P_0\mathcal A}(R_{\rm reg}+\sqrt\delta\, R_{\rm small})
+\end{equation}
+for an absolute integer $P_0$. We specify its other uses before choosing
+the remaining exponents.
+
+Partition $2\le h\le K$ into blocks $[H,2H)$ clipped at $K$, now using
+$H$ for a power of two starting at two. Omit a block if
+\[
+ 2H\le\sqrt K\,2^{-s_1\mathcal A}
+       \qquad\text{or}\qquad H>\sqrt{s_2\mathcal A K}.
+\]
+For the high omission, $h^2/k>s_2\mathcal A$ and $1/3-1/8>1/6$ in
+\eqref{eq:bounded-envelopes}. For the low omission use both that estimate
+and \eqref{eq:bounded-small} with $l=\lfloor\sqrt K\,2^{-s_1\mathcal A}\rfloor$,
+taking an empty sum for zero. After multiplying by $q_k$ and applying
+Cauchy, the respective costs through order two are bounded by
+\[
+ e^{O(\mathcal A)} e^{-s_2\mathcal A/6},\qquad
+ e^{O(\mathcal A)}\min(1,(K/k)2^{-2s_1\mathcal A}).
+\]
+The constants are independent of $s_1,s_2,\delta$. On regular rows
+$K/k\le(B_0+2)/\delta$. Choose $P_0$ large enough also to cover the
+subset bounds and both prefactors, including $B_0+2$, by
+$2^{P_0\mathcal A}$.
+
+Now set
+\[
+ \begin{aligned}
+ a_1&=P_0+2,\qquad a_2=P_0+4,\qquad a_0=2(P_0+a_1+4),\\
+ \delta&=2^{-a_0\mathcal A},\qquad
+ b_k=\begin{cases}
+ 2^{a_1\mathcal A}&z_k<\delta,\\
+ 2^{-a_2\mathcal A}&z_k\ge\delta .
+ \end{cases}
+ \end{aligned}
+\]
+Even ceilings $8b_k$ cost at most $16\cdot 2^{-4\mathcal A}<\epsilon/4$
+by \eqref{eq:bounded-transfer}. Choose integers
+$2s_1\ge P_0+a_0+a_2+3$ and $s_2\ge6(P_0+a_2+3)$.
+Then the high omission on all rows and the low omission on regular
+rows each cost at most $2^{-(a_2+3)\mathcal A}$ in the residual.
+The low omission on small rows costs at most $2^{P_0\mathcal A}$.
+Only $O(\mathcal A)$ dyadic blocks remain, since their starts satisfy
+\[
+ 2^{-1-s_1\mathcal A}\sqrt K<H\le \sqrt{s_2\mathcal A K}.
+\]
+
+\subsection{Interpolation with a summable remainder}
+
+On each retained block we need accuracy $H^{-2}2^{-s_4\mathcal A}$
+per column for a fixed $s_4$ to be chosen. Estimating each coefficient
+of $H_h$ from \eqref{eq:rank-tree} separately would introduce a factor
+of $K$ in the convolution. We bound the sum instead.
+
+Write $P(z;t,a)=\sum_m P_m(t,a)z^m$ and $\log P=aY+\Delta$.
+By \eqref{eq:ordinary-positive}, $\Delta$ has nonnegative joint Taylor
+coefficients. For $|h-3H/2|\le .6H$ set $r_*=5H/2$ and
+$a_*=(1+4x)r_*$. On the density disk the coefficients of
+$\log H_h=h(\sigma/t-1)Y+\Delta(t,h\sigma/t)$ are majorized in modulus by
+those of $4xr_*Y+\Delta(|t|,a_*)$. Exponentiating gives the nonnegative
+majorant
+\[
+ H^*(z)=P(z;|t|,a_*)\exp(-r_*Y(z)).
+\]
+We claim
+\begin{equation}\label{eq:bounded-sum}
+ \sum_{\ell=0}^K |[z^\ell]H_h|\le \sum_{\ell=0}^K [z^\ell]H^*
+                                  \le e^{O(\mathcal A)}.
+\end{equation}
+Indeed $Y(1)=1$ by iteration of $u\mapsto e^{u-1}$ from zero.
+The series $\exp(r_*(Y-1))$ has mass one and its coefficient at $j\ge1$
+is
+\[
+ e^{-r_*-j}\frac{r_*(j+r_*)^{j-1}}{j!}
+ \ge \frac{r_*}{e\sqrt j(j+r_*)}\exp(-r_*^2/(2j))
+\]
+by \eqref{eq:ordinary-tree}, the factorial bound and
+$\log(1+u)\ge u-u^2/2$. For $J_*=\min(r_*^2,K)$, sum over
+$J_*/2\le j\le J_*$. There are at least $J_*/3$ integers, and
+$r_*\sqrt{J_*}/(J_*+r_*)$ is bounded below by an absolute constant.
+Thus the mass through $K$ is at least $e^{-O(\mathcal A)}$ since
+$r_*^2/K=O(\mathcal A)$. On the other hand, the product with $H^*$
+is $e^{-r_*}P(z;|t|,a_*)$. Its mass through $2K$ is at most
+$e^{O(\mathcal A)}$ by comparison with $\exp(a_*(Y-1))$ using
+\eqref{eq:ordinary-bound}, since $a_*-r_*=O(xK)$ and
+$|t|^2(2K)(2K+a_*)^2=O(\mathcal A)$. Positivity bounds the product of
+the two partial masses through $K$ by this last sum and proves
+\eqref{eq:bounded-sum}.
+
+In \eqref{eq:rank-tree} keep only $5H\le d\le k$, extending the
+factorial by the gamma function as in Section~\ref{sec:rank}.
+The exterior exponential costs $e^{O(xHK)}=e^{O(\mathcal A)}$.
+By \eqref{eq:rank-complex} each retained tree factor is $O(H^{-2})$,
+since $u^{3/2}e^{-.09u}$ is bounded for $u=H^2/d>0$.
+At integer inputs each discarded tree factor is at most $e^{-H/10}$
+by \eqref{eq:rank-real-tree}. Thus \eqref{eq:bounded-sum} bounds the
+analytic part by $H^{-2}e^{O(\mathcal A)}$ and the omitted terms by
+$e^{O(\mathcal A)-H/10}$, also when the retained sum is empty.
+
+Keep all points on blocks with $H\le s_3\mathcal A$ or with at most
+$m_0=\lceil s_5\mathcal A\rceil$ points. Otherwise take $m_0$ integer
+nodes from Lemma~\ref{lem:grid}. Taylor approximation on the $h$ disk,
+followed by cardinal interpolation on the integers, gives error at most
+\[
+ (1+2m_0)e^{O(\mathcal A)}
+      \bigl(6H^{-2}(5/6)^{m_0}+e^{-H/10}\bigr)
+\]
+on each row, uniformly on the density disk. The implicit constant is
+independent of $s_3,s_4,s_5$. For any prescribed $s_4$ we can meet the
+required accuracy by first increasing $s_3$, then $s_5$.
+Indeed $m_0<H$ on interpolated blocks,
+$H^3e^{-H/10}\le20^3\,3!\,e^{-H/20}$ and $(5/6)^j\le 2^{-j/4}$.
+
+Transfer each true $\omega_h(\zeta)$ to these nodes by the same
+cardinal multipliers for every $\zeta$, leaving whole blocks unchanged
+and omitted blocks at zero. On a retained block,
+\eqref{eq:bounded-envelopes} at $K$ gives
+$\sum|\omega_h(\zeta)|\le e^{O(\mathcal A)}K/H$ using $H^2/K\le s_2\mathcal A$.
+Consequently the interpolation error per block multiplied by $q_k$ is at
+most
+\[
+ e^{O(\mathcal A)}2^{-s_4\mathcal A}(\sqrt K/H)^3.
+\]
+Here $\sqrt K/H<2^{1+s_1\mathcal A}$. Taking $s_4$ sufficiently large
+pays for all blocks and the Cauchy factors with
+$2^{-(a_2+3)\mathcal A}$ in every residual. This choice precedes those
+of $s_3,s_5$. Together with both omissions we obtain a witness on
+$O(\mathcal A^2)$ sizes satisfying
+\begin{equation}\label{eq:bounded-box}
+ |r_{k,p}|\le b_k,\qquad
+ |D^p\widehat\omega_h|\le W=(K+1)^2 2^{a_3\mathcal A}
+ \qquad(0\le p\le2).
+\end{equation}
+Indeed each new weight has disk supremum at most twice the original
+absolute sum on its block by the cardinal bound, so Cauchy's estimates
+allow the fixed integer $a_3$ to be chosen last. The transferred
+functions are analytic locally, and undoing the normalization gives
+$\widehat w_h=e^{-h}Z^{1-h}\widehat\omega_h$. This proves the existence
+claim. The true internal weights have served only to certify feasibility.
+
+\subsection{Constructing the weights from ordinary data}
+
+Now take the binary inputs of Theorem~\ref{thm:bounded}. Squaring and
+cubing implement the support and cutoff tests, including
+$k^3 2^{3a_0\mathcal A}<n^2$ for small rows. The dyadic blocks can
+be located in $O(\log(K+1))$ tests, and the node construction is
+polynomial in $\mathcal A$ and $\log(K+1)$. In the fit use three
+variables $w_{h,0},w_{h,1},w_{h,2}$ for the normalized entries at each
+retained size. Exclude $h=1$, keeping all its entries zero.
+Since $D$ differentiates in $\log(x/y)$, the polynomial
+$w_{h,0}+w_{h,1}u+w_{h,2}u^2/2$ in the increment $u$ of this coordinate
+realizes any triple. The product in $D^pN_k$ uses
+$\sum_{j=0}^p\binom pj (D^{p-j} C^{\rm col}_{kh}) w_{h,j}$.
+Thus all residuals are affine in these common variables.
+
+Use Lemma~\ref{lem:access} to approximate the target and column jets
+through order two by piecewise rational polynomials in $k$.
+To make the scale conversion explicit, write $\xi=D\log Z$.
+At $Z_0=Z(x)$, if $f=(Z/Z_0)^m f_0$ with $Z_0$ held fixed, then
+\[
+ \begin{aligned}
+ \xi&=x(1/2-1/t),\qquad D\xi=y\xi+x^2/t^2,\\
+ Df&=Df_0+m\xi f_0,\\
+ D^2 f&=D^2f_0+2m\xi Df_0+(mD\xi+m^2\xi^2)f_0 .
+ \end{aligned}
+\]
+Use $m=k-h$ on columns and $m=k-1$ on $\Gamma^u_k$, multiplying
+the latter by $k-1$ for $\Gamma^g_k$. Use exact zeros above the
+diagonal and round the diagonal $e^{-h}$ with both derivatives zero.
+All retained $h$ satisfy $h^2/K\le4s_2\mathcal A$.
+Since $1/t\le n$, $|\xi|\le1$, $|D\xi|\le2$, the conversion needs
+only polynomial guard precision. In particular the varying jets
+are bounded by $e^{O(\mathcal A)}$ by the disk estimates and Cauchy,
+and reversing the conversion costs polynomial factors in $K$.
+
+Require absolute error at most
+$\eta_*=2^{-(a_2+a_3)\mathcal A-8}(K+1)^{-6}$ on every converted
+entry. The access budget can cover
+$1+x^2K^3+h^2/K+\log((K+1)/\eta_*)$ and the guard bits in polynomial
+work. With these data let $\bar r_{k,p}$ be the approximate residual.
+Uniformly in the box of \eqref{eq:bounded-box},
+\[
+ |\bar r_{k,p}-r_{k,p}|
+ \le\sqrt K(1+4KW)\eta_*<2^{-a_2\mathcal A}/4.
+\]
+The factor four sums the binomial coefficients at order two.
+
+Refine all pieces at column starts, at changes of $q_k$ (powers of
+four) and at the switch of $b_k$. On a piece $[l,r]$, for fixed
+variables $\bar r_{k,p}$ is polynomial in $k$ of degree at most some
+$m\ge1$ of polynomial size. Test all integer rows if $r-l\le16m^2$.
+Otherwise test both endpoints and a grid starting at $l$ of integer
+step $\lfloor(r-l)/(8m^2)\rfloor$. There are $O(m^2)$ tests.
+Markov's inequality bounds the derivative on a long interval by
+$2m^2/(r-l)$ times the continuous supremum in modulus. The loss to the
+nearest sample is at most a quarter of that supremum. Hence twice
+the sampled maximum bounds all integer values on either type of piece.
+
+Impose the box and $|\bar r_{k,p}|\le2b_k$ at every sample.
+The witness in \eqref{eq:bounded-box} satisfies these rational linear
+inequalities. There are polynomially many pieces, samples and variables.
+Evaluating a degree-$m$ monomial adds $O(m\log(n+1))$ bits, so the
+entire program has polynomial encoding length. Exact rational linear
+programming \cite{Khachiyan,Schrijver} finds a rational feasible point
+of polynomial bit size. Any such point satisfies
+$|r_{k,p}|\le4b_k+b_k/4<5b_k$ on every required row and thus meets
+the reserved $\epsilon/4$ fit budget.
+
+\subsection{Evaluation and rounding}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:bounded}]
+With these jets fixed, evaluate and differentiate
+\[
+ \begin{aligned}
+ \widehat J^\chi&=\frac{1}{(n-1)(n-2)}
+   \sum_{k=2}^K\chi_k S_k\sum_{h\in\mathcal H}
+                       (h-2)C^{\rm col}_{kh}\widehat\omega_h,\\
+ L_m^\chi&=\frac{1}{n-1}\sum_{k=2}^K\chi_k S_k\Gamma^g_k .
+ \end{aligned}
+\]
+Use the summation of Section~\ref{sec:nodes} and the selection construction in Appendix~\ref{app:ordinary} for $S_k$.
+In \eqref{eq:ordinary-selection} on the row disks $|k|\le5K/2$,
+the logarithmic terms cost
+\[
+ O\bigl(1+|k|(1+C)^2v_0^2+(1+C)v_0 |k|^2/n+|k|^3/n^2\bigr)
+       =O(\mathcal A),
+\]
+since $|nt-1|\le (1+C)v_0$ and $Kv_0^2\le B_0+2$.
+For $m_k=nk-k(k+1)/2$ the logarithmic derivatives are
+$-xm_k+(1-k)\xi$ and $-xy m_k+(1-k)D\xi$.
+Add the square of the first to the second for $D^2S_k/S_k$.
+These polynomial factors cost only powers of $n$.
+
+Here is an explicit precision rule. First approximate the $S_k$,
+$C^{\rm col}_{kh}$ and $\Gamma^g_k$ jets to absolute error one.
+Choose a power of two $U\ge\max(2,n,W)$ larger than
+$1+\sum_j |p_j|n^j$ for every resulting polynomial $\sum_j p_jk^j$.
+Then $\log U$ is polynomial in the input parameters and $U$ bounds
+the true entries. Refine these same inputs to error
+$\eta_0=2^{-b-18}U^{-7}$, keeping the rational fit unchanged.
+A product of two entries incurs error at most $3U\eta_0$.
+The joint sum has at most $U^2$ pairs and at most nine product-rule
+terms with multiplicities through order two, with $|h-2|$ and each
+fitted entry at most $U$. The joint error is at most $27U^5\eta_0$.
+The marginal error is at most $12U^2\eta_0$ and each true or computed
+marginal entry has modulus at most $16U^3$. Its square therefore
+costs at most $1536U^5\eta_0$. For any error $f$ use
+\[
+ nf'=\frac{n Df}{cy},\qquad n^{2/3}f''=
+ \frac{n^{2/3}}{(cy)^2}(D^2 f-qDf).
+\]
+The largest conversion factor including value scaling is at most
+$8U^2$ in the maximum norm. Since $8(27+1536)<2^{15}$, the loss is
+below $\epsilon/8$.
+
+Sum products on common pieces exactly by the power sums of
+Section~\ref{sec:nodes}. The ramp $B_0+1-kv_0^2$ introduces only
+arithmetic in $\mathbb Q(v_0)$ with $nv_0^3=1$, of degree at most
+three. Power sums, rational coefficients and their denominator products
+all have polynomial bit lengths. After reducing powers, enclose $v_0$
+by rational bisection to precision increased by these coefficient
+lengths and round each final scalar within the remaining $\epsilon/8$.
+Thus the joint tail, squared marginal tail, fit and final arithmetic
+each use at most $\epsilon/4$ in each specified unit. All operations,
+including output, have the asserted bit cost.
+\end{proof}
+
+\clearpage
+\section*{Contributions and AI use}
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex discovered the principal mathematical results, developed the algorithms, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. The computations illustrate selected examples and size bounds. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. These checks covered the complexity analysis and illustrative calculations without implementing the general algorithm. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+
+\end{samepage}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

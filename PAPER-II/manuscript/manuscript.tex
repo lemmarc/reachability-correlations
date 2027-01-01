@@ -1,0 +1,3558 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Reciprocity and Reachability Covariance in Random Digraphs},pdfauthor={Lemmarc},
+  pdfsubject={Preprint, version 1.0.0}}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\title{Reciprocity and Reachability Covariance\\in Random Digraphs}
+\author{Lemmarc}
+\date{Version 1.0.0 --- January 1, 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+How much can the law of an arc given its reverse affect two successive connections? On $n$ labels take independent unordered pairs, arc probability $c/n$ and double probability $\rho(c/n)^2$. We study the covariance of reaching a relay and continuing to a third label. In the critical window of width $n^{-1/3}$ about one, the covariance multiplied by $n^{4/3}$ has a common entire limit with strictly positive real derivative. For bounded nonnegative $\rho$, conditional on terminal connectivity in the prescribed direction, the sizes of the union of terminal walks and the forward set, divided by $n^{1/3}$ and $n^{2/3}$ respectively, have a joint limit described by Brownian first passage. For the covariance, convergence includes all mixed derivatives on compact complex parameter sets. Above this window, as $s=c-1\to0^+$ with $ns^3\to\infty$, the derivative in $c$ multiplied by $n$ tends to $80/3$ uniformly for bounded nonnegative $\rho$. At fixed $c>1$ reciprocity changes the leading covariance. We explain the change by separating the contribution of a singleton strong component from that of a two-cycle in a complementary search. A reversal identity for Brownian first passages and certified integral inequalities control the critical slope. For exclusive orientations we deduce exactly four nondegenerate interior stationary points for every sufficiently large order.
+\end{abstract}
+\noindent\textit{Keywords.} Random digraphs, reachability, critical window, reciprocity.
+
+\section{What can two searches detect?}
+A search along directed edges never has to test an edge backwards. Even observing the whole search tree, including every failed attempt to find a new vertex, tells us nothing about the coupling of opposite arcs at fixed marginal. Now observe whether a message arrives at a relay and whether that relay can reach a second destination. We shall see the coupling in the leading covariance of the two answers at every fixed supercritical mean. As the mean descends towards one, this dependence becomes unusually hard to detect. Even the limiting \emph{slope} through the transition forgets it.
+
+\paragraph{Experiment.}
+Take three distinct labels $a,o,b$ among $n\ge3$ vertices. On each unordered pair independently put no arc, just the first direction, just the other, or both, with probabilities
+\[
+ 1-2x+d,\quad x-d,\quad x-d,\quad d,\qquad x=c/n,\quad d=\rho x^2 .
+\]
+For probability statements $0\le x\le1$ and $(2x-1)_+\le d\le x$.
+All bounded nonnegative $\rho$ are admissible eventually for bounded nonnegative $c$.
+At $\rho=1$ all arcs are independent. At $\rho=0$ we uniformly orient the present edges of $G(n,p)$ with $p=2c/n$. Write
+\[
+ A=\{a\leadsto o\},\quad B=\{o\leadsto b\},\qquad
+ F_n(c,\rho)=\Pr(A\cap B)-\Pr(A)\Pr(B).
+\]
+We average over the entire experiment. The paths may overlap. At positive marginal, learning $A$ changes the probability of $B$ by $F_n/\Pr(A)$. Throughout, $\partial_c$ holds $n,\rho$ fixed, including at moving evaluation points. The actual mean outdegree is $(1-1/n)c$. Under exclusion write $\Delta_n(p)=F_n(np/2,0)$, so $\partial_p=(n/2)\partial_c$. We continue the finite polynomials to complex parameters.
+
+\paragraph{Three scales.}
+Write $\ell=n^{1/3}$ and $\lambda=\ell(c-1)$. All limits in $n$ are through integers. Put
+\[
+ G_n(\lambda,\rho)=\ell^4 F_n(1+\lambda/\ell,\rho),
+ \qquad \partial_\lambda G_n=n\partial_cF_n.
+\]
+This equality lets us compare slopes without changing units.
+
+On $a\leadsto b$, mark the number of vertices in the \emph{union} of all walks from $a$ to $b$, divided by $\ell$, and the total number reached from $a$, divided by $\ell^2$. The conditional law of these two marks tends to $\mu_\lambda/m$ throughout the real critical window for bounded nonnegative reciprocity (Theorem~\ref{thm:marked}). The measure $\mu_\lambda$ has mass $m=\lim\ell^2\Pr(A)$. Write $Z$ for the first coordinate under this probability law. The profile below is $H=m(\mathbb E Z-m)$. Indeed, by symmetry the relay is a uniform label off the terminals, and joint success means it belongs to the walk set. The limit retains the price of excluding returns into that set. The joint convergence extends to continuous tests bounded by a constant times one plus the walk mark plus a fixed positive integer power of the forward mark. Depletion of available trials lets us absorb an exponential weight by increasing the drift.
+
+\begin{theorem}[Critical response]\label{thm:crit}
+There is an entire function $H$ such that for all fixed integers $i,j\ge0$,
+\[
+ \partial_\lambda^i\partial_\rho^jG_n
+ \longrightarrow {\bf1}_{\{j=0\}} H^{(i)}(\lambda)
+ \quad\text{locally uniformly on }\mathbb C^2.
+\]
+For every real $\lambda$, $H(\lambda)>0$ and $H'(\lambda)>0$. As $L\to+\infty$,
+\[
+ H(-L)\sim L^{-5},\quad H'(-L)\sim5L^{-6},\qquad
+ H(L)=\tfrac{80}3 L+O(L^{-2}),\quad
+ H'(L)=\tfrac{80}3+O(L^{-3/2}\log L).
+\]
+\end{theorem}
+
+For real $c>1$ define $t$ as the solution in $(0,1)$ of $t=e^{-c(1-t)}$.
+Thus $r=1-t$ is the survival probability for Poisson offspring of mean $c$.
+Write $m_*=(1-ct)^{-1}$ and
+\begin{equation}\label{eq:coef}
+ D_\rho(c)=cr^2t^2\left(2m_*+4(c-1)tm_*^2+
+ \frac{1+t^2}{1-ct^2}-(1-\rho)cr^2\right).
+\end{equation}
+In the next theorem a tilde allows a fixed power of $\log M$ only.
+
+\begin{theorem}[Moving response]\label{thm:move}
+For every real sequence $s=c-1\to0^+$ with $M=ns^3\to\infty$, uniformly for $0\le\rho\le R$ for each fixed finite $R\ge0$,
+\[
+ nF_n=D_\rho(c)+\widetilde O_R(s/M),\qquad
+ n\partial_c F_n=D_\rho'(c)+\widetilde O_R(M^{-1/2})\longrightarrow80/3.
+\]
+In particular $nF_n/s\to80/3$. No rate of divergence of $M$ is required.
+\end{theorem}
+
+\begin{theorem}[Fixed supercritical means]\label{thm:fixed}
+On compact subsets of $(1,\infty)\times[0,\infty)$,
+\[
+ nF_n(c,\rho)=D_\rho(c)+O(n^{-1}),\qquad
+ D_\rho-D_0=\rho c^2r^4t^2 .
+\]
+For fixed $0\le\rho<1$ the coefficient has one zero on $c>1$, simple and downward. For $\rho\ge1$ it is strictly positive there.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Quantity and limit & Dependence on $\rho$\\\midrule
+$\lambda$ bounded & $G_n\to H$, $\partial_\lambda G_n\to H'$ & none, complex compacta\\
+$s\to0^+$, $M\to\infty$ & $n\partial_c F_n\to80/3$ & none, bounded real $\rho\ge0$\\
+$c>1$ fixed & $n F_n\to D_\rho$ & strictly increasing, $\rho\ge0$\\
+$\delta=1-c\to0^+$, $n\delta^3\to\infty$ & $n^3\delta^6\partial_c F_n\to5$ & exclusion only\\
+$0<p<1$ & four turns eventually & exclusion only\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed-mean comparison for the family concerns values. At $\rho=0$ we also use a previous differentiable expansion. There is no claim about a total derivative along $\rho(c)$.
+
+\subsection{Reading the coefficient}
+At bounded means the expected number of pairs carrying both directions is $\rho c^2(1-1/n)/2$. At fixed $c,\rho>0$, the probability of at least one such pair tends to $1-e^{-\rho c^2/2}$. We must locate where they enter the much smaller centered quantity.
+
+In the auxiliary undirected $G(n,x)$ a large component has fraction about $r$. Remove it and look for returns to the relay in the remainder. Take a singleton strong component at the relay as the baseline on every configuration. The relay may have incident edges. A change in the conditional absence probability affects the cut across the removed set. When the core is a two-cycle, the number of boundary trials doubles. In the scaled cost their respective changes at fraction $r$ are
+\[
+ -\rho c^2rt,\qquad \rho c^2t(t-t^2).
+\]
+The sum is $-\rho c^2r^2t$. Subtract this cost with weight $r^2t$ for two labels inside and one outside. This gives the entire difference in Theorem~\ref{thm:fixed}. The two terms cancel to first order in $r$. Longer return cycles still matter for the coefficient itself. The same sum over lengths at least three occurs on both sides of the fixed-mean comparison and disappears in the difference. Thus omitting those cycles from the exclusive coefficient would be an error even though its leading response to reciprocity needs only the two changes above.
+
+Now $c=-\log(1-r)/r$ gives $r=2s+O(s^2)$, $1-ct\sim s$ and $1-ct^2\sim3s$. In \eqref{eq:coef} a quadratic prefactor $4s^2(1+O(s))$ multiplies three singular contributions. The ordinary susceptibility of finite branches gives $2/s$, the fluctuation term from distinct marked components gives $4/s$, and the complementary search with extra avoidance gives $2/(3s)$. We trace the algebra below. Thus
+\[
+ D_\rho'(1)=4(2+4+2/3)=80/3,\qquad D_\rho-D_0=16\rho s^4+O_R(s^5)
+\]
+by analytic removal at one. The probabilistic proof must subtract terms of order $s^4$ to accuracy $o(s/n)$, then control a derivative. Even an error as small as $(s/M)\sin(M(c-c_0)/s)$ in a scaled value, with scales frozen at $c_0$, could contribute one to the slope there.
+
+\begin{corollary}[Resolving the smaller signal]\label{cor:signal}
+Under Theorem~\ref{thm:move}, if $Ms^3\ge M^\epsilon$ eventually for some fixed $\epsilon>0$, then uniformly on the same $\rho$ interval
+\[
+ s^{-4}n\{F_n(c,\rho)-F_n(c,0)\}=16\rho+o(1).
+\]
+If $\sqrt M s^3\ge M^\epsilon$ eventually, then
+\[
+ s^{-3}n\{\partial_c F_n(c,\rho)-\partial_c F_n(c,0)\}=64\rho+o(1).
+\]
+\end{corollary}
+\begin{proof}
+Subtract the two estimates at the same $c$. The scaled errors are respectively $\widetilde O_R(1/(Ms^3))$ and $\widetilde O_R(1/(\sqrt M s^3))$. Expand the analytic coefficient difference and its derivative.
+\end{proof}
+For $s=n^{-\alpha}$ these tests work for $0<\alpha<1/6$ and $0<\alpha<1/9$ respectively. These are sufficient ranges for resolving an absolute difference. They give neither sharp thresholds nor relative accuracy as $\rho\to0$.
+
+\subsection{Why a critical problem remains}
+After $k$ steps of a single search, fluctuations of order $\sqrt{k}$ compete with depletion of order $k^2/n$ and drift $(c-1)k$. Balancing the three predicts $k\asymp\ell^2$ and bounded $\lambda$. Starting at one seed costs another factor $\ell^{-1}$ in probability to see that size. A specified second label costs a further $\ell^{-1}$, giving marginal scale $\ell^{-2}$. To include the relay, mark it on the union of \emph{walks} between the terminals. This thinner set has scale $\ell$ under successful connection, hence a further factor $\ell/n$. Both the joint probability and the product now have scale $\ell^{-4}$. The estimates below justify this calculation and rule out exact cancellation in the limit.
+
+The limiting experiment weights a Brownian queue by absence of returns. Reversing the exploration exchanges two first-passage times and controls the size of the walk set. This matters because differentiation introduces a multiplier of changing sign. Positive association for independent arcs gives nonnegative covariance but no sign for its derivative. The proof of strict increase uses analytic estimates and rigorous interval arithmetic on entire ranges of drift.
+
+\begin{theorem}[Eventual shape under exclusion]\label{thm:turns}
+For all sufficiently large $n$, $\Delta_n$ has exactly four stationary points in $(0,1)$, all nondegenerate. The successive derivative signs are $-,+,-,+,-$. The second and third points are respectively the unique global maximum and minimum on $[0,1]$.
+\end{theorem}
+If $s=n^{-1/4}$ then $\lambda\to\infty$ while $c\to1$. Neither compact limit alone controls this sequence. We also need a separate estimate below one, only under exclusion.
+
+\subsection{Earlier work and proof guide}
+Alm, Janson and Linusson \cite{AJL11,AJL14} studied the sign of this covariance, including the change at fixed density and the competition of overlapping paths below mean one. Enumeration of internally covered terminal sets has antecedents in Ostroff \cite[Sections 2.4 and 2.6]{Ostroff}. For ordinary size intensity and susceptibility see \cite{JS,JW}. The scaling limit for ranked strong components \cite[Theorem 1.3]{GS} and the central limit theorem for the largest strong component \cite[Theorem 1.1]{PP} concern different observables. A directed chain and the empty digraph have identical singleton strong components but completely different possible relays. A walk can cross many strong components. A central limit theorem at a mean bounded away from one leaves the centered derivative along moving sequences undetermined.
+
+This article develops Sections 2, 7--11 and 14--15 of the 76-page December 29, 2026 preprint \cite{reachability-correlations-root-1.0.0}. We reuse its transfer, endpoint scaling, marked-walk argument and compact and dense inputs. That work already gives the entire drift limit at both endpoints, a certified rising interval, the compact exclusive coefficient, eventual global optimizers and finite stationary counts through order 90. Extending the endpoint comparison to complex reciprocity is a short analytic step. The main additional work is the joint law across the window, the all-real slope proof, the uniform moving analysis, the reciprocal comparison beyond the window and exclusion of extra turns. The derivative problem in Section 16 of that preprint is distinct from the earlier conjectures about covariance zeros. A separate revision treats covariance zeros and finite-host comparisons. A companion article studies algorithms for marked probabilities. Neither is an input here.
+
+We first establish transfer and analytic control, then construct the critical measure and prove the slope inequalities and right matching. The fixed-mean calculation isolates the correction needed in the moving proof. The final sections supply left matching and the exterior signs. Readers interested primarily in moving means can go from the search estimates directly to the fixed and moving proofs.
+\section{A one-sided search and a two-sided correction}
+In a forward search query only arcs from processed to undiscovered vertices. Each query uses a new pair. The same holds backwards, giving the ordinary $G(n,x)$ component law in either direction \cite{AJL11}. Write $P_j=P_j(n,x)$ for the ordinary probability that $j$ specified distinct labels lie together, $W=P_2-2P_3+P_4$, $y=1-x$, $h=(1-2x+d)/y$. We explain the extension of \cite[Sections 2 and 10]{reachability-correlations-root-1.0.0} to every feasible $d$ for $x<1$, $n\ge4$.
+
+Let $K$ be ordinary size at $a$ and $U$ the event that this component contains $b$ but misses $o$. On $U$ sample independently given $K$ the strong component size $C_{n-K}$ at $o$ in a fresh directed graph with unchanged $x,d$. Then
+\begin{equation}\label{eq:transfer}
+\begin{split}
+ F_n={}&P_4-P_2^2+W(n+1,x)-W(n,x)\\
+ &-\mathbb E[{\bf1}_U(y^K-h^{KC_{n-K}})].
+\end{split}
+\end{equation}
+
+\begin{proof}
+Fix a candidate strong component $S$ containing $o$ and require internal strong connectivity. Partition its exterior into those reaching it only, those reachable from it only and those doing neither. Forbid one direction between each two classes, namely from the second to the first or third, and from the third to the first. This contributes exactly the ordinary separation weights. Across the cut of $S$ forbid the wrong direction to each vertex, paying $y$ per pair. In the third class forbid both, paying an extra $h$.
+
+Inside the first class mark vertices sending an arc to $S$. Given the prohibitions, marks are independent and each is absent with probability $h^{|S|}$. Backward search from the marks covers the class with the ordinary probability that each component has a mark. Reverse directions for the second class. These conditions suffice by closure. Thus after the first cut payment, sum over ordinary components $D$ outside $S$, assigning each to the three classes with weights
+\[
+ 1-h^{|D||S|},\quad 1-h^{|D||S|},\quad h^{|D||S|}.
+\]
+Zero-weight cases follow by continuity.
+
+For joint failure $a,b$ lie outside $S$. A component containing just one mark among $a,b$ has two allowed choices of total weight one. A component with both must be neutral. Group by the components containing these marks. Their ordinary boundaries to $S$ were paid for by the first cut. The remaining sum over unrestricted classes and $S$ is precisely a fresh directed law on the remaining vertices. Consequently joint failure equals the ordinary probability of three separate components plus $\mathbb E[{\bf1}_U h^{KC_{n-K}}]$. Subtract $(1-P_2)^2$ and use $\mathbb E[{\bf1}_U y^K]=W(n+1,x)$ by adding one ordinary vertex that misses the pair component.
+\end{proof}
+
+Here is a preview of the cancellation at independent arcs for negative drift. In the notation of Lemma~\ref{lem:split-root}, multiplying the three terms of \eqref{eq:transfer} by $\ell^4$ gives in the limit
+\[
+ (S-m^2)+m'-(m'-J)=S-m^2+J .
+\]
+The ordinary pivotal edge and the split relay both leave drift $\lambda-t$ after removing $t\ell^2$ labels. The latter search carries an extra avoidance weight. What survives is the damped term $J$.
+
+\paragraph{A small cost at fixed marginal.}
+For $0\le\rho\le1$ we recall the comparison from \cite[Section 2]{reachability-correlations-root-1.0.0},
+\begin{equation}\label{eq:smallcost}
+ 0\le F_n(c,1)-F_n(c,\rho)\le (x/y^2)(P_3-P_2^2).
+\end{equation}
+With all other pairs fixed, a single reachability is constant or a projection of the two bits. A simple path cannot need both, and if either suffices we can splice the paths before and after the pair to bypass it. The product hence has nonnegative mixed difference. Replacing one pair at a time shows monotonicity in $d$ throughout the feasible range.
+
+The event that the root strong component hits a fixed set also has nonnegative mixed difference. Otherwise either direction alone creates a hit. Each new arc must lie on a return walk through a mark. The portions before its first and after its last use give old paths to its tail and back from its head. Using both directions puts both endpoints in the old strong component, so the arc could be bypassed. Marking independently with probability $1-v$ now shows $\mathbb E v^{C_m}$ decreases weakly with $d$ for $0\le v\le1$. Thus in the cost comparison we can use the independent core in both powers for an upper bound. For $j=KC_{n-K}$ with this core,
+\[
+ y^j-h^j\le j y^j(x/y)^2\le(x/y^2)(1-y^j).
+\]
+On $U$ the expectation of $1-y^j$ with the indicator is $P_3-P_2^2-F_n(c,1)$ by joint failure. Harris's inequality finishes \eqref{eq:smallcost}.
+
+\begin{lemma}[Two searches under a tilt]\label{lem:mixed}
+Suppose $x=O(1/n)$ and $d=O(x^2)$ for real feasible laws. For out- and in-sizes $K,J$ at one root and $a_0\ge0$, let $T_i(a_0)$ denote the ordinary expectation of $K^i e^{a_0K}$ at edge probability $x/y$. Then
+\[
+ \mathbb E[KJ e^{a_0(K+J)}]\le T_1(a_0)^2+O(T_3(2a_0)/n).
+\]
+At bounded real critical drift $T_i(D/\ell^2)=O_{D,i}(\ell^{2i-1})$ for fixed $D>0$, integers $i\ge1$, also at $x$. On each compact complex $(\lambda,\rho)$ set the marginal and joint polynomials are $O(\ell^{-2})$ and $O(\ell^{-4})$, respectively.
+\end{lemma}
+\begin{proof}
+On a nontrivial strong component charge the larger search squared with twice the tilt. Remove the ordering condition before conditioning on that search. A return needs an incoming arc to the root from a reached vertex. Given the single-direction transcript each costs at most $\max(x,x/y,d/x)$, with zero case trivial. This gives the third moment term in either direction. On a singleton core restrict the second search to the exterior and the root, then drop the singleton requirement. Exterior pairs are fresh and the boundary into the root is conditionally independent with probabilities at most $x/y$. This gives the first term.
+
+For clarity recall the queue bound of \cite[Section 9]{reachability-correlations-root-1.0.0}. At either marginal $u$ put $\delta=\max(|nu-1|,1/\ell)$. Binomial branching domination gives $\Pr(K>k)=O(\delta+k^{-1/2})$ for $k\ge1$. Survival is $O(\delta)$ by Taylor expansion of $1-(1-uz)^n=z$, whose left side has second derivative bounded away from zero in magnitude. Finite progeny $j$ has mass $\Pr(\mathrm{Bin}(jn,u)=j-1)/j$ by the cyclic shift lemma, hence $O(j^{-3/2})$ by Stirling. For $16n\delta\le k<n$ pad the first $k$ rows independently to $n-i$ trials in row $i$. Survival requires at least $k$ successes of mean at most $k(1-k/(3n))$ in total. Exponential tilting by $k/(8n)$ costs at most $\exp(-k^3/(50n^2))$ on that event by $e^z-1\le z+z^2$ for $0\le z\le1/8$. Retain survival under the tilted law, at most $O(k/n+k^{-1/2})$ by the same branching argument. Summation by parts at scale $\ell^2$ proves the moment bounds. Since $P_3$ is bounded by the second size moment divided by $(n-1)(n-2)$, we have $P_3=O(1/n)$ and the cost in \eqref{eq:smallcost} is $O(n^{-2})$.
+
+For complex parameters the sum $Z$ of pair moduli is $1+O(n^{-5/3})$ on any fixed bidisk. Subtract real parts at $\rho=0$ using $|w|-\operatorname{Re} w=(\operatorname{Im} w)^2/(|w|+\operatorname{Re} w)$ and allow $4|\rho x^2|$ more. Normalizing the moduli gives marginal $(|x-d|+|d|)/Z$ still in a bounded critical window, with double mass of order at most the marginal squared. Reveal \emph{full pairs} along a decision tree for the searches. Unqueried pairs sum to one. At most $n(K+J)$ exposed pairs cost at most $\exp(D(K+J)/\ell^2)$ for some fixed $D$. Under the normalized law we may now forget the unused directions and apply the real moment bounds. Average the other labels, with at most $KJ$ successful choices among $(n-1)(n-2)$, or at most $K$ among $n-1$ for one search. This proves both claims.
+\end{proof}
+
+It suffices now to identify the limit for independent arcs at negative real drift. Indeed $G_n$ is locally bounded. Every compact-open subsequential limit agrees with that identification for real negative drift and $0\le\rho\le1$ by \eqref{eq:smallcost}, since $\ell^4/n^2\to0$. The identity theorem first in drift and then in reciprocity forces uniqueness everywhere. Normality follows by Cauchy estimates on larger bidisks and diagonal extraction. Cauchy's formula there also gives every mixed derivative. The real squeeze by itself gives none of this derivative control.
+
+\begin{lemma}[From a real error to derivatives]\label{lem:disk}
+Let $f$ be analytic on a neighborhood of $|w|\le2r$, $r>0$, bounded in modulus by $B$ there and by $E$ on $[-r,r]$. For integers $k\ge j\ge1$,
+\[
+ |f^{(j)}(0)|\le e\,j!(k/r)^j(E+B2^{-k}).
+\]
+\end{lemma}
+\begin{proof}
+Truncate $f(rw)$ at degree $k$ to $P$. Cauchy's estimates give tail at most $B2^{-k}$ on $[-1,1]$. The polynomial $v^kP((v+v^{-1})/2)$ has modulus at most $E+B2^{-k}$ on the unit circle and hence inside. For $|w|=1/k$ the root of $v+v^{-1}=2w$ with $|v|\le1$ has $|v|^{-1}\le1/k+\sqrt{1+1/k^2}\le e^{1/k}$. Apply Cauchy's formula on this small circle and use equality of Taylor coefficients. For $j=1$ Bernstein's inequality on the real interval removes the factor $e$.
+\end{proof}
+This argument generalizes the use of a reciprocal polynomial in \cite[Section 8]{reachability-correlations-root-1.0.0}. Taking $k$ logarithmic in the ratio of the bounds costs only a logarithmic factor per derivative beyond the inverse real length. We will use this principle for the critical right tail and on both moving sides of the transition.
+\section{The two sizes of a successful search}\label{sec:critical}
+
+A successful search from $a$ to $b$ has two natural sizes. Let $K$ count
+all vertices reachable from $a$, including $a$ itself. Let $h$ count those
+that can in turn reach $b$, and put $h=0$ on failure. Here $h$ is a
+vertex count. Within this section denote the conditional absence probability by $h_{\rm cut}$ when applying
+\eqref{eq:transfer}. Thus $h$ counts
+the union of the vertices on all $a$-to-$b$ walks. This distinction
+matters even on a directed triangle $a\to b\to o\to a$, where the
+walks visit $o$ but the only simple path misses it. Averaging $o$ over
+the $n-2$ available labels gives
+\[
+ \Pr(a\leadsto o,\,o\leadsto b)
+ =\frac{\mathbb E[\mathbf1_{\{h>0\}}(h-2)]}{n-2}.
+\]
+At criticality the two sizes live on different scales. The smaller one
+determines the joint success probability. The larger one determines
+how far the parameter shifts when we delete the explored set.
+
+For orientation, the following diagram describes the independent-arc experiment. Write $W_*$ for the walk set and $O_a$ for the full forward set. The middle block cannot send an arc back to the first. The entire forward set cannot send an arc to the last.
+\[
+\begin{array}{c|c|c}
+ W_* & O_a\setminus W_* & O_a^c\\
+ h & K-h & n-K\\ \hline
+ \multicolumn{2}{c|}{\text{forward search from }W_*} &\text{unreached}\\
+ \text{reverse seeds}&\text{excluded}&\text{reverse search space}
+\end{array}
+\]
+The $h(K-h)$ forbidden returns account for $e^{-zu}$ in the limit. The reverse queue can use the first and last blocks, giving the shift from $\lambda$ to $\lambda-u$.
+
+\subsection{A marked walk limit}
+
+Use independent ordered arcs throughout this construction. For a standard
+Brownian motion $B$ and $z>0$ write
+\[
+ \tau_{\lambda,z}
+ =\inf\{u\ge0:z+B(u)+\lambda u-u^2/2=0\}.
+\]
+The parabolic first passage law also occurs in the nearly critical
+epidemic of Martin-L\"of \cite{ML}. Here there is an additional
+condition that the forward search make no return to its starting set.
+
+For $j\ge0$ consider directed multigraphs on $a,b$ and $2j$ numbered
+internal vertices, with $3j+1$ arcs. Allow loops and parallel arcs.
+Require every vertex to be reachable from $a$ and able to reach $b$,
+and exclude internal vertices with indegree and outdegree both one.
+For each distinct arc multiplicity matrix $(m_{il})$ give this graph
+weight $1/((2j)!\prod_{i,l}m_{il}!)$. Write $A_j$ for the sum of the
+weights, so $A_0=1$, and put
+\[
+ \mathcal K(z)=\sum_{j\ge0}\frac{A_j z^{3j}}{(3j)!}.
+\]
+The graphs here describe walks which can pass through several strong
+components. For the scaling of the individual strong components see
+\cite[Theorem~1.3]{GS}, and for the method of expanding directed
+kernels see \cite[Lemma~3.12]{Dovgal}.
+
+\begin{proposition}\label{prop:walk-limit}
+Let $c=1+\lambda_n/\ell$ with $\lambda_n\to\lambda<0$. The law of
+$(h/\ell,K/\ell^2)$ restricted to success and multiplied by $\ell^2$
+converges weakly as a finite measure to
+\begin{equation}\label{eq:walk-measure}
+ \mu_\lambda(dz,du)
+ =\mathcal K(z)e^{\lambda z-zu}\,dz\,\Pr(\tau_{\lambda,z}\in du),
+ \qquad z,u>0 .
+\end{equation}
+The first $z$ moment and all fixed nonnegative integer $u$ moments
+converge separately. In particular, writing $m=\int d\mu_\lambda$
+and $M_1=\int z\,d\mu_\lambda$, we have
+\[
+ \ell^2\Pr(a\leadsto b)\longrightarrow m,\qquad
+ \ell^4\Pr(a\leadsto o,\,o\leadsto b)\longrightarrow M_1,\qquad
+ H=M_1-m^2 .
+\]
+\end{proposition}
+
+\begin{proof}
+We give the argument of \cite[Section~9]{reachability-correlations-root-1.0.0} for the two scalar
+limits with the forward size retained throughout. All the estimates
+below are uniform when $\lambda_n$ stays in a compact subinterval
+of the negative half-line.
+
+\paragraph{Truncation.}
+On success let $j$ be the number of arcs induced by the walk set
+minus $h-1$, and set $j=0$ on failure. We need
+\[
+ \mathbb E h^2=O(1),\qquad \mathbb E j=O(\ell^{-2}).
+\]
+Each path count below sums over fixed witnesses. We condition only
+on their required arcs, leaving unused trials independent.
+
+For $q$ seeds, with arbitrary arcs prescribed inside the seed set,
+let $D$ consist of the seeds and the vertices both reachable from
+and able to reach the seeds. Put $P=1+q/\ell$. We claim
+$\mathbb E|D|^i=O(\ell^iP^{2i})$ for $i=1,2$. To count one
+additional vertex take a simple path of length $r\ge1$ from a seed
+to it, avoiding other seed visits, then a simple return stopped at
+the first seed or earlier path vertex. The outward paths have total
+expected count at most $qc^r$. The returns of length $s\ge1$ use
+fresh arcs and cost at most $(q+r)c^s/n$. Thus
+\[
+ \mathbb E|D|\le q+\sum_{r,s\ge1}qc^{r+s}(q+r)/n
+ =O(\ell P^2),
+\]
+since $\sum_{r\ge1}r^i c^r=O_i(\ell^{i+1})$. To count ordered pairs,
+multiply the seed term by $\mathbb E|D|$ and each summand by
+$O(\ell(1+(q+r+s)/\ell)^2)$, using the first bound after adjoining
+both paths to the seeds. This enlarges $D$ and gives the claimed
+second bound. For each fixed simple $a$-to-$b$ path its $q$ vertices
+as seeds give exactly the walk set. Summing the second bound with
+weights $c^{q-1}/n$ proves the estimate for $h$.
+
+Given this path, charge every internal outgoing arc beyond the first
+at each vertex of the walk set, and every internal outgoing arc at $b$.
+This totals $j$. Extra arcs from the path go into the set of ancestors
+of the seeds. A reverse search for these ancestors uses no arcs from
+seeds, so the expected charge there is at most $qx\,q/(1-c)$.
+To charge a vertex off the path, sum over outward paths of length
+$r\ge1$ as above. Adjoin this path to the seeds and search backwards
+again. The number $T$ found, including seeds, satisfies
+\[
+ \mathbb E T^2=O((q+r)^2\ell^2+(q+r)\ell^3)
+\]
+by domination by $q+r$ independent branching trees with
+$\operatorname{Bin}(n,x)$ offspring, each with mean total size
+$(1-c)^{-1}$ and variance $c(1-x)/(1-c)^3$. The last path vertex
+has all its outgoing trials untouched. Every successor in the walk
+set can reach $b$, hence belongs to this backward set. Ordered pairs
+of distinct arcs into it dominate the charge and cost at most
+$x^2\mathbb E T^2$. Summing with weights $qc^r$ gives $O(P^3)$.
+Summation over the initial paths now proves $\mathbb E j=O(\ell^{-2})$.
+
+Consequently cutting at $h\le L\ell$ costs $O(L^{-2})$ in scaled
+mass and $O(L^{-1})$ in the first scaled $z$ moment. Cutting at
+$j\le L$ costs $O(L^{-1})$ and $O(L^{-1/2})$, respectively, by
+Markov's and Cauchy--Schwarz inequalities.
+
+\paragraph{The forward search.}
+Fix a proposed walk set with full internal coverage in both directions
+as required above. Explore from all $h$ of its vertices. If $T$ new
+vertices are discovered, then $K=h+T$. The proposed set is exact
+precisely when none of the $hT$ possible arcs back into it occurs.
+All remain untested. Thus a bounded continuous test $\phi$ of the
+two marks enters the internal graph count through the factor
+\[
+ \mathbb E\!\left[y^{hT}\phi\big(h/\ell,(h+T)/\ell^2\big)\right].
+\]
+For $h/\ell\to z>0$ this tends to
+$\mathbb E[e^{-z\tau_{\lambda,z}}\phi(z,\tau_{\lambda,z})]$.
+
+Indeed the active queue starts at $A_0=h$ and at step $i+1$ adds
+$\operatorname{Bin}(n-i-A_i,x)$ new vertices and subtracts one.
+Continue the recursion after extinction by clipping the trial count
+to $[0,n]$. On the first $M\ell^2$ rows, pad each row to $n$ trials.
+The centered padded sums, interpolated at times $i/\ell^2$ and
+divided by $\ell$, converge to Brownian motion. To see this, couple
+each bit to a Poisson variable of mean $x$ with error $O(x^2)$,
+giving total error $O_M(\ell^2/n)$. Independent Poisson additions of
+mean $1-c$ per row have centered maximal sum $o_{\Pr}(\ell)$ by
+Doob's inequality. Donsker's theorem now applies to independent
+centered Poisson rows of rate one.
+
+The centered sums of the trials actually used have maximum
+$O_{\Pr}(\ell)$ by the same maximal inequality. The cumulative
+omitted mean is at most $x\sum_{i<M\ell^2}(i+|A_i|)$, so absorbing
+$M\ell^2 x\max |A_i|$ gives $\max |A_i|=O_{\Pr}(\ell)$. Up to exit
+from $|A_i|\le D\ell$ the omitted centered sums have terminal
+variance $O_M(\ell+D)$. Their scaled maximum therefore vanishes
+in probability by first fixing $D$ and then sending it to infinity.
+The omitted mean through time $u$ differs from
+$x\sum_{i<u\ell^2}i$ by $O_{\Pr}(1)$ uniformly on bounded time
+intervals, including the clipping error. The scaled queue thus
+converges to $z+B(u)+\lambda u-u^2/2$. It hits zero in finite
+time almost surely by Brownian growth and crosses immediately by
+the strong Markov property and Brownian oscillation against locally
+Lipschitz drift. These properties imply continuity of first passage
+under uniform convergence on compacts. Since discrete downward steps
+cannot skip zero, $(h+T)/\ell^2$ converges to $\tau_{\lambda,z}$.
+This proves the test formula and gives compact uniformity in $z>0$
+by the same argument for varying starts.
+
+\paragraph{Internal graphs.}
+Suppress each chain of internal vertices of indegree and outdegree
+one. Coverage rules out a separate cycle. If $v$ internal vertices
+remain then $r=v+1+j$ arcs remain, and $2r\ge3v+2$, so $v\le2j$.
+For each matrix with these parameters put parallel arcs in distinct
+slots. Give the slots positive lengths with sum $h-1+j$. Require
+length at least two for loops and allow at most one unit length
+among parallel arcs. For each valid vector of lengths the weight,
+apart from the test factor, is
+\[
+ \frac{(n-2)!}{(n-h)!}\,
+ \frac{x^{h-1+j}y^{h(h-1)-(h-1+j)}}{v!\prod_{i,l}m_{il}!}.
+\]
+Indeed the factorial ratio labels the remaining vertices and the
+chain interiors. Suppression recovers all chains distinctly, leaving
+exactly the choices of internal numbering and slot bijections in
+the denominator.
+
+At fixed cutoffs the weight before dividing by $v!\prod_{i,l}m_{il}!$ is
+$n^{-1-j}e^{\lambda h/\ell}(1+o(1))$ uniformly. Summing lengths
+costs $O_L(\ell^r)$, and the exponent after scaling is
+$2-3(1+j)+r=v-2j$. Only $v=2j$ survives. For $r>1$ the restrictions
+on unit lengths delete $O_L(\ell^{r-1})$ choices in total, while
+the single arc is unrestricted. The range $h\le\epsilon\ell$
+costs $O_L(\epsilon)$ in the limit. For the other lengths the
+composition count $\binom{h-2+j}{r-1}$ gives the Riemann density
+$z^{3j}/(3j)!$ at $v=2j$. Removing first the lower and then both
+upper cutoffs proves \eqref{eq:walk-measure} and convergence of
+the first $z$ moment. Finally, averaging $b$ weights the ordinary
+rooted size law by $(K-1)/(n-1)$. Lemma~\ref{lem:mixed} therefore
+gives uniform integrability for every fixed $u$ moment after scaling.
+The formula for the middle mark proves the remaining assertions.
+\end{proof}
+
+In particular the simple path bound
+$\Pr(a\leadsto b)\le\sum_{j\ge1}c^j/n$ gives $m(-L)\le1/L$ for
+$L>0$.
+
+\subsection{Changing the drift}
+
+Define $\mu_0$ by the right hand side of \eqref{eq:walk-measure}
+at zero. For any real $\lambda$ a Brownian change of drift from
+zero multiplies the hitting law at $u$ by
+$\exp(\lambda(u^2/2-z)-\lambda^2u/2)$. Indeed, at the hit the
+Brownian value under zero drift is $u^2/2-z$. Apply the exponential
+martingale on hits by a fixed horizon and then increase the horizon,
+using almost sure hitting under both drifts. This cancels the
+enumeration factor $e^{\lambda z}$. We can therefore write
+\begin{equation}\label{eq:tilted-measure}
+ d\mu_\lambda=e^{\lambda u^2/2-\lambda^2u/2}\,d\mu_0,\qquad
+ Q_\lambda(u)=u^2/2-\lambda u .
+\end{equation}
+In particular each derivative of the measure with respect to drift
+amounts to differentiating a single Gaussian factor, with first
+derivative multiplier $Q_\lambda(u)$.
+
+We justify this operation also for complex drift. In a contributing
+kernel the terminals have total degree one each and internal vertices
+have degree three. There are $j$ splits and $j$ merges. Choosing
+their types and matching the $3j+1$ output stubs to input stubs
+without requiring coverage gives
+\begin{equation}\label{eq:kernel-bound}
+ A_j\le\frac{(3j+1)!}{4^j(j!)^2},\qquad
+ \mathcal K(z)\le C(1+z^{3/4})e^{z^{3/2}}\quad(z\ge0).
+\end{equation}
+Indeed the type choice cancels $(2j)!$ down to $(j!)^2$ and
+the two like stubs at each internal vertex give the factor $4^j$.
+For the second bound use $\binom{2j}j/4^j=O((1+j)^{-1/2})$ and
+sum the even exponential series at $z^{3/2}$ with weights
+$O(\sqrt{1+2j})$, using concavity.
+
+For every finite real $D$ and fixed integer $p\ge0$ we have
+\[
+ \int (1+z^p)e^{Du^2}\,d\mu_0<\infty .
+\]
+To see this, absorb the hitting-law tilt at any fixed real
+$\theta$ into a probability measure. By \eqref{eq:kernel-bound}
+the remaining exponential, before the factor $e^{Du^2}$, has
+exponent
+\begin{align*}
+ z^{3/2}-zu-\theta(u^2/2-z)+\theta^2u/2
+ &=-\frac{u^3}{8}-\frac{z(\sqrt z-u)^2}{2u}
+ +\frac u2\left(\theta-u/2+z/u\right)^2 .
+\end{align*}
+The first two terms on the right sum to at most
+$-b(u^3+z^2/u)$ for some $b>0$, by splitting at $\sqrt z=2u$.
+On each geometric interval $v\le u<(1+\eta)v$ choose
+$\theta=v/2-z/v$ for each fixed $z$. The last term is
+$O(\eta^2(u^3+z^2/u))$, so a fixed small $\eta>0$ suffices.
+Bounding the tilted probability of this interval by one leaves
+an integral in $z$ of a polynomial bound times
+$\exp(-b'(v^3+z^2/v)+|D|(1+\eta)^2v^2)$ for some $b'>0$.
+It is $O(\sqrt v)$ at zero and decreases exponentially at infinity.
+Sum over $v=(1+\eta)^i$ for all integers $i$. This proves the
+claim. All polynomial moments under \eqref{eq:tilted-measure} are
+thus entire by local domination. In particular $M_1-m^2$ extends
+the limiting covariance from the negative axis, and the locally
+bounded scaled marginal polynomials of Lemma~\ref{lem:mixed}
+converge to $m$ with all fixed derivatives by normality and uniqueness.
+
+
+\begin{theorem}[Universality of the marked law]\label{thm:marked}
+Let $\phi$ be continuous on $[0,\infty)^2$ with
+$|\phi(z,u)|\le C(1+z+u^k)$ for a fixed integer $k\ge1$. For the full pair model, using \eqref{eq:tilted-measure} for complex drift,
+\[
+ \ell^2\mathbb E\big[{\bf1}_{\{a\leadsto b\}}\phi(h/\ell,K/\ell^2)\big]
+ \longrightarrow \int\phi\,d\mu_\lambda
+\]
+locally uniformly in complex $(\lambda,\rho)$ with all fixed mixed derivatives.
+\end{theorem}
+\begin{proof}
+First consider the smaller envelope $C(1+u^k)$, beginning with bounded tests. For fixed real drift and $0\le\rho\le1$, couple to independent arcs through the same forward search from $a$, continuing after finding $b$. Use a deterministic search order independent of the target label. Every query sees a fresh pair and so has exactly the same answer law. Given this transcript, the out-set and success are fixed. The walk set is determined by pairs internal to the out-set, since no walk starting inside can leave.
+
+Conditionally the remaining choices are independent across pairs. At each of the $K-1$ discoveries the reverse success probability is $\rho x$ in place of $x$. A failed query changes the reverse probability by $|1-\rho|x^2/y$. Each unqueried internal pair changes in total variation by $2|1-\rho|x^2$. Thus we can make the two walk sets agree except with conditional probability $O(K/n+K^2/n^2)$. This bound depends only on size. Averaging $b$ and using Lemma~\ref{lem:mixed} bounds the scaled error by
+\[
+ O_\phi\big(\ell^2\mathbb E[(K/n)^2]\big)=O_\phi(\ell^{-1}).
+\]
+Proposition~\ref{prop:walk-limit} gives the same limit throughout this real rectangle at negative drift. For polynomial growth in $u$ first truncate continuously, then remove the truncation by the tilted marginal estimate.
+
+For the complex majorant expose full pairs incident to the out-set as it is discovered, completing its internal pairs. This determines both marks at a cost of at most $nK$ pairs. Under the normalized moduli of Lemma~\ref{lem:mixed} the modulus of the scaled integral is at most
+\[
+ C\ell^2\mathbb E\left[\frac{K-1}{n-1}
+ \{1+(K/\ell^2)^k\}e^{DK/\ell^2}\right]=O(1)
+\]
+on each bidisk. The test need not be analytic since its arguments on each graph are fixed. The two-variable uniqueness argument after that lemma proves convergence with derivatives.
+
+To extend the test class, observe that the scaled first $z$ moment on real sets is
+\[
+ \ell\{2\Pr(a\leadsto b)+(n-2)\Pr(A\cap B)\}\longrightarrow M_1
+\]
+by the scalar convergence and $H+m^2=M_1$. Along any convergent real parameter sequence, weak convergence and convergence of the nonnegative first moment give uniform integrability by truncating at $z\wedge L$. The ordinary higher moments do the same for $u^k$. This proves convergence of values for the full class on real compact drift intervals with bounded nonnegative $\rho$.
+
+It remains to pay for the linear walk mark in the complex majorant. A useful feature of exploration is that depletion lets us pay an exponential size weight by increasing the drift a fixed amount. Write $x$ here for the marginal under the normalized moduli. This is a real law with $nx=1+O(1/\ell)$ and double mass $\rho_* x^2$ for bounded $\rho_*\ge0$. Increase the marginal to $x'=x+1/(n\ell)$ at the same $\rho_*$. Both laws stay critical.
+
+After bounding the full-pair exposure cost by the tilt, condition afresh on just the single-direction transcript under this real law. Its probability is $x^{K-1}(1-x)^{f_0}$ if $f_0$ answers are negative. A transcript with size $K$ has $K-1$ positive answers. There are at most $Kn-K(K+1)/2$ queries since row $i$ has at most $n-i$ trials. With $f_0$ negative answers and $U_0=K/\ell^2$, the log likelihood ratio of this transcript satisfies
+\[
+ (K-1)\log(x'/x)+f_0\log((1-x')/(1-x))
+ \ge U_0^2/2-C_0(1+U_0)\ge D U_0-C_D .
+\]
+Indeed the two logarithms are bounded below by $1/\ell-C_1/\ell^2$ and $-(1+C_1/n)/(n\ell)$ respectively, uniformly on the original bidisk. Keeping the loss of trials in the negative term gives the quadratic gain.
+
+For each fixed transcript the conditional mean of $h$ can only increase. On queried pairs the reverse probabilities $\rho_* x$ and $(x-\rho_*x^2)/(1-x)$ are nondecreasing for sufficiently large $n$. On fresh internal pairs the nontrivial upper sets have probabilities $x$, $\rho_*x^2$ or $2x-\rho_*x^2$, also nondecreasing. The remaining laws factor across pairs and $h$ increases weakly under adding arcs. Success is already determined. Summing the comparison gives
+\[
+ \ell\,\mathbb E_x[h e^{DK/\ell^2}]
+ \le e^{C_D}\ell\,\mathbb E_{x'}h=O_D(1)
+\]
+by the first-moment identity above at the increased marginal, with $h=0$ on failure. This is exactly the extra term needed after taking moduli on the full-pair tree. Real convergence now determines the limit for the larger class too, and Cauchy's formula gives all the asserted derivatives.
+
+\end{proof}
+
+\begin{corollary}[Bias from specifying a relay]\label{cor:bias}
+Uniformly on compact real drift intervals with $0\le\rho\le R<\infty$, the limiting law given $a\leadsto b$ is $\mu_\lambda/m$. Given $A\cap B$ it is $z\mu_\lambda/M_1$. The fractional increase in the probability of $B$ given $A$ tends to
+\[
+ \frac{H(\lambda)}{m(\lambda)^2}
+ \sim\begin{cases}
+ L^{-3}&\lambda=-L,\\
+ 5/(3L^3)&\lambda=L
+ \end{cases}
+ \qquad(L\to+\infty).
+\]
+\end{corollary}
+\begin{proof}
+Here the fractional increase means the increment divided by the unconditional probability of $B$. The first law follows by division by the limiting mass. For the second, average the relay over the $n-2$ possible labels. The extra weight on success is $(h-2)/(n-2)$. Its constant factor cancels upon conditioning and for each bounded continuous test $\phi$ apply Theorem~\ref{thm:marked} separately to $z\phi$ and $\phi$, with coefficients $1$ and $-2/\ell$. Both limiting masses are positive by \eqref{eq:walk-measure} and the real tilt. The fractional increase is exactly $F_n/\Pr(A)^2$. Its tails follow from Theorem~\ref{thm:crit} with $m(-L)\sim1/L$ by Lemma~\ref{lem:zero} at zero damping and $m(L)\sim4L^2$ by \eqref{eq:right-moments}.
+\end{proof}
+Thus the scaled covariance can increase strictly while the fractional dependence fades in both tails. The tail statements take the graph limit first.
+
+\paragraph{Forward moments through a prescribed relay.}
+Under the same real hypotheses, convergence given $A\cap B$ also
+holds for every fixed continuous test of $u=K/\ell^2$ of at most
+polynomial growth, uniformly on the stated parameter sets. Indeed for
+any fixed $D>0$, averaging the relay as above gives
+\[
+ \ell^4\mathbb E[{\bf1}_{A\cap B}e^{Du}]
+ \le \frac{\ell^4}{n-2}\mathbb E[h e^{Du}]=O_D(1)
+\]
+by the depletion estimate at the end of the preceding theorem's proof.
+Since $\ell^4\Pr(A\cap B)\to M_1$ with positive compact minimum,
+the conditional exponential moments are uniformly bounded for large
+$n$. The limit inherits this bound by bounded truncation. Continuous
+cutoffs now give the assertion, since any polynomial divided by
+$e^{Du}$ tends to zero. This argument pays for powers of the forward
+size. It gives no corresponding convergence for a second power of
+the walk mark under ordinary success.
+
+
+\paragraph{Does a relay select different forward sizes?}
+In the two limiting experiments of Corollary~\ref{cor:bias}, write
+$P$ for conditioning on success and $P_o$ for requiring the relay
+as well. For each fixed real drift, as $\delta\downarrow0$,
+\[
+ P(u\le\delta)\sim\frac{\sqrt{2\delta/\pi}}{m},
+ \qquad P_o(u\le\delta)\sim\frac{\delta}{2M_1}.
+\]
+Thus a prescribed relay strictly suppresses sufficiently small forward
+sizes. In particular the two marks under $P$ are dependent. This
+compares lower tails after taking the graph limit. It gives no global
+stochastic ordering.
+
+Restrict $z^i\mu_\lambda$ to $u\le\delta$, for $i=0,1$, and set
+$w=z/\sqrt\delta$. After division by $\delta^{(i+1)/2}$ its density in
+$w$ tends in integral norm to $2w^i\Phi(-w)$, where $\Phi$ is the standard
+normal distribution function. Indeed the drift tilt in
+\eqref{eq:tilted-measure} tends uniformly to one on this interval.
+At zero drift the density after rescaling is
+\[
+ w^i\mathcal K(\sqrt\delta w)\,
+ \mathbb E\big[ e^{-\sqrt\delta w\tau}
+        {\bf1}_{\{\tau\le\delta\}}\big],
+ \qquad \tau=\tau_{0,\sqrt\delta w}.
+\]
+By Brownian scaling the hit occurs if the maximum of
+$-B(t)+\delta^{3/2}t^2/2$ on $[0,1]$ reaches $w$. Reflection
+bounds its probability between $2\Phi(-w)$ and
+$2\Phi(-w+\delta^{3/2}/2)$. The exponential tends to one on hits
+for fixed $w$, and $\mathcal K(0)=1$. For $\delta\le1$ the Gaussian
+upper tail absorbs the kernel bound \eqref{eq:kernel-bound}, so
+dominated convergence applies. The two integrals are the mean
+absolute standard normal and half its second moment. Dividing by the
+respective masses proves the assertions.
+
+
+\subsection{The ordinary size marginal}
+
+Write $\nu_\lambda$ for the $u$ marginal of $\mu_\lambda$. With
+$\mathcal A$ the area under a standard Brownian excursion of duration
+one, set
+\[
+ f(v)=(2\pi)^{-1/2}\mathbb E e^{v\mathcal A},
+ \qquad g(u)=u^{-1/2}f(u^{3/2}) .
+\]
+Then
+\begin{equation}\label{eq:ordinary-density}
+ \nu_\lambda(du)=g(u)\exp(-u^3/6+\lambda u^2/2-\lambda^2u/2)\,du
+ \qquad (u>0).
+\end{equation}
+This is $u^2$ times the component intensity in Janson and Spencer
+\cite[Theorem~4.1 and (3.1)--(3.3)]{JS}. A component of size $k$
+carries weight $\ell^2 k(k-1)/(n(n-1))$ from the ordered pair.
+The series used below is
+\begin{equation}\label{eq:excursion-series}
+ f(v)=\frac1{\sqrt{2\pi}}+\frac v4+
+ \sum_{d\ge1}\frac{C_d v^{d+1}}{2^{3d/2}\Gamma(3d/2)} .
+\end{equation}
+Here $C_d$ counts connected pairings of three distinct stubs on each
+of $2d$ labelled vertices, divided by $(2d)!\,6^{2d}$. Decomposition
+of an arbitrary pairing into components gives the formal identity
+\begin{equation}\label{eq:pairing}
+ \exp\left(\sum_{d\ge1}C_d v^d\right)=\sum_{d\ge0}D_d v^d,\quad
+ D_0=1,\qquad D_d=\frac{(6d-1)!!}{(2d)!\,6^{2d}}\quad(d\ge1).
+\end{equation}
+
+We detail the normalization because the coefficients in
+\eqref{eq:excursion-series} enter the slope bounds. Let $N(k,d)$
+count connected simple labelled graphs with $k$ vertices and $k+d$
+edges. The complexity index in \cite[(3.1)]{JS} is $d+1$. Its
+constant is the limit of $N(k,d)/k^{k-2+3(d+1)/2}$ and equals
+$\mathbb E\mathcal A^{d+1}/(d+1)!$ by \cite[(3.2)--(3.3)]{JS}.
+Trees give one by Cayley's formula. At $d=0$ the exponential generating
+function is
+\[
+ \tfrac12\bigl(\log(1/(1-T))-T-T^2/2\bigr),\qquad T=T(v)=ve^T,
+\]
+by placing rooted trees on a cycle of length at least three.
+Lagrange inversion gives $[v^k]\log(1/(1-T))=
+e^k\Pr(X\le k-1)/k$ with $X$ Poisson of mean $k$, while each
+subtracted power costs $O(e^k k^{-3/2})$. Hence
+$N(k,0)\sim k!e^k/(4k)$.
+
+At fixed $d>0$ prune trees and suppress degree-two chains. There
+remain $q\le2d$ vertices of degree at least three and $r=q+d$
+edges. Number the vertices, choose ordered degrees and take connected
+pairings of the distinct stubs. Orient each pair by a fixed stub order
+to carry a sequence of rooted trees along the edge. Divide by $q!$
+and by all degree factorials, since for a simple expanded graph the
+numbering and the assignment of incidences to stubs are free and
+the chains are recovered uniquely. For each pairing the generating
+function before division is bounded coefficientwise between
+$T^{q+2r}/(1-T)^r$ and $T^q/(1-T)^r$. Two or more insertions per edge
+ensure simplicity even at loops and parallel edges.
+
+For fixed $i\ge1$ and $r\ge2$, substituting $w=T(v)$ in the
+coefficient integral gives
+\[
+ [v^k]\frac{T^i}{(1-T)^r}
+ =[w^{k-i}]\frac{e^{kw}}{(1-w)^{r-1}}
+ \sim \frac{e^k k^{r/2-1}}{2^{r/2}\Gamma(r/2)} .
+\]
+After division by $e^k$ the middle expression is the expectation of
+$\binom{k-i-X+r-2}{r-2}$ on $X\le k-i$. The central limit theorem
+gives the integral of $x^{r-2}/(r-2)!$ over $x>0$
+against the standard normal density, equal to the stated constant
+by gamma duplication. The centered scaled Poisson variables have
+uniformly bounded exponential moments at each fixed argument.
+Thus only $q=2d$ contributes to the leading term, with all degrees
+three and pairing weight $C_d$. Stirling's formula now gives
+\eqref{eq:excursion-series}, including the cycle coefficient.
+
+For clarity we verify passage to the weighted marginal at $\lambda<0$.
+At $k/\ell^2=u$ the probability that the ordinary component of $a$
+has size $k$ and contains $b$ is
+\[
+ \binom{n-2}{k-2}y^{k(n-k)+\binom{k}{2}}
+ \sum_{d\ge-1} N(k,d)(x/y)^{k+d}.
+\]
+Multiply by $\ell^4$ for the measure scaling and inverse mesh.
+On compact subintervals of $u>0$ the tree term tends uniformly
+to $(2\pi u)^{-1/2}\exp(-u^3/6+\lambda u^2/2-\lambda^2u/2)$.
+Indeed $\sum_{i=0}^{k-1}\log(1-i/n)$ contributes
+$-k^2/(2n)-k^3/(6n^2)+o(1)$.
+The net power of $y$ contributes $-ck+ck^2/(2n)+o(1)$.
+Stirling's formula and $k+(k-1)\log c-ck=-\lambda^2u/2+o(1)$
+give the assertion. For each fixed $d$ the ratio to the tree term
+tends to the complexity constant times $u^{3(d+1)/2}$.
+
+To remove the cutoff on $d$, keep the ordinary search queue at zero
+after extinction. Its expected length at each step is at most one,
+since $c<1$. Each surplus edge uses a fresh unqueried pair from
+the processed vertex to another active vertex. On $K\le L\ell^2$
+the expected surplus, counting zero outside this event, is therefore
+$O_L(x\ell^2)$. Weighting by $\ell^2(K-1)/(n-1)$ costs at most
+$O_L(\ell)$, leaving a bounded first moment. Markov's inequality
+justifies the summation. There is no atom at zero by
+Proposition~\ref{prop:walk-limit}, and \eqref{eq:tilted-measure}
+extends \eqref{eq:ordinary-density} to all drifts.
+
+\subsection{A pivotal edge and a split root}
+
+Write $S(\lambda)=\int u^2\,d\mu_\lambda$. Removing an ordinary
+component of size $t\ell^2$ shifts the drift by $-t$. The same shift
+occurs twice, once for an ordinary pivotal edge and once for the
+strong component in \eqref{eq:transfer}. Their common term cancels.
+
+\begin{lemma}\label{lem:split-root}
+For all complex $\lambda$ we have
+\begin{align}
+ m'(\lambda)&=\int m(\lambda-t)\,\mu_\lambda(dz,dt),
+ \label{eq:pivot-m}\\
+ M_1(\lambda)&=S(\lambda)+J(\lambda),\qquad
+ H(\lambda)=S(\lambda)+J(\lambda)-m(\lambda)^2,
+ \label{eq:split-m}\\
+ J(\lambda)&=\iint e^{-tw}\,\mu_\lambda(dz,dt)\,
+                                  \mu_{\lambda-t}(dw,du). \notag
+\end{align}
+For real drift $0\le J\le m'$. The multiplier for differentiating
+the shifted product is $Q_\lambda(t+u)$.
+\end{lemma}
+
+\begin{proof}
+Start with $\lambda<0$. The ordinary derivative in \eqref{eq:pivot-m}
+is related to the susceptibility formulas of Janson and Warnke
+\cite[Appendix~C]{JW} and the Palm formula in \cite[Theorem~8.2]{JS}.
+Here we obtain it directly. Write $K_a,K_b$ for the ordinary rooted
+sizes. Differentiating the independent edge probabilities counts
+pivotal edges. Requiring each counted edge to be closed introduces
+a factor $y$, and on separation exactly $K_a K_b$ missing edges
+would connect the pair. Since $dx/d\lambda=\ell^{-4}$,
+\[
+ \frac{d}{d\lambda}(\ell^2 P_2)
+ =\frac1{\ell^2 y}\mathbb E\!\left[
+   \mathbf1_{\{a,b\ \mathrm{separated}\}}K_aK_b\right].
+\]
+The law of $K_a/\ell^2$ with weight $K_a/\ell$ on separation
+has limit $\nu_\lambda$. Indeed averaging $b$ yields weight
+$K_a(n-K_a)/(\ell(n-1))$, differing in mean absolute value by
+$o(1)$ from $\ell^2(K_a-1)/(n-1)$ by Lemma~\ref{lem:mixed}.
+Given the first component missing $b$, the second is fresh at order
+$n-K_a$. For $K_a/\ell^2\to t$ bounded, its conditional mean divided
+by $\ell$ tends to $m(\lambda-t)$ by Proposition~\ref{prop:walk-limit}
+and the ordered-pair weight, since
+\[
+ (n-K_a)^{1/3}((n-K_a)x-1)\longrightarrow\lambda-t .
+\]
+This convergence is uniform on compact $t$ intervals by subsequences.
+Embedding in the full graph bounds the divided mean uniformly.
+Marginal derivative convergence now gives \eqref{eq:pivot-m}.
+
+On the event $U$ of \eqref{eq:transfer}, write $K=K_a$. Requiring
+the pair component to miss $o$ deletes the fraction $(K-2)/(n-2)$
+at size $K$, negligible by moment convergence. The fraction for
+including two further specified labels is
+$(K-2)(K-3)/((n-2)(n-3))$, so $\ell^4 P_4\to S$.
+In $W(n+1,x)$ take the added label as the second excluded label.
+It misses the pair component with probability $y^K$. An old second
+label instead misses it with probability $(n-K-1)/(n-3)$ on $U$.
+Consequently
+\[
+ W(n+1,x)-W(n,x)
+ =\mathbb E\!\left[\mathbf1_U\left(y^K-1+\frac{K-2}{n-3}\right)\right].
+\]
+For $K/\ell^2\to t$ the bracket times $\ell^2$ tends to
+$Q_\lambda(t)$, since the first-order terms in $K/n$ cancel.
+The bound $0\le y^K-1+Kx\le K^2x^2/2$ gives domination by
+$O(1+(K/\ell^2)^2)$ after scaling. Thus $\ell^4$ times the
+increment tends to $\int Q_\lambda\,d\nu_\lambda=m'(\lambda)$.
+
+For independent arcs the term subtracted from the joint probability
+in \eqref{eq:transfer} is
+$\mathbb E[\mathbf1_U y^K(1-y^{K(C-1)})]$, with $C$ the strong
+component size at a fresh root on $n-K$ vertices. Split that root
+into a source carrying its outgoing arcs and a sink carrying its
+incoming arcs. There are exactly $C-1$ internal vertices on walks
+between them. Identifying the terminals closes any such walk.
+Conversely, take a simple path from the root to a given nonroot
+member and a simple path back. They concatenate to a walk in the
+split graph.
+
+At bounded $K/\ell^2$, completing this graph on $N=n-K+1$ vertices
+to the independent law changes the walk set with probability
+$O(\ell^{-3})$. A direct arc costs $x$. Otherwise a change needs
+a simple terminal path and a cycle at the source or sink. Put
+$c_0=Nx<1$. Paths of length $i$ cost at most $c_0^i/N$ in total.
+Conditionally on one such path, search from all its vertices without
+testing arcs into the source. Fresh path counting bounds the expected
+size by $(i+1)/(1-c_0)$. A source cycle needs an untested return
+arc, costing at most $x$ times that mean. Reverse the search at the
+sink. Summation gives $O(x/(N(1-c_0)^3))=O(\ell^{-3})$.
+
+It follows from Proposition~\ref{prop:walk-limit} at order $N$
+that for $K/\ell^2\to t$ the fresh expectation satisfies
+\[
+ \ell^2\mathbb E[1-y^{K(C-1)}\mid K]
+ \longrightarrow \int(1-e^{-tw})\,\mu_{\lambda-t}(dw,du).
+\]
+The two terminal labels cost $o(1)$ in the scaled walk size, and
+the bounded tests converge uniformly on compact sets. For arbitrary
+$K$, embedding the split graph in the independent law on $n+1$
+labels gives $\Pr(C>1\mid K)=O(\ell^{-2})$. This controls the
+tail of the outer integral, and $y^K\to1$ on compact ranges.
+The scaled subtraction thus tends to $m'-J$ by \eqref{eq:pivot-m}.
+The increment in $W$ restores $m'$, proving \eqref{eq:split-m}.
+
+Finally the shifted product relative to $\mu_0\otimes\mu_0$ has
+density
+\begin{equation}\label{eq:tilted-product}
+ \exp\left(\lambda(t+u)^2/2-\lambda^2(t+u)/2-tu(t+u)/2\right).
+\end{equation}
+The exponential integrability proved above supplies local domination
+even with any fixed polynomial factors. This gives the derivative
+multiplier and extends the identities by analytic continuation.
+For real drift the integrands in $J$ and $m'$ differ only by the
+factor $e^{-tw}\in[0,1]$.
+\end{proof}
+
+\subsection{Reversing the search}
+
+The walk size is difficult to estimate directly at positive drift.
+A reverse search gives it as a conditional expectation involving
+two sizes with the same ordinary marginal. All norms below use
+the finite measures themselves, without division by their mass.
+
+\begin{lemma}\label{lem:reverse}
+For real $a$, augment $\mu_a(dz,du)$ by a random variable $R$
+with conditional law $\tau_{a-u,z}$. The resulting measure is
+invariant under $(z,u,R)\mapsto(z,R,u)$. Put
+$V(a)=\int Q_a(u)^2\,d\mu_a$. For $d\ge0$,
+\begin{equation}\label{eq:walk-norm}
+ \|z-d^2\|_2\le\sqrt{V(a)}
+ +\sqrt{\int(u^2-d^2)^2\,d\mu_a+2d^2m'(a)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Start at a negative drift $\beta$. In the independent graph,
+condition on the entire forward set and its internal arcs on success.
+This fixes the walk set and forces all outward arcs absent. Incoming
+arcs and arcs among outsiders are fresh. An ancestor of the second
+terminal outside the forward set must first enter it at a walk vertex,
+since it cannot leave again. Thus the entire reverse size is obtained
+by starting at the $h$ walk vertices on $n-K+h$ labels and searching
+backwards. No trials between seeds are needed.
+
+When $K/\ell^2\to u$ and $h/\ell\to z>0$, the new drift tends to
+$\beta-u$ and the scale ratios tend to one. The first passage
+argument of Proposition~\ref{prop:walk-limit} applies to this
+conditional search. For bounded continuous joint tests one may
+first restrict $(z,u)$ to compact subsets of the positive quadrant,
+using the sequential convergence there and continuity in drift and
+starting height. Tightness removes the restriction. Reversal of
+all arcs and interchange of the terminals preserve the walk set
+and swap the two sizes at every finite order. This proves the
+symmetry at $\beta$.
+
+
+There is also a direct explanation at each fixed $z>0$. Write $p_a(du)$ for the hitting law from $z$ at drift $a$. The joint time factor in the augmented measure satisfies
+\[
+ e^{-zu}p_a(du)p_{a-u}(dv)
+ =e^{uv(a-(u+v)/2)}p_a(du)p_a(dv).
+\]
+Indeed changing the second drift by $-u$ gives the exponent $-u(v^2/2-z)+(au-u^2/2)v$ at the hit, by the bounded-horizon calculation above. Its $uz$ term cancels the price of avoiding returns. This proves symmetry even before integrating against the kernel.
+
+For comparison, the graph symmetry persists directly under a simultaneous tilt. Changing the drift from $\beta$ to $a$ multiplies the conditional
+hitting law by
+\[
+ \exp\big((a-\beta)(R^2/2-z+uR)-(a^2-\beta^2)R/2\big)
+\]
+by the same bounded-horizon argument as in \eqref{eq:tilted-measure}.
+Including the forward measure gives the symmetric multiplier
+\[
+ \exp\big((a-\beta)((u+R)^2/2-z)-(a^2-\beta^2)(u+R)/2\big).
+\]
+Hence exchangeability holds for every real drift.
+
+All moments of $R$ are now finite. In particular the conditional
+mean time is finite almost everywhere. The Brownian motion stopped
+at $R\wedge v$ has conditional second moment at most this mean,
+so its conditional mean at $R$ is zero by uniform integrability.
+Evaluating the process at the hit gives
+\[
+ z=\mathbb E[Q_a(R)+uR\mid z,u],\qquad
+ \int uR=S+J-m',\qquad
+ \int(u-R)^2=2(m'-J),
+\]
+where integrals without a measure here use the augmented law.
+The middle equality uses $\int z=M_1$ and $\int Q_a(R)=m'(a)$.
+By Cauchy--Schwarz and symmetry $\int u^2R^2\le\int u^4$.
+Expanding the squares therefore yields
+\[
+ \int(uR-d^2)^2\le\int(u^2-d^2)^2+2d^2(m'-J).
+\]
+Conditional Jensen and the triangle inequality applied to the
+formula for $z$, followed by $J\ge0$, give \eqref{eq:walk-norm}.
+\end{proof}
+The identity $\int(u-R)^2=2(m'-J)$ measures what is lost through damping. In the slope proof the multiplier $Q_\lambda(t+u)$ is negative precisely for $0<t+u<2\lambda$. Through drift $25/8$ an ordinary convolution bounds the adverse part. The convolution estimate fails at one nearby point. In fact $B_+(13/4)<-1$ by the last test in \texttt{positive.py} with the error bounds of Appendix~\ref{app:low}. This is a failure of the estimate alone. Reversal controls the walk mark where the shifted drift is positive, while short paths control it where that drift is negative. The joins at $25/8$ and $8$ belong to the estimates and have no proposed interpretation as phase transitions.
+
+\section{The slope up to drift 25/8}\label{sec:low}
+
+After the split-root identity, ordinary size integrals suffice on
+this part of the line. Far to the left the derivative of the product
+of marginals nearly cancels a term in the joint derivative. We keep
+their difference together and estimate the cost of damping by the first
+moment of the mark. To the right of zero a sign changes, and it becomes
+useful to retain the exact distribution of the sum of two sizes on
+just the unfavourable interval.
+
+\begin{proposition}\label{prop:low}
+For real \(\lambda\le0\),
+\[
+ H'(\lambda)\ge \frac{1}{10(1-\lambda)^6}.
+\]
+For \(0\le\lambda\le25/8\) we have \(H'(\lambda)>.3\), with
+\(H'(\lambda)>1\) on \([0,2]\).
+\end{proposition}
+
+\subsection{Reduction to ordinary sizes}
+
+Write \(Q=Q_\lambda\), \(d\Pi=d\mu_\lambda(z,t)d\mu_\lambda(w,u)\)
+and put
+\[
+ h=t+u,\qquad v=tu,\qquad
+ F=e^{-v(h/2-\lambda)},\qquad
+ R=\tfrac12(e^{-tw}+e^{-uz}).
+\]
+The shift in \eqref{eq:pivot-m} and \eqref{eq:split-m} changes the
+second measure by the factor \(F\). Symmetrizing the damping gives
+\[
+ m'=\int F\,d\Pi,\qquad m''=\int Q(h)F\,d\Pi,\qquad
+ H'=S'-2mm'+\int Q(h)FR\,d\Pi .
+\]
+In particular \(Q(h)(1-F)\ge0\) for either sign of the drift. To see
+where this term enters, use \(Q(h)-Q(t)-Q(u)=v\) to write
+\[
+ H'=S'+\int\bigl[v-Q(h)(1-F)-Q(h)F(1-R)\bigr]\,d\Pi .
+\]
+The first subtracted term is positive away from \(h=2\lambda\).
+The second can have either sign at positive drift.
+
+\paragraph{Nonpositive drift.}
+For \(\lambda\le0\), both \(Q(t)\) and \(Q_{\lambda-t}(u)\) are
+nonnegative, with sum \(Q(h)\). In particular \(M_1=S+J\le S+m'\)
+and \(M_1'\le S'+m''\) at all nonpositive drifts by dropping the
+damping. In the last integral undo the symmetrization of \(1-R\)
+and use \(1-e^{-tw}\le tw\). Integrating \(w\) against the shifted
+measure gives \(M_1(\lambda-t)\), and integrating \(wQ_{\lambda-t}(u)\)
+gives its derivative. Consequently
+\begin{align*}
+ H'&\ge S'+m''-2mm'\\
+ &\quad-\int t\bigl[Q(t)(S+m')(\lambda-t)
+              +(S'+m'')(\lambda-t)\bigr]\,d\mu_\lambda(z,t).
+\end{align*}
+To express the last integral against \(\Pi\), insert
+\(u^2+Q_{\lambda-t}(u)\) for the integrand of the shifted \(S+m'\).
+This gives
+\[
+ tF\bigl[(u^2+Q_{\lambda-t}(u))Q(h)-u\bigr],
+\]
+where \(-u\) comes from differentiating the multiplier itself.
+Averaging with the transposed expression gives
+\(vF[(5h/4-\lambda)Q(h)-1]\). Thus, with \(B_-(\lambda)\)
+denoting the lower bound just obtained,
+\begin{equation}\label{eq:lownegative}
+ B_-= S'-\int\bigl[(Q(h)-v)(1-F)
+             +vF\{(5h/4-\lambda)Q(h)-2\}\bigr]\,d\Pi .
+\end{equation}
+The factor \(1-F\) will supply three powers of \(1/(1-\lambda)\).
+
+\paragraph{Nonnegative drift.}
+For \(\lambda>0\) the estimate of \(M_1'\) no longer follows from dropping the
+damping. Instead, the contribution to \(J'\) from \(h\ge2\lambda\)
+is nonnegative, and on its complement we can use \(R\le1\).
+Since \(Q(h)\ge-\lambda^2/2\), this gives at once
+\[
+ H'\ge S'-(2m+\lambda^2/2)m'.
+\]
+For a sharper estimate write the size density as
+\(g(t)e^{\psi_\lambda(t)}\), where
+\[
+ g(t)=t^{-1/2}f(t^{3/2}),\qquad
+ \psi_\lambda(t)=-t^3/6+\lambda t^2/2-\lambda^2t/2 .
+\]
+Then \(\psi_\lambda(t)+\psi_\lambda(u)+\log F=\psi_\lambda(h)\).
+Keeping the whole negative part gives
+\begin{equation}\label{eq:lowpositive}
+ H'\ge B_+(\lambda)
+ = S'-2mm'-\int_0^{2\lambda}
+ h(\lambda-h/2)e^{\psi_\lambda(h)}(g*g)(h)\,dh .
+\end{equation}
+In particular the shift which coupled the two sizes has disappeared
+from the convolution.
+
+Appendix~\ref{app:low} completes the proof of Proposition~\ref{prop:low}. It bounds $(1-\lambda)^6 B_-$ by a discrete lower estimate exceeding $.4$ with absolute debit below $.013$. For $B_+$ the loss is integrated on a slightly enlarged interval, then subtracted from a lower enclosure for the ordinary term. The stated margins hold on closed intervals, including both joins.
+
+\section{The slope at large positive drift}\label{sec:high}
+
+The derivative of the ordinary term involves a cancellation of order
+$L^3$ near the saddle $t=2L$. There is a second cancellation in the
+directed term. Near this saddle the shifted drift $L-t$ is strongly
+negative, so the walk kernel of excess zero gives an accurate estimate
+on both sides of the sign change. Near $t=0$ the shifted drift is
+positive. Here the reverse search controls how much the walk size can
+depart from $4(L-t)^2$. We use these two estimates to retain the
+damping in the directed integral.
+
+Write $\nu_a$ for the second marginal of $\mu_a$ and set
+\[
+ R_0(a)=\int (u^2-4a^2)^2\,\nu_a(du),\qquad
+ P(a)=S'(a)-2m(a)m'(a).
+\]
+All moment integrals retain the full mass of the measure.
+
+\begin{proposition}\label{prop:high}
+For $L\ge25/8$ we have $H'(L)=P(L)+J'(L)$ with
+\[
+\begin{array}{c|cc}
+ &P(L)&J'(L)\\ \hline
+ 25/8\le L\le8 &>21 &>-18.33\\
+ L\ge8 &>20 &>-18 .
+\end{array}
+\]
+Moreover $m(0)<2$ and for $a\ge0$,
+\begin{equation}\label{eq:high-moments}
+\begin{aligned}
+ m(a)&\le4a^2+3, &m'(a)&\le8.2a+3,\\
+ V(a)&\le9a^3+20, &R_0(a)&\le160a^3+100 .
+\end{aligned}
+\end{equation}
+For $a\ge2$ we also have $m'(a)\ge7a$.
+\end{proposition}
+
+\subsection{Two comparisons for the directed integral}
+
+Put $B(a,t)=\int e^{-tz}\,d\mu_a(z,u)$. The following estimate will
+also give the leading saddle contribution to $J$.
+
+\begin{lemma}[Walk kernel of excess zero]\label{lem:zero}
+For $b>0$ and $t\ge0$,
+\[
+ \frac1{t+b}-\frac2{b(t+b)^3}
+ \le B(-b,t)\le
+ \min\left\{m(0),\frac1b,\frac1{t+b}+\frac2{b^4}\right\}.
+\]
+\end{lemma}
+\begin{proof}
+The subcritical path sum gives $m(-b)\le1/b$ and $m'\ge0$ by
+\eqref{eq:pivot-m}. In \eqref{eq:walk-measure} the term of excess zero
+contributes
+\[
+ \int_0^\infty e^{-(t+b)z}\,
+       \mathrm{E} e^{-z\tau_{-b,z}}\,dz .
+\]
+The mean hitting time is at most $z/b$, by comparison with constant
+drift $-b$ and stopping at the earlier of its hit and a bounded time.
+Thus the expectation lies between $1-z^2/b$ and one. At $t=0$ the
+resulting lower bound leaves at most $2/b^4$ of $m(-b)$ for all higher
+excesses. Their contributions are nonnegative and decrease under
+damping, which proves the bounds.
+\end{proof}
+
+For each $L$ put $a=L-t$ and $q=Q_L(t)$. Lemma~\ref{lem:split-root}
+and the derivative of the tilted product give
+\[
+ J'(L)=\int D(L,t)\,\nu_L(dt),\qquad
+ D(L,t)=\int (q+Q_a(u))e^{-tz}\,d\mu_a(z,u).
+\]
+Indeed $q+Q_a(u)=Q_L(t+u)$. For $0<t<L$ evaluate all moments at $a$
+and put
+\[
+ \begin{gathered}
+ d=2a,\quad E=e^{-td^2},\quad h=qm+m',\quad W=V+q^2m,\\
+ N=\sqrt V+\sqrt{R_0+8a^2m'} .
+ \end{gathered}
+\]
+Then
+\begin{equation}\label{eq:secant-high}
+ D(L,t)\ge\max\left\{Eh-N\sqrt W\,\frac{1-E}{d^2},
+                          \frac{h-\sqrt{mW}}2\right\}.
+\end{equation}
+In fact $\int(q+Q_a)^2\,d\mu_a=W+2qm'\le W$.
+Convexity bounds the absolute slope of the secant of $e^{-tz}$
+between $z$ and $d^2$ by $(1-E)/d^2\le t$. Apply
+\eqref{eq:walk-norm} and Cauchy--Schwarz to the difference from $Eh$.
+The second estimate follows by integrating $\min(q+Q_a,0)$ and
+bounding the integral of $|q+Q_a|$ by $\sqrt{mW}$.
+
+For $t>L$, put $b=t-L$. Since $Q_{-b}(u)\ge0$,
+$D(L,t)\ge qB(-b,t)$. Lemma~\ref{lem:zero} therefore gives, once
+$m(0)<2$ is established,
+\begin{equation}\label{eq:signed-high}
+ D(L,t)\ge
+ \begin{cases}
+ q\min\{2,1/b,1/(t+b)+2/b^4\}, & L<t<2L,\\
+ q\max\{0,1/(t+b)-2/[b(t+b)^3]\}, & t\ge2L .
+ \end{cases}
+\end{equation}
+The single point $t=L$ has zero marginal mass.
+
+The calculations in Appendix~\ref{app:high} finish Proposition~\ref{prop:high}. They use only the ordinary density and the last two inequalities. On the compact interval the worst certified bounds still leave $21-18.33>0$. Above eight a change of variable at the saddle pairs the contributions on opposite sides of the sign change before estimating their errors. This avoids a loss that would grow with drift.
+
+\section{The critical profile at large positive drift}\label{sec:right}
+
+\begin{theorem}\label{thm:right}
+As $L\to+\infty$ on the real axis,
+\[
+ H(L)=\frac{80}{3}L+O(L^{-2}),\qquad
+ H'(L)=\frac{80}{3}+O(L^{-3/2}\log L).
+\]
+\end{theorem}
+
+The coefficient has two sources. In \eqref{eq:split-m} the ordinary
+moments $S$ and $m^2$ agree to order $L^4$, leaving $24L$ at first
+order. The directed contribution $J$ supplies the remaining $8L/3$.
+Half of this comes from a region carrying only a vanishing fraction
+of the ordinary mass. We keep track of both regions below. The theorem
+concerns the limiting profile alone. Passing to orders $n$ and drifts
+that diverge together requires a separate argument.
+
+\subsection{Two scales for the ordinary size}
+
+Write $\nu_L(dt)$ for the size marginal of $\mu_L$. By
+\eqref{eq:ordinary-density},
+\[
+ \nu_L(dt)=\frac{A(t)}{\sqrt{2\pi t}}\,
+      e^{-t(t-2L)^2/8}\,dt,\qquad
+ A(t)=\sqrt{2\pi}\, f(t^{3/2}) e^{-t^3/24}.
+\]
+We need $A(t)=1+O(t^{3/2})$ at zero and
+$A(t)=t^3/2-2+O(t^{-3})$ at infinity. Both estimates also follow from Lemma~\ref{lem:amplitude} and the series at zero. As an independent normalization check on the second,
+recall the density of the unit excursion area at large $x$ from
+Janson and Louchard \cite[Theorem~1.1]{JL},
+\[
+ 72\sqrt{6/\pi}\,e^{-6x^2}
+       \bigl(x^2-1/9+O(x^{-2})\bigr).
+\]
+Putting $v=t^{3/2}$, the factor $e^{vx-v^2/24}$ centers the
+Gaussian at $v/12$ with variance $1/12$. The part $x<v/24$
+is exponentially small, by bounding the integral on a fixed bounded
+interval directly and using the Gaussian estimate beyond it.
+The remaining error is $O(v^{-2})$, and the two leading terms give
+$72((v/12)^2+1/12-1/9)=v^2/2-2$. In particular, for an absolute $C$,
+\begin{equation}\label{eq:right-envelope}
+ \nu_L(dt)\le C(t^{-1/2}+t^{5/2})e^{-t(t-2L)^2/8}\,dt.
+\end{equation}
+Outside $0<t\le L/2$ and $3L/2\le t\le 5L/2$ every fixed polynomial
+moment is exponentially small in $L^3$. Indeed the exponent is at
+most $-L^3/64$ in the gap and at most $-t^3/200$ above $5L/2$.
+
+At the small end put $v=L^2t$. For any fixed measurable $\phi$ bounded
+in absolute value by a polynomial on $[0,\infty)$,
+\begin{equation}\label{eq:right-small}
+ \int_0^{L/2}\phi(L^2t)\,\nu_L(dt)
+ =\frac1L\int_0^\infty\phi(v)\frac{e^{-v/2}}{\sqrt{2\pi v}}\,dv
+       +O_\phi(L^{-4}).
+\end{equation}
+On $v\le\log^2 L$ the multiplier of the leading density is
+\[
+ A(v/L^2)\exp\{v^2/(2L^3)-v^3/(8L^6)\}
+       =1+O\bigl((v^{3/2}+v^2)L^{-3}\bigr).
+\]
+For larger $v$ in this range of $t$, \eqref{eq:right-envelope}
+gives a polynomial times $e^{-v/8}$ after removal of $1/L$.
+
+On the interval $I_L=[3L/2,5L/2]$ set
+\[
+ \epsilon=(2L^3)^{-1/2},\qquad t=2L(1+\epsilon y).
+\]
+For $j=0,2$, divide $t^j\nu_L(dt)$ by $4L^2(2L)^j$. Relative to
+standard Gaussian measure in $y$ on $|\epsilon y|\le1/4$, the
+result has density
+\begin{equation}\label{eq:right-saddle}
+ (1+\epsilon y)^p e^{-\epsilon y^3/2}
+ \left(1-\frac{\epsilon^2}{(1+\epsilon y)^3}+O(\epsilon^4)\right),
+ \qquad p=\tfrac52+j.
+\end{equation}
+Indeed $t(t-2L)^2/8=(1+\epsilon y)y^2/2$ and $4/t^3=
+\epsilon^2/(1+\epsilon y)^3$. The resulting Lebesgue density is
+bounded by $C e^{-3y^2/8}$. On $|y|\le\log L$, expanding through
+degree three in $\epsilon$ leaves an error bounded by $\epsilon^4$
+times a fixed polynomial in $|y|$, since $\epsilon |y|^3=o(1)$
+there. Both odd terms integrate to zero. The mean of the quadratic
+coefficient under a standard normal $Y$ is
+\[
+ \mathrm E\left[\frac{p(p-1)}{2}Y^2-\frac p2Y^4+
+                   \frac18 Y^6-1\right]
+   =\frac{p(p-4)}2+\frac78 .
+\]
+This gives $-1$ for $m$ and $2$ for $S$. Including the mass $1/L$
+from \eqref{eq:right-small} in $m$, and an $O(L^{-5})$ contribution
+there to $S$, we obtain
+\begin{equation}\label{eq:right-moments}
+ m(L)=4L^2-L^{-1}+O(L^{-4}),\qquad
+ S(L)=16L^4+16L+O(L^{-2}).
+\end{equation}
+
+We also record estimates for the fluctuations. In $I_L$ the
+multiplier $Q_L(t)=2L^2\epsilon y(1+\epsilon y)$ and the deviation
+$t^2-4L^2$ are both $O(\sqrt L\,|y|)$. Integrating their squares
+costs $O(L^3)$ by \eqref{eq:right-saddle}. On the small interval
+their squares are $O(L^4)$ against mass $O(L^{-1})$. Thus
+\[
+ V(L)+\int(t^2-4L^2)^2\,\nu_L(dt)=O(L^3).
+\]
+For $m'(L)=\int Q_L(t)\,\nu_L(dt)$, the leading term on $I_L$
+vanishes by oddness. The first correction costs
+$O(L^4\epsilon^2)=O(L)$ by the same expansion, and the small
+interval also costs at most $O(L)$. With $d=2L$,
+Lemma~\ref{lem:reverse} now gives by \eqref{eq:walk-norm}
+\begin{equation}\label{eq:right-walk}
+ \int(z-4L^2)^2\,\mu_L(dz,dt)=O(L^3).
+\end{equation}
+For the signed first moment we can do better than Cauchy--Schwarz.
+By \eqref{eq:split-m}, $0\le J(L)\le m'(L)$ and \eqref{eq:right-moments},
+\begin{equation}\label{eq:right-signed}
+ \int(z-4L^2)\,\mu_L(dz,dt)
+    =S(L)+J(L)-4L^2m(L)=O(L).
+\end{equation}
+
+\subsection{The directed correction}
+
+Recall $B(a,t)=\int e^{-tw}\,\mu_a(dw,du)$, so that
+$J(L)=\int B(L-t,t)\,\nu_L(dt)$. Since $m$ is increasing by
+\eqref{eq:pivot-m}, the bound $B(L-t,t)\le m(L)$ makes the gap
+and upper tail negligible. On the two remaining intervals the
+inner drift $L-t$ has opposite signs.
+
+For $t\le L/2$ set $a=L-t$. Expand $e^{-tw}$ at $w=4a^2$.
+Its second derivative is bounded by $t^2$ on $w\ge0$. Applying
+\eqref{eq:right-walk} and \eqref{eq:right-signed} at $a$ gives
+\begin{align*}
+ B(a,t)&=m(a)e^{-4ta^2}+O(tL+t^2L^3)\\
+       &=4L^2e^{-4tL^2}+O(L^{-1}+tL+t^2L^3).
+\end{align*}
+Here $|a^2-L^2|\le2Lt$, so changing the exponential costs at most
+$8Lt^2$ before multiplication by the mass. The integrated error is
+$O(L^{-2})$ by \eqref{eq:right-small}. The main term contributes
+\[
+ 4L\int_0^\infty e^{-4v}\frac{e^{-v/2}}{\sqrt{2\pi v}}\,dv
+       +O(L^{-2})=\frac{4L}{3}+O(L^{-2}).
+\]
+
+For $t\in I_L$, put $b=t-L\ge L/2$. Lemma~\ref{lem:zero} gives
+\[
+ B(-b,t)=\frac1{t+b}+O(L^{-4})
+        =\frac1{3L}\left(1+\frac43\epsilon y\right)^{-1}+O(L^{-4}).
+\]
+The error integrates to $O(L^{-2})$. Multiplying
+\eqref{eq:right-saddle} at $j=0$ by $(1+4\epsilon y/3)^{-1}$
+preserves the constant term and the oddness of the linear term.
+The denominator is bounded away from zero on the whole interval.
+This part therefore gives $4L^2(1+O(\epsilon^2))/(3L)+O(L^{-2})$,
+again $4L/3+O(L^{-2})$. We conclude that
+\[
+ J(L)=8L/3+O(L^{-2}),\qquad S(L)-m(L)^2=24L+O(L^{-2}),
+\]
+where the second estimate follows from \eqref{eq:right-moments}.
+This proves the value assertion of Theorem~\ref{thm:right}.
+
+\subsection{Control of the derivative}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:right}]
+To transfer the small real error to the derivative we need only
+polynomial growth of the profile on a suitable complex disk.
+Take $|\lambda-L|\le L^{-1/2}$ and $b=\operatorname{Re}\lambda$. By
+\eqref{eq:tilted-measure}, the modulus of the tilt relative to
+$\mu_b$ is $\exp((\operatorname{Im}\lambda)^2t/2)\le e^{t/(2L)}$. This is bounded
+for $t\le8L$, and for $t>8L$ the cubic decay in
+\eqref{eq:right-envelope} absorbs it. Hence
+$|m(\lambda)|=O(L^2)$ and $|S(\lambda)|=O(L^4)$.
+
+By \eqref{eq:tilted-product}, the corresponding cost for $J$ is
+at most $e^{(t+u)/(2L)}$ relative to its positive integrand at $b$.
+On $t+u\le16L$ the absolute integral is at most
+$e^8J(b)\le e^8m'(b)=O(L)$. On the complement, expressing the
+real product in terms of two copies of $\mu_b$ introduces the factor
+\[
+ \exp\{-tu((t+u)/2-b)\}\le1 .
+\]
+We may also discard the damping $e^{-tw}$. On $t\ge u$ we have
+$t>8L$, so \eqref{eq:right-envelope} bounds the first marginal
+density by $C(1+t^3)e^{-c t^3}$ for fixed $c>0$. This absorbs
+$e^{t/L}$, while the second marginal costs at most $m(b)$.
+The same bound applies on $u>t$ by interchanging the variables.
+Thus $|J(\lambda)|=O(L)$ throughout the disk.
+
+Consider the analytic function
+\[
+ R_L(\zeta)=H(L+\zeta/\sqrt L)-\tfrac{80}{3}(L+\zeta/\sqrt L).
+\]
+It is $O(L^4)$ on $|\zeta|\le1$ and $O(L^{-2})$ on the real
+interval $[-1/2,1/2]$ by the value estimate. As in Lemma~\ref{lem:disk}, write $P$ for its
+Taylor polynomial at zero of degree $k=\lceil 8\log_2 L\rceil$.
+Cauchy's estimates give a tail $O(L^4 2^{-k})=O(L^{-4})$ on that
+interval. By Bernstein's polynomial inequality at its midpoint,
+\[
+ |R_L'(0)|=|P'(0)|\le 2k\max_{[-1/2,1/2]}|P|
+        =O(L^{-2}\log L).
+\]
+Multiplication by $\sqrt L$ gives the claimed derivative estimate.
+\end{proof}
+\section{The cost of reciprocity above one}\label{sec:fixed}
+
+Propositions~\ref{prop:low} and~\ref{prop:high} give strict increase on the whole real line. Since the independent covariances are nonnegative by Harris's inequality, $H$ is strictly positive as well. The right-hand slope in Theorem~\ref{thm:crit} is now explained within the limiting experiment. We turn to the finite graph. The fixed calculation will show exactly which estimates must be made uniform as $c$ approaches one.
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+By \cite[Theorem 10.1]{reachability-correlations-root-1.0.0} the assertion holds at $\rho=0$ for values, even with any fixed number of derivatives. It suffices to compare the last term of \eqref{eq:transfer}. Work on fixed compact parameter sets. Use the ordinary estimates of \cite[Section 10]{reachability-correlations-root-1.0.0}, with cutoff $L=B\log n$ chosen large enough for polynomially weighted exceptional tails below $n^{-12}$. The sizes $k\le L$ have bounded moments of every fixed order on this event by the tree bound with exponential factor $(ce^{1-c})^k$. On the large band $z=k/n$ is close enough to $r$ that $c(1-z)\le\theta<1$. Its mass is $r+O(n^{-1})$. The first two moments of $z-r$ restricted to this band are $O(n^{-1})$ in signed expectation by marking one and two more labels and using $P_j=r^j+O(n^{-1})$ for $j=2,3$. Weighting by $(k-1)(n-k)/((n-1)(n-2))$ for $U$ preserves these estimates by Taylor expansion and gives mass $r^2t+O(n^{-1})$.
+
+For $k\le L$ we show that the conditional expectation of $h^{kC_{n-k}}$ is independent of $\rho$ up to $O((1+k)^3/n)$. This suffices since $n\Pr(U\mid K=k)=O(k)$.
+On $N=n-k$, $k\le L$, consider up to six distinct tests that the
+in- or out-cluster at a given label is small. Write $t_N$ for the
+ordinary small mass there. We show that $j$ tests all pass with
+probability $t_N^j+O(1/n)$. This step avoids charging every
+search its worst possible size.
+
+For two different roots, a small first cluster contains the second
+root with probability $O(1/n)$ by marking. Otherwise expose the
+first cluster. The second search restricted to the complement has
+the ordinary size law there, with bounded first moment on small
+sizes. If both full searches are small and intersect, a crossing
+arc must run between the first cluster and the restricted second
+cluster in the appropriate direction. Conditional on the first set and this restricted second set, before requiring intersection, the
+probability per cross pair is at most $x/y$, since the first cluster
+only forbids one direction there. Thus the intersection costs
+$O(1/n)$ after averaging the product of the small sizes. At a common
+root, an extra intersection needs a return arc to the root within
+its small out-cluster. Conditional on the forward exploration,
+each such arc has probability at most
+$\max(x,x/y,\rho x)$, even if the other direction was tested.
+Again the cost is $O(1/n)$. Independent searches satisfy the
+same collision bounds by symmetry.
+
+For prescribed small cluster sets disjoint except at common roots,
+compare the probability to that under independent searches. Each
+cluster condition consists of internal reachability and forbidden
+boundary directions. Common boundary pairs with two negative answers
+have ratio $1/y$ for the same direction and
+$(1-2x+\rho x^2)/y^2$ for opposite directions. Outside common
+root rows only $O((1+\sum k_i)^2)$ pairs are repeated, where $k_i$
+are the prescribed sizes. Even with more than two tests on a pair
+the ratio is $1+O(1/n)$, since the number of tests is bounded.
+In a common root row outside the union of the sets only opposite
+directions are repeated. The $O(n)$ doubly negative pairs there
+have individual ratio $1+O(n^{-2})$. On pairs internal to one
+cluster and on a boundary of another, first expose the internal
+reachability search from the common root, testing only one direction per pair. The other test forbids the reverse direction, giving ratio
+$(1-\rho x)/y$ or $(1-2x+\rho x^2)/y^2$. Internal pair sets do
+not overlap. Thus the entire ratio is $1+O((1+\sum k_i)^2/n)$
+uniformly, also after averaging internal states. Summing against
+the independent small probabilities proves the assertion.
+
+As $t_N=t+O((1+k)/n)$, inclusion-exclusion and marking up to three
+labels now give, for $I$ the indicator that both searches at the
+root are large,
+\[
+ E I=r^2+O((1+k)/n),\qquad
+ E[I(C_N/n)^i]=r^{2+2i}+O((1+k)/n)\quad(i=1,2).
+\]
+Indeed a large out-search reaches every label with a large in-search
+apart from a negligible exception, by the fresh subcritical complement.
+Conversely every member of the root strong component shares its two search sets. Hence on $I$ each extra label requires two further large searches, sufficient up to the same exceptional probability by applying the connection estimate in both directions. Collisions among a fixed number of sampled labels cost $O(1/n)$.
+On $I^c$ the mean contribution $E[C_N{\bf1}_{I^c}]$ is bounded by
+the two truncated first moments. Taylor expansion of $h^{k C_N}$
+in $C_N/n$ therefore gives
+\[
+ E h^{k C_N}=1-r^2+r^2e^{-ckr^2}+O((1+k)^3/n).
+\]
+Here $t_N$ is the ordinary mass up to $L$ on $N$ vertices. The omitted exception above follows by exposing a large out-set. If a target is missed, all its ancestors lie in the fresh subcritical complement. Their chance of exceeding $L$ is $O(n^{-12})$ on increasing $B$. The exceptional size band itself costs as little by the ordinary estimate, and a bounded union over tested labels suffices. The Taylor step uses $\log h=-c/n+O(n^{-2})$ and derivative bounds $O(k),O(k^2)$.
+
+Outside the small range and the large band the scaled contribution is $O(n^{-11})$. On the large band where $c(1-z)\le\theta<1$, the conditional scaled cost $n\mathbb E(y^k-h^{kC_{n-k}})$ equals
+\begin{align*}
+ &(1-\rho)c^2 z e^{-cz}+\rho c^2(1-z)(e^{-cz}-e^{-2cz})\\
+ &\qquad+\sum_{j\ge3}c^j(1-z)^{j-1}(e^{-cz}-e^{-cjz})+O(n^{-1}).
+\end{align*}
+The first term follows from $h/y=1+(\rho-1)x^2/y^2$. The others add the corrections $h^k-h^{kj}$ for simple root cycles. A two-cycle costs $\rho x^2$, a longer cycle $x^j$. Given one cycle of length $j$, an enlargement or a second such cycle requires an extra arc or an excursion between cycle vertices with fresh interior. A reverse chord costs $\rho x$, a two-step return on one pair costs $\rho x^2$, and all other simple excursions use distinct pairs. The geometric sum with ratio at most $\theta$ gives probability $O(j^2/n)$, including the choice of ends. On bad configurations the error is bounded by twice the number of cycles with such an extra connection. Their expected contribution before scaling is $O(n^{-2})$ since the mean cycle counts are $O(\theta^{j-1}/n)$. The relative falling factorial loss $O(j^2/n)$ and absolute exponential error $O((1+j)/n)$ are summable with the same weights.
+
+The first two derivatives in $z$ of the displayed main term are bounded on the band. Taylor expansion at $r$ gives exactly the two changes computed after Theorem~\ref{thm:fixed}, with scaled error $O(n^{-1})$. This proves the value comparison. For $\rho\ge1$ the bracket in \eqref{eq:coef} is positive termwise apart from a possible zero. For $\rho<1$ it is positive through two since $2m_*>2$. Thereafter $t'=-rtm_*<-t$, so $ct$, $ct^2$ and $(c-1)t$ decrease, while $cr^2$ increases without bound. The bracket has strictly negative derivative and tends to $-\infty$.
+\end{proof}
+\section{Ordinary components just above the transition}\label{sec:moving-ordinary}
+
+We turn to Theorem~\ref{thm:move}. Throughout this section and the next,
+\[
+ c=1+s,\qquad s>0,\qquad s\longrightarrow0,\qquad
+ M=ns^3\longrightarrow\infty,\qquad T=\lfloor B s^{-2}\log M\rfloor ,
+\]
+where \(B\) is a sufficiently large fixed constant. Write \(\widetilde O\)
+for a bound allowing a fixed power of \(\log M\). In particular, \(M\)
+can diverge arbitrarily slowly compared with \(\log n\). We call a
+component small if it has at most \(T\) vertices and large otherwise.
+Inverting \(c=-\log(1-r)/r\) at \(r=0\) gives an analytic branch
+\(r=2s+O(s^2)\). Recall \(t=1-r\) and put
+\[
+ m_*=(1-ct)^{-1}\sim s^{-1},\qquad
+ d_0=tm_*-t=ct^2m_*,\qquad A_0=t^2(1+sm_*^2)+d_0 .
+\]
+
+The terms \(P_4\) and \(P_2^2\) in \eqref{eq:transfer} are each of
+order \(s^4\). Their difference is needed to within
+\(\widetilde O(s^4/M^2)\). We keep the same finite-order probability
+of a large component in both terms so that its leading contribution
+cancels exactly. It will suffice to calculate the variance of the total
+large mass to first order and to bound its next two centered moments.
+The increment in \(W\) calls for a different calculation. We couple
+the two graphs by adding one vertex and count the connections it creates.
+
+\subsection{One ordinary exploration}
+
+Let \(K\) denote the component size at a fixed vertex of the ordinary
+binomial graph with edge probability \(x=c/n\). Write \(Z=K/n\),
+\(p_k=\Pr(K=k)\) and \(r_n=\Pr(K>T)\). We use the finite total
+progeny probabilities for Poisson branching of mean \(\mu\),
+\[
+ \pi_k(\mu)=\frac{k^{k-1}\mu^{k-1}e^{-\mu k}}{k!},\qquad
+ \Phi(v,\mu)=\sum_{k\ge1}\pi_k(\mu)v^k
+         =v\exp\{\mu(\Phi(v,\mu)-1)\}.
+\]
+For \(0\le v\le1\) this is the smallest nonnegative solution, by
+iteration from zero over the possible heights of a finite tree.
+In particular \(\Phi(1,c)=t\).
+
+\begin{lemma}\label{lem:moving-single}
+We have \(r_n=r+\widetilde O(s/M)\). For each fixed integer \(a\ge1\)
+and every nondecreasing test \(0\le f(k)\le k^a\),
+\begin{equation}\label{eq:moving-test}
+ \sum_{k\le T}p_k f(k)=\sum_{k\ge1}\pi_k(c) f(k)
+                 +\widetilde O_a(s^{1-2a}/M).
+\end{equation}
+The infinite sum is \(O_a(s^{1-2a})\). For each fixed integer
+\(a\ge0\) and real \(A\ge0\),
+\begin{equation}\label{eq:moving-tails}
+ \begin{aligned}
+ \Pr(T<K<3ns/2)&=O(sM^{-12}),\\
+ \mathbb E[Z^a e^{AZ/s}\mathbf 1_{\{Z>16s\}}]
+      &=O_{a,A}(s^{a+1}M^{-12}),\\
+ \mathbb E[Z^a\mathbf 1_{\{K>T\}}]&=O_a(s^{a+1}).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+While at most \(T\) vertices have been discovered, each processing
+step tests between \(n-T\) and \(n\) fresh bits. Using nested initial
+segments of independent rows, we bound \(K\) from below and above by
+branching totals with \(\operatorname{Bin}(b,x)\) offspring for
+\(b=n-T,n\), respectively, with all totals capped at \(T+1\).
+This cap includes infinite totals. For \(\mu=bx\) the finite atom
+before capping is
+\[
+ \frac1k\Pr\{\operatorname{Bin}(bk,x)=k-1\}
+      =\pi_k(\mu)\exp\{O(k/n)\}.
+\]
+Indeed, conditional on the sum of the first \(k\) offspring counts
+being \(k-1\), exactly one cyclic shift of the counts minus one
+first hits cumulative sum \(-1\) at step \(k\). This also gives the
+Poisson formula above. For the comparison to the Poisson atom use
+\(\sum_{i=0}^{k-2}\log(1-i/(bk))=O(k/b)\) and
+\(\log(1-x)=-x+O(x^2)\).
+
+Here \(T/n=O(s\log M/M)=o(s)\), so \(\mu-1\sim s\).
+By Stirling's bounds and \(1/n=o(s^2)\), both finite atom sequences
+are bounded by \(C k^{-3/2}\exp(-b_1 s^2 k)\) for some \(b_1>0\).
+Summing the comparison error gives \(O(1/(ns))\) in total mass.
+For every fixed integer \(a\ge0\) the finite tail beyond \(T\)
+weighted by \(k^a\) is \(O_a(s^{1-2a}M^{-12})\), by retaining half
+the exponential for summation and taking \(B\) large. For \(a=0\) use \(\sum_{k>T}k^{-3/2}=O(T^{-1/2})=O(s)\). Also
+\(t(\mu)-t(c)=O(T/n)\). Thus both bounding totals exceed \(T\) with
+probability \(r+\widetilde O(s/M)\), proving the estimate for \(r_n\).
+
+Through \(T\) we have
+\[
+ \log\frac{\pi_k(\mu)}{\pi_k(c)}
+   =O((1+sk)T/n)=\widetilde O(1/M)
+\]
+by the logarithmic derivative in the mean. Compare expectations of
+\(f\) applied to the three capped totals. Subtracting the cap value
+times the corresponding probability of exceeding \(T\) incurs an
+error at most \(\widetilde O_a(T^a s/M)\) in this comparison.
+The atom estimates and the tail bound now give \eqref{eq:moving-test},
+uniformly even for tests depending on \(n,c\). For later use,
+differentiation in \(v\) at \(1\) gives
+\begin{equation}\label{eq:moving-small-mean}
+ \sum_{k\le T} k p_k=tm_*+\widetilde O(1/(sM)).
+\end{equation}
+
+For the lower exceptional range, realize the unseen count \(U_j\)
+by thinning \(n-1\) labels independently with retention \(y=1-x\)
+at every step, continuing the thinning after the queue empties.
+Up to that time this is the exploration law. The number discovered
+apart from the root has mean
+\[
+ (n-1)(1-y^j)\ge (n-1)\left(jx-\binom j2 x^2\right)
+      \ge j+b_2 sj\qquad(T\le j\le 3ns/2)
+\]
+for a constant \(b_2>0\). Extinction at \(j\) requires just \(j-1\)
+discoveries. On the intersection of this range with \(u\le j\le2u\),
+a count at most \(j-1\) forces the martingale
+\(U_j y^{-j}-(n-1)\) to reach \(b_2su\). Through time \(n\) its
+increments have conditional exponential moments bounded by
+\(\exp(C\theta^2)\) for \(|\theta|\le1\). Each is a centered binomial
+loss times a bounded scale, with conditional expected loss at most
+\(nx\). Applying the exponential martingale maximal inequality with
+\(\theta\) a sufficiently small positive multiple of \(s\) gives
+a bound \(\exp(-b_3s^2u)\) for some \(b_3>0\).
+An additional factor \(O(s)\) is important here. In the independent
+discovery bits the event of such a deficit somewhere in this interval
+is decreasing, whereas survival past \(T\) is increasing. Harris's
+inequality bounds their intersection by the product. Sum over
+\(u=2^iT\), \(i\ge0\), enlarging \(B\) if necessary.
+
+For the upper tail we recall the queue tilt of \cite[\S 9]{reachability-correlations-root-1.0.0}.
+For \(15ns\le l<n\), pad successive rows to \(n-i\) trials,
+\(1\le i\le l\). On \(K>l\) the padded queue survives and has at least
+\(l\) successes. Its expected number of successes before conditioning
+is at most \(l(1-l/(3n))\). Under an exponential tilt of all these
+bits by \(\theta=l/(8n)\), the original to tilted likelihood ratio
+on this event is at most
+\[
+ \exp\{-l\theta+(e^\theta-1)l(1-l/(3n))\}
+       \le \exp(-b_4 l^3/n^2)
+\]
+for an absolute \(b_4>0\). Under the tilt, homogeneous branching with
+\(n\) trials of probability \(q=xe^\theta/(1-x+xe^\theta)\) dominates
+the padded queue. Its mean is \(1+O(l/n)\), and its infinite mass is
+\(O(l/n)\) by Taylor expansion of \(1-(1-qv)^n\) at zero, since the
+second derivative is uniformly negative on \([0,1]\).
+The finite atoms are \(O(k^{-3/2})\) by cyclic shifts and the maximal
+binomial atom bound. Consequently
+\[
+ \Pr(K>l)\le C(l/n+l^{-1/2})\exp(-b_4 l^3/n^2).
+\]
+On dyadic intervals starting at \(16ns\) we can round the lower end
+down and use \(l^{-1/2}=O(l/n)\). The weighted sum is bounded by
+a constant times
+\[
+ s^{a+1}\sum_{i\ge0} 2^{(a+1)i}
+      \exp(32A\,2^i-b_5 M\,2^{3i})
+\]
+for some \(b_5>0\). This proves the second tail estimate. The third
+follows by using \(r_n=O(s)\) up to \(16ns\).
+\end{proof}
+
+These estimates and the consequences below apply also to a fresh
+graph of order \(N=n-O(T)\) at unchanged \(x\), with \(c_N=Nx\)
+in place of \(c\). Indeed \(c_N-1=s+O(T/n)\sim s\) and
+\(N(c_N-1)^3\sim M\) uniformly. The ratio of the corresponding cutoff
+scales tends to one, so we may use the same integer \(T\) throughout
+by allowing slack in \(B\).
+
+\subsection{Fluctuations of the small mass}
+
+Write \(S_n\) for the fraction of vertices in small components and
+\(H_n=1-S_n\). Thus \(\mathbb E H_n=r_n\).
+In this section \((v)_j=v(v-1)\cdots(v-j+1)\) is a falling factorial.
+
+\begin{lemma}\label{lem:moving-mass}
+We have
+\[
+ \operatorname{Var} H_n=\frac{tm_*+st^2m_*^2}{n}
+             +\widetilde O(s^2/M^2),\qquad
+ \mathbb E[(H_n-r_n)^q]=O(s^q/M^2)\quad(q=3,4).
+\]
+\end{lemma}
+
+\begin{proof}
+Sample \(q\le4\) independent uniform labels with replacement.
+For \(\mathbb E S_n^q\) partition the sample indices by component.
+For a fixed partition with \(b\) blocks of sizes \(a_i\), the
+contribution at component sizes \(k_i\le T\) is
+\begin{equation}\label{eq:moving-partition}
+ \left(\prod_{i=1}^b p_{k_i}(k_i/n)^{a_i-1}\right)\mathcal R,\qquad
+ \mathcal R=\frac{(n)_{\sum_i k_i}}{\prod_i(n)_{k_i}}\,
+               y^{-\sum_{i<j}k_i k_j}.
+\end{equation}
+Each additional sample in a given block hits its component with
+probability \(k_i/n\). Relative to independent rooted components,
+the disjoint choices of vertex sets give the falling factorial ratio.
+Boundary edges between two chosen sets must be counted absent just
+once, giving the last factor.
+
+Expand \(\log\mathcal R=\sum_{|D|\ge2} V_D\) over subsets of the
+blocks. Explicitly, for \(g(l)=\log((n)_l/n^l)\), take the iterated
+forward difference at zero with steps \(k_i,\ i\in D\), adding
+\(-k_i k_j\log y\) for a pair \(D=\{i,j\}\). Expanding translations
+as identity plus difference proves the decomposition. We have
+\begin{align*}
+ V_{\{i,j\}}&=s k_i k_j/n+
+          O\big(k_i k_j(1+k_i+k_j)/n^2\big),\\
+ |V_D|&\le C n^{1-|D|}\prod_{i\in D}k_i \qquad (|D|\ge3).
+\end{align*}
+Indeed, telescope each step into unit differences. The first unit
+difference of \(g\) is \(\log(1-l/n)\), its second is
+\(-1/n+O((l+1)/n^2)\), and those of order \(d\ge3\) are
+\(O(n^{1-d})\) by differentiating the first on \(l\le4T\).
+In particular each pair term is \(O(sk_i k_j/n)\) since \(T/n=o(s)\).
+All \(V_D=o(1)\) uniformly, with the pair bound \(O(sT^2/n)\)
+and the triple bound \(O(T^3/n^2)\).
+
+For the variance, the single block contributes
+\(\sum_{k\le T} k p_k/n\). For two blocks the product of means
+subtracts the factor \(1\) from \(\mathcal R\). Replacing
+\(\mathcal R-1\) by \(s k_1 k_2/n\) costs
+\[
+ O\left(\frac{k_1 k_2(1+k_1+k_2)+s^2 k_1^2 k_2^2}{n^2}\right).
+\]
+Its sum against \(p_{k_1}p_{k_2}\) is \(O(n^{-2}s^{-4})=O(s^2/M^2)\)
+by \eqref{eq:moving-test}. Inserting \eqref{eq:moving-small-mean}
+in the single and double sums proves the variance formula.
+
+For the centered moments expand
+\(\mathcal R=\prod_D(1+(e^{V_D}-1))\) in \eqref{eq:moving-partition}.
+In \(\mathbb E[(S_n-\mathbb E S_n)^q]\) all terms with an isolated
+singleton block cancel. Its size sum is exactly \(\mathbb E S_n\),
+so the opposite term uses the constant \(-\mathbb E S_n\) at that
+index instead. Every index at which the constant is used can conversely
+be inserted as an isolated singleton, since \(4T<n\).
+For a surviving term let \(\mathcal D\) be the retained subsets and put
+\[
+ u=q-b+\sum_{D\in\mathcal D}(|D|-1),\qquad
+ b_i=a_i-1+\#\{D\in\mathcal D:i\in D\}.
+\]
+The bound \( |e^{V_D}-1|\le2|V_D|\) leaves powers \(k_i^{b_i}\)
+with \(b_i\ge1\). Each summed block thus costs \(O(s^{1-2b_i})\).
+Including \(n^{-u}=(s^3/M)^u\) and a factor \(s\) for each retained
+pair, the total bound for the term is
+\[
+ O\left(M^{-u}s^{q+\sum_{D\in\mathcal D,\,|D|\ge3}(|D|-3)}\right).
+\]
+Every sample index is covered by a nonsingleton block or by a retained
+subset incident to its singleton block. Since \(2(d-1)\ge d\) for
+\(d\ge2\), this gives \(2u\ge q\), hence \(u\ge2\) for \(q=3,4\).
+There are boundedly many terms. This also explains why we use the
+signed third moment.
+\end{proof}
+
+\subsection{Marks in distinct components}
+
+For a specified partition of independent uniform samples, expose the
+occupied components one after another. With \(N\) labels left, the
+factor for a block of \(a\) samples in a component of size \(k\) is
+\begin{equation}\label{eq:moving-reveal}
+ \frac{N}{n}\Pr_N(K=k)(k/n)^{a-1}.
+\end{equation}
+The first sample must fall in the remainder. Its component there has
+the fresh graph law at unchanged \(x\), and the other samples in its
+block must fall in that component. A zero remainder contributes zero.
+This order of exposure permits size weights at each step.
+
+For \(k>T\) the sum of \eqref{eq:moving-reveal} is \(O(s^a)\), or
+\(O(s^{a+1})\) with weight \(1-y^k\le ck/n\), by domination by the
+full graph and \eqref{eq:moving-tails}. If \(N\le n-3ns/2\), both
+bounds gain a factor \(M^{-12}\). Indeed branching with
+\(\lfloor n-3ns/2\rfloor\) trials per row has mean at most \(1-s/2\)
+and gap from one comparable to \(s\). The atom and finite tail bounds
+in Lemma~\ref{lem:moving-single} apply with this gap, and there is no
+infinite mass. The same gain holds for the first block at full order
+if \(T<k<3ns/2\). Thus whenever at least two blocks are large we
+gain \(M^{-12}\) in the product by exposing two of them first.
+
+\begin{lemma}\label{lem:moving-marks}
+For \(2\le j\le4\) the connection probabilities for distinct labels
+satisfy
+\[
+ P_j=r_n^j+\binom j2 r_n^{j-2} A_0/n+
+             \mathbf 1_{\{j=2\}}d_0/n+\widetilde O(s^j/M^2).
+\]
+Also, with \(E_L[X]=\mathbb E[X\mathbf 1_{\{K>T\}}]\),
+\begin{equation}\label{eq:moving-centred}
+ E_L[Z-r]=\widetilde O(s^2/M),\qquad
+ E_L[|Z-r|^a]=\widetilde O_a(s^{a+1}/M)
+ \quad(a\ge2\text{ fixed integral}).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The probability that \(j\) samples are all in large components and
+occupy at least two components is \(O(s^jM^{-12})\) by the preceding
+bounds. Conditioning the samples to be distinct preserves this order.
+For distinct samples the probability all lie in large components is
+\begin{align*}
+ \mathbb E\frac{(nH_n)_j}{(n)_j}
+ &=\mathbb E H_n^j-\frac1n\binom j2
+        \mathbb E[H_n^{j-1}-H_n^j]+O(s^{j-2}/n^2)\\
+ &=r_n^j+\frac1n\binom j2 r_n^{j-2}
+         (tm_*+st^2m_*^2-rt)+\widetilde O(s^j/M^2).
+\end{align*}
+For the first line, \(\mathbb E H_n^i=O(s^i)\) through \(i=4\)
+by Lemma~\ref{lem:moving-mass}, and \(ns\to\infty\).
+For the second, expand about \(r_n\) using that lemma. In the term
+already divided by \(n\), replacing the two moments by powers of
+\(r_n\) costs \(O(s^{j-1}/(nM))\) up to logarithms. The remaining
+factor \(r_n(1-r_n)\) can then be replaced by \(rt\).
+The coefficient in parentheses is \(A_0\).
+The probability of connection within a small component is
+\[
+ \sum_{k\le T}p_k\,\frac{(k-1)_{j-1}}{(n-1)_{j-1}} .
+\]
+For \(j=2\) this gives \(d_0/n+\widetilde O(s^2/M^2)\) by
+\eqref{eq:moving-small-mean} and \(\sum_{k\le T}p_k=1-r_n\).
+For \(j\ge3\) it is \(O(s^j/M^{j-1})\) by \eqref{eq:moving-test}.
+
+Sampling with replacement instead gives
+\(E_L[Z^i]=\mathbb E H_n^{i+1}+O(s^{i+1}M^{-12})\) for \(i=1,2\),
+using the first sample as root. Thus the first two centered integrals
+in \eqref{eq:moving-centred} equal
+\(\mathbb E[H_n(H_n-r)^i]\) up to \(O(s^{i+1}M^{-12})\).
+Lemma~\ref{lem:moving-mass} and \(r_n-r=\widetilde O(s/M)\)
+give the stated orders. For higher powers use \(|Z-r|=O(s)\)
+through \(Z=16s\) and \eqref{eq:moving-tails} beyond.
+\end{proof}
+
+\subsection{The effect of adding one vertex}
+
+\begin{lemma}\label{lem:moving-increment}
+At unchanged \(x\),
+\[
+ n[W(n+1,x)-W(n,x)]=2r^2(t-r)d_0+\widetilde O(s/M).
+\]
+\end{lemma}
+
+\begin{proof}
+Start with \(j\) independent uniform samples on the original \(n\)
+vertices, \(2\le j\le4\). A gain requires at least two occupied
+components, each joined to the new vertex. Thus each block in
+\eqref{eq:moving-reveal} receives the weight \(1-y^k\).
+For a small block of size \(a\), the summed factor is at most
+\[
+ c\,\mathbb E_N[(K/n)^a\mathbf 1_{\{K\le T\}}]
+ \le c\,\mathbb E_n[((K\wedge T)/n)^a]
+ =\widetilde O(s^{a+1}/M^a).
+\]
+Here we used \eqref{eq:moving-test} and the capped contribution
+\(T^a r_n\) before division by \(n^a\). For \(b\ge2\) blocks with
+\(l\) samples in small blocks this gives
+\(\widetilde O(s^{j+b}/M^l)\), with a further \(M^{-12}\) for
+two or more large blocks. Up to \(\widetilde O(s^{j+2}/M^2)\)
+only one small singleton and one large block remain.
+
+Expose the singleton first. Its factor sums to
+\[
+ \sum_{k\le T}p_k(1-y^k)=ctm_*/n+\widetilde O(s^2/M^2)
+\]
+by \eqref{eq:moving-small-mean} and \(0\le kx-1+y^k\le k^2x^2/2\).
+For each such \(k\), with \(N=n-k\), the second factor sums to
+\[
+ (N/n)^{j-1}\mathbb E_N[(K/N)^{j-2}(1-y^K)\mathbf 1_{\{K>T\}}]
+       =r^j+\widetilde O(s^j/M).
+\]
+Indeed put \(r_N^*=r(c_N)\). Replace \(y^K\) by \(e^{-c_N K/N}\)
+at cost \(O(K/N^2)\) in the integrand. Expand
+\(v^{j-2}(1-e^{-c_N v})\) about \(r_N^*\). On
+\(0\le v\le16(c_N-1)\) its first two derivatives are \(O(s^{j-2})\)
+and \(O(s^{j-3})\), respectively. Apply \eqref{eq:moving-centred}
+at order \(N\) and \eqref{eq:moving-tails} for the omitted tail.
+The constant term is \((r_N^*)^{j-1}\) times the large probability,
+and \(r_N^*-r=O(T/n)\), proving the estimate.
+
+There are \(j\) singleton choices. The leading expression is unchanged
+when conditioning on distinct samples. In fact, given a pattern with
+\(i<j\) distinct labels, the gain is \(O(s^{i+2}/M)\) by induction
+from zero gain for \(i=1\). Its probability is \(O(n^{i-j})\).
+Their product is \(O(s^{j+2}/M^2)\) since \(1/(ns)=s^2/M\), and the
+conditioning denominator is \(1+O(1/n)\). Hence
+\[
+ P_j(n+1,x)-P_j(n,x)=j r^j ctm_*/n+\widetilde O(s^{j+2}/M^2).
+\]
+Combining these gains gives
+\(ctm_*(2r^2-6r^3+4r^4)=2r^2(t-r)d_0\) after multiplication by \(n\).
+\end{proof}
+
+\section{The directed correction and the moving derivative}\label{sec:moving-directed}
+
+Keep the preceding assumptions and fix \(0\le R<\infty\). All
+directed estimates are uniform for \(0\le\rho\le R\). The law is
+admissible for sufficiently large \(n\). In particular,
+\[
+ y=1-x,\qquad h=\frac{1-2x+\rho x^2}{y},\qquad
+ \log h=-x+O_R(x^2).
+\]
+In \eqref{eq:transfer} the ordinary component of size \(k\) leaves a
+directed graph of order \(n-k\). When \(k\le T\) the remainder is
+still above the transition. When \(k\) is near \(nr\), its mean is
+below one. This distinction explains the two calculations that follow.
+In the first we estimate the size of a strong component by completing
+a reverse exploration. In the second we count short cycles, where the
+effect of reciprocal pairs is visible.
+
+\subsection{A root in a nontrivial strong component}
+
+\begin{lemma}\label{lem:moving-core}
+For the strong component size \(C\) at \(o\) and
+\(I=\mathbf 1_{\{C>1\}}\) we have
+\[
+ \mathbb E I=r^2+\widetilde O_R(s^2/M),\qquad
+ \mathbb E[I(C/n-r^2)^j]=\widetilde O_R(s^{2+2j}/M)
+                  \quad(j=1,2).
+\]
+\end{lemma}
+
+\begin{proof}
+Here \(K,J\) are the forward and reverse sizes at \(o\), with
+\(Z=K/n,\ Y=J/n\). Each has the ordinary size law before rescaling.
+In the forward exploration test only arcs to undiscovered labels,
+starting with the full row out of \(o\). Let \(D_{\rm out}\) be its
+outdegree and \(\mathcal F\) the forward transcript. The root strong
+component is nontrivial exactly when some reached nonroot label
+sends an arc to \(o\). Reverse absences in this row have conditional
+probabilities \(1-\rho x\) and \(h\) after forward successes and
+failures, independently. Thus
+\[
+ \Pr(I=1\mid\mathcal F)=
+       1-h^{K-1-D_{\rm out}}(1-\rho x)^{D_{\rm out}} .
+\]
+This is \(O_R(Z)\) and differs from \(1-e^{-cZ}\) by
+\(O_R((1+D_{\rm out})/n)\), of mean \(O_R(1/n)\).
+Consequently
+\begin{equation}\label{eq:moving-return}
+ \begin{aligned}
+ \mathbb E I&=r^2+\widetilde O_R(s^2/M),\\
+ \mathbb E[I(Z-r)]&=\widetilde O_R(s^3/M),\\
+ \mathbb E[I|Z-r|^a]&=\widetilde O_R(s^{a+2}/M)\qquad(a=2,4).
+ \end{aligned}
+\end{equation}
+Indeed, \(K\le T\) contributes \(O_R(s^2/M)\) to \(\mathbb E I\)
+by \eqref{eq:moving-small-mean}, with a further factor \(O(s)\)
+per centered power. On the large range use Taylor expansion of
+\(1-e^{-cZ}\) at \(r\), with value \(r\), and \eqref{eq:moving-centred}.
+For the signed moment the mean error \(O_R(1/n)\) is sufficient.
+For the absolute moments use \(O_R(Z)\) directly and bound
+\(Z\le r+|Z-r|\). Reversal gives the same estimates for \(Y\).
+
+Complete the exposure of pairs inside the forward set. This determines
+its root strong component, called the core here, since no path can
+leave the forward set. Other ancestors are precisely the outside
+vertices reaching the core along paths outside until the last step.
+Indeed the first forward vertex on any path to \(o\) already belongs
+to the core. Explore in reverse on the \(n-K\) outsiders, processing
+all \(C\) core vertices first. Every outward boundary direction has
+failed, leaving independent trials of probability \(1-h\) into the
+core. Subsequent trials among outsiders are fresh with probability
+\(x\). The total number processed is \(J\).
+
+Let \(U_i\) be the unseen outside count after \(i\) rows. Set
+\[
+ q_i=h^{\min(i,C)}y^{(i-C)_+},\qquad
+ B_i=U_i/q_i-(n-K)\qquad(0\le i\le J).
+\]
+Conditionally on the initial exposure this is a martingale stopped at
+\(J\), since the conditional retention in row \(i\) is \(q_i/q_{i-1}\).
+The \(q_i\) stay bounded below and each binomial thinning has bounded
+expected loss. Its rescaled centered increment thus has bounded
+conditional variance. Keeping the stopped process constant to time
+\(n\), and using that \(I\) is known initially, gives
+\[
+ \mathbb E[IB_J]=0,\qquad
+ \mathbb E[I(B_J/n)^2]\le C_R\mathbb E[IJ]/n^2=O_R(s^6/M)
+\]
+by \eqref{eq:moving-return} for \(Y\).
+At stopping \(U_J=n-K-J+C\) and
+\(q_J=e^{-cY}+O_R(Y/n)\). Solving for \(C/n\) gives
+\[
+ C/n=Y-(1-Z)(1-e^{-cY})+q_J B_J/n+O_R(Y/n).
+\]
+
+The deterministic function of \((Z,Y)\) has value \(r^2\) and
+gradient \((r,1-ct^2)\) at \((r,r)\). Both entries are \(O(s)\),
+and its second derivatives are bounded. Thus the weighted signed
+error in its Taylor expansion about \(r^2\) is
+\(\widetilde O_R(s^4/M)\) by \eqref{eq:moving-return}. The weighted
+mean square is \(\widetilde O_R(s^6/M)\) by the second and fourth
+moments there. For the noise, the second moment already suffices.
+In the signed expectation subtract \(t\) from \(q_J\) using
+\(\mathbb E[IB_J]=0\). Since
+\(\mathbb E[I(q_J-t)^2]=\widetilde O_R(s^4/M)\), Cauchy--Schwarz
+bounds this contribution by \(\widetilde O_R(s^5/M)\). The remaining
+\(O_R(Y/n)\) term satisfies both bounds as well.
+\end{proof}
+
+\subsection{Cycles on the subcritical remainder}
+
+Return \(K\) to the ordinary graph. Given \(K=k\), the event \(U\)
+in \eqref{eq:transfer} has probability
+\[
+ u_k=\frac{(k-1)(n-k)}{(n-1)(n-2)} .
+\]
+For \(1\le k<n\) let \(C_N\) be a fresh directed root strong size at
+order \(N=n-k\) with unchanged \(x,\rho\), and write
+\(b_k=\mathbb E[y^k-h^{k C_N}]\). We use this expectation only where
+\(u_k>0\), taking \(u_nb_n=0\).
+
+\begin{lemma}\label{lem:moving-band}
+On the band \(3s/2\le z=k/n\le16s\) one has
+\[
+ nb_k=L_{c,\rho}(z)+O_R(1/(Ms)),
+\]
+where
+\begin{align*}
+ L_{c,\rho}(z)
+  &=(1-\rho)c^2 z e^{-cz}
+      +\rho c^2(1-z)(e^{-cz}-e^{-2cz})\\
+  &\quad+\sum_{j\ge3} c^j(1-z)^{j-1}(e^{-cz}-e^{-cjz}).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Here \(\nu=Nx=c(1-z)\le1-s/2\). First split off the signed
+difference \(y^k-h^k\). Since \(h/y=1+(\rho-1)x^2/y^2\),
+\[
+ n(y^k-h^k)=(1-\rho)c^2 z e^{-cz}+O_R(1/n).
+\]
+For the rest, approximate \(h^k-h^{k C_N}\) by adding \(h^k-h^{kj}\)
+for each simple directed cycle of length \(j\) through the root.
+The expected counts are
+\[
+ (N-1)\rho x^2\quad(j=2),\qquad (N-1)_{j-1}x^j\quad(j\ge3).
+\]
+Starting at the root fixes the rotation. A cycle of length two, or
+digon, uses both directions of just one unordered pair.
+
+We bound the error in this approximation. Every nontrivial root
+strong component contains a simple root cycle. Given such a cycle,
+a larger strong component or a second root cycle forces either an
+extra arc between cycle vertices or a simple path through outside
+vertices with both ends on the cycle, possibly equal. Indeed, a walk
+from the cycle through an additional strong vertex and back contains
+an excursion with outside interior, which can be shortened by erasing
+repetitions in that interior. A second cycle on the same vertices
+must use an extra arc.
+
+Condition only on cycles of positive probability. For each ordered
+pair of ends, an unused reverse of a prescribed arc has probability
+\(\rho x\), and any other fresh chord has probability \(x\). A path
+of length \(l\ge2\) with distinct outside interior vertices uses fresh
+distinct pairs, except for a two-step return on one pair, of probability
+\(\rho x^2\). Thus the conditional union bound for these extra
+connections per pair of ends is at most
+\[
+ C_R\sum_{l\ge1} N^{l-1}x^l=O_R(1/(ns)).
+\]
+This includes the case of a prescribed digon when \(\rho>0\).
+If there is only one cycle and its vertices form the core, the
+approximation is exact. In all exceptional outcomes its absolute
+error is at most twice the number of root cycles. Multiplying the
+expected counts by \(j^2\) choices of ends, the conditional bound
+and the scaling factor \(n\), the error is at most
+\[
+ \frac{C_R}{ns}\sum_{j\ge2} j^2\nu^{j-1}
+       =O_R(1/(ns^4))=O_R(1/(Ms)).
+\]
+
+Finally the scaled digon contribution is
+\(\rho c^2(1-z)(e^{-cz}-e^{-2cz})+O_R(1/n)\).
+For \(j\ge3\) replacing \((N-1)_{j-1}\) by \(N^{j-1}\) costs a
+fraction \(O(j^2/n)\) of the latter, even beyond the support, as
+\(N\sim n\). Replacing \(h^{kj}\) by \(e^{-cjz}\) costs \(O_R(j/n)\)
+using \(\log h=-x+O_R(x^2)\) and the Lipschitz bound for the
+exponential on the negative axis. After geometric summation the
+scaled replacement errors are \(O_R(1/(ns^3))\), as required.
+\end{proof}
+
+\subsection{Averaging over the ordinary component}
+
+\begin{lemma}\label{lem:moving-loss}
+The last expectation in \eqref{eq:transfer}, before its minus sign,
+satisfies
+\[
+ n\sum_{k<n} p_k u_k b_k
+  =r^2\left(d_0-\frac{ct^4}{1-ct^2}\right)
+      +r^2 t L_{c,\rho}(r)+\widetilde O_R(s/M).
+\]
+\end{lemma}
+
+\begin{proof}
+For \(k\le T\) the complementary graph has \(c_N=Nx\) with
+\(c_N-1\sim s\). Put \(I_N=\mathbf 1_{\{C_N>1\}}\) and
+\(r_N^*=r(c_N)\). We claim
+\begin{equation}\label{eq:moving-small-loss}
+ b_k=r^2(1-e^{-ckr^2})+\widetilde O_R(s^2/M).
+\end{equation}
+First \(y^k-h^k=O_R(k/n^2)\). In
+\(\mathbb E[I_N(h^k-h^{k C_N})]\), expand
+\(\exp(kN\log(h)\,v)\) at \(v=(r_N^*)^2\), evaluating at \(C_N/N\).
+The first two derivatives on the unit interval are \(O_R(k)\) and
+\(O_R(k^2)\). Lemma~\ref{lem:moving-core} at order \(N\) bounds the
+integrated linear and remainder terms together by
+\[
+ \widetilde O_R((ks^4+k^2s^6)/M)=\widetilde O_R(s^2/M).
+\]
+Since \(r_N^*-r=O(T/n)\), that lemma also gives
+\(\mathbb E I_N=r^2+\widetilde O_R(s^2/M)\). Replacing \(h^k\) by
+one and \(kN\log(h)(r_N^*)^2\) by \(-ckr^2\) costs
+\(O_R(k/n+ksT/n)=\widetilde O_R(1/M)\) in the factor multiplying
+\(\mathbb E I_N\). This proves \eqref{eq:moving-small-loss}.
+
+Here \(nu_k=(k-1)(1+O((k+1)/n))\), so summation of the uniform
+error costs \(O(1/s)\) times its size by \eqref{eq:moving-small-mean}.
+The relative error in replacing \(nu_k\) by \(k-1\) is \(O(T/n)\)
+for \(k>1\). Apply \eqref{eq:moving-test} to the nondecreasing
+function \((k-1)(1-e^{-ckr^2})\le k\). For \(\Phi=\Phi(v,c)\) the
+generating function identity yields
+\[
+ \sum_{k\ge1}(k-1)\pi_k(c)v^k=v\partial_v \Phi-\Phi
+     =\frac{c\Phi^2}{1-c\Phi}.
+\]
+At \(v=1\) this is \(d_0\). At \(v=e^{-cr^2}\) the solution is
+\(\Phi=t^2\) by substitution, on the smaller branch since \(ct^2<1\).
+Thus the small range gives the first term in the lemma up to
+\(\widetilde O_R(s/M)\).
+
+The ranges \(T<k<3ns/2\) and \(k>16ns\) have combined \(U\)-mass
+\(O(s^2 M^{-12})\) by \eqref{eq:moving-tails} and \(u_k=O(k/n)\).
+For any \(k<n\),
+\[
+ |b_k|\le O_R(1/n)+\Pr(C_N>1)=O_R(s^2)
+\]
+by restriction from the full directed graph at the same \(x,\rho\)
+and Lemma~\ref{lem:moving-core}. Hence their total scaled contribution
+is \(O_R(sM^{-11})\).
+
+On the remaining band \(\mathcal B=\{3s/2\le Z\le16s\}\),
+\(u_K=Z(1-Z)+O(1/n)\). By \eqref{eq:moving-centred} and the tail
+bounds,
+\begin{align*}
+ \mathbb E[u_K\mathbf 1_{\mathcal B}]&=r^2t+\widetilde O(s^2/M),\\
+ \mathbb E[u_K(Z-r)\mathbf 1_{\mathcal B}]&=\widetilde O(s^3/M),\\
+ \mathbb E[u_K(Z-r)^2\mathbf 1_{\mathcal B}]&=\widetilde O(s^4/M).
+\end{align*}
+For the first line expand \(Z(1-Z)\) at \(r\). For the second
+subtract \(rt\) from this weight and bound the remainder times
+\(Z-r\) by \((Z-r)^2\) in absolute value. The third uses \(u_K=O(s)\)
+directly. The scaled error in Lemma~\ref{lem:moving-band} therefore
+costs \(O_R(s/M)\) after integration. On the whole band, including
+\(r\) for small \(s\), the first three orders of the geometric
+series satisfy
+\[
+ |\partial_z^a L_{c,\rho}(z)|=O_R(s^{-1-a})\qquad(0\le a\le2),
+\]
+since each derivative costs at most a constant times \(j\) against
+the weight \(\nu^{j-1}\). Taylor expansion at \(r\) gives precisely
+the claimed second term and error.
+\end{proof}
+
+\subsection{Recovering the derivative from the real estimate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:move}]
+From Lemma~\ref{lem:moving-marks} the \(r_n^4\) terms cancel and
+\[
+ n(P_4-P_2^2)=r^2(4A_0-2d_0)+\widetilde O(s/M).
+\]
+Indeed \(A_0,d_0=O(1/s)\), so the square of the correction to \(P_2\)
+costs \(O(1/(ns^2))=O(s/M)\) after scaling. Substitution in
+\eqref{eq:transfer} with Lemmas~\ref{lem:moving-increment}
+and~\ref{lem:moving-loss} gives
+\begin{align*}
+ nF_n(c,\rho)
+  &=r^2\left(4A_0-2d_0+2(t-r)d_0-d_0
+           +\frac{ct^4}{1-ct^2}-tL_{c,\rho}(r)\right)\\
+  &\quad+\widetilde O_R(s/M).
+\end{align*}
+At \(z=r\) the two terms linear in \(\rho\) in \(L_{c,\rho}\)
+sum to \(\rho c^2[-rt+t(t-t^2)]=-\rho c^2 r^2 t\).
+The geometric series gives
+\[
+ L_{c,0}(r)=c^2rt+c^3t^3m_*-\frac{c^3t^5}{1-ct^2}.
+\]
+To track the singular terms before simplification, multiply the bracket after factoring out $r^2$ by $s$ and let $s$ decrease to zero. The ordinary difference, the increment, and the two signed costs give respectively
+\[
+ (2+4)+2+(-1+1/3)+(-1+1/3)
+ =2+4+2/3 .
+\]
+Indeed $sd_0\to1$, $sA_0\to2$ with one unit from fluctuations of distinct blocks and one from a shared block, and $s/(1-ct^2)\to1/3$. The two negative units absorb the increment. Multiplying by the limiting factor $r^2/s^2\to4$ gives the same $24+4/3+4/3$ as in Section~\ref{sec:right}. Each complementary size range contributes one of the thirds.
+Using \((1-ct)m_*=1\) and \(r=1-t\), the coefficient at zero
+simplifies to
+\[
+ cr^2t^2\left(2m_*+4st m_*^2+\frac{1+t^2}{1-ct^2}-cr^2\right).
+\]
+The sign in the transfer turns the change in \(L\) into
+\(+\rho c^2r^4t^2\). Together these agree with \eqref{eq:coef}, giving
+\begin{equation}\label{eq:moving-real}
+ nF_n(c,\rho)=D_\rho(c)+\widetilde O_R(s/M).
+\end{equation}
+
+For the derivative we need a bound off the real axis. Hold \(\rho\)
+real and fixed, and continue \(c\) to \(\zeta\) on
+\(|\zeta-c|\le2s/\sqrt M\). With \(v=\zeta/n\), the sum of moduli
+of the pair weights is
+\[
+ \mathcal Z=|1-2v+\rho v^2|+2|v-\rho v^2|+|\rho v^2|
+       =1+O_R((\operatorname{Im}\zeta)^2/n).
+\]
+To see this, subtract the real parts. The absence and single weights
+have real parts bounded below by a positive constant and a constant
+times \(1/n\), respectively. Divide their squared imaginary parts by
+modulus plus real part. The double weight has excess exactly
+\(2\rho(\operatorname{Im}\zeta)^2/n^2\), including \(\rho=0\).
+
+After normalizing by \(\mathcal Z\) the real marginal
+\(x_*=(|v-\rho v^2|+|\rho v^2|)/\mathcal Z\) satisfies
+\(nx_*=1+s+O_R(s/\sqrt M+1/n)\). The double probability is
+\(O_R(x_*^2)\). Both \(x_*\) and \(x_* /(1-x_*)\) have mean gaps
+asymptotic to \(s\). Revealing full pairs for the two searches costs
+at most
+\[
+ \mathcal Z^{\,n(K+J)}
+       \le \exp\{A_R(K+J)/(ns)\}
+\]
+for a fixed \(A_R\), since \(s^2/M=1/(ns)\) and unrevealed pairs
+sum to one. At either real marginal just described, for \(a=1,3\),
+\[
+ \mathbb E[K^a\exp\{2A_RK/(ns)\}]=O_R(s(ns)^a)
+\]
+by Lemma~\ref{lem:moving-single}. Indeed the tilt is bounded through
+the ordinary large band, the small moment \(O(s^{1-2a})\) fits this
+bound, and the upper tail absorbs every fixed tilt.
+
+Apply the real mixed moment argument of Lemma~\ref{lem:mixed}.
+On a nontrivial core the larger search squared with doubled tilt
+costs a tilted third moment divided by \(n\), up to a constant, by
+the conditional return bound in that direction. For a singleton core,
+restrict the other search to the outsiders and root before dropping
+the singleton condition, giving a product of two tilted first moments.
+Both bounds are \(O_R(n^2s^4)\). Averaging distinct marks off \(o\)
+divides the joint bound by \((n-1)(n-2)\), and each single event
+costs \(O_R(s^2)\). Thus \(|F_n(\zeta,\rho)|=O_R(s^4)\) on the disk.
+
+The coefficient \(D_\rho\) extends analytically through one. The
+zeros of \(1-ct\) and \(1-ct^2\) are simple there, and the factor
+\(r^2\) removes all poles. Put
+\[
+ \zeta=c+ws/\sqrt M,\qquad
+ Q(w)=\frac{nF_n(\zeta,\rho)-D_\rho(\zeta)}{s}.
+\]
+On \(|w|\le2\) we have \(Q=O_R(M)\). On the real interval
+\([-1,1]\), \eqref{eq:moving-real} gives
+\(Q=\widetilde O_R(1/M)\) uniformly, since the positive gaps there
+are \(s(1+O(M^{-1/2}))\). Following Lemma~\ref{lem:disk}, truncate the Taylor series at zero through
+degree \(\lceil4\log_2 M\rceil\). Cauchy's estimate bounds the discarded
+tail on \([-1,1]\) by \(O_R(M^{-3})\), and the polynomial retains
+the exact derivative at zero. Bernstein's polynomial inequality
+there bounds this derivative by the degree times the supremum norm
+on the real interval. Hence
+\[
+ n\partial_c F_n(c,\rho)-D_\rho'(c)
+     =\sqrt M\,Q'(0)=\widetilde O_R(M^{-1/2}).
+\]
+Finally \(r\sim2s,\ 1-ct\sim s,\ 1-ct^2\sim3s\) give
+\(D_0'(1)=4(2+4+2/3)=80/3\). The added term has derivative
+\(O_R(s^3)\), giving the same limit uniformly. Since \(D_\rho(1)=0\),
+\eqref{eq:moving-real} also gives \(nF_n(c,\rho)/s\to80/3\).
+The evaluation point
+\(\rho\) may vary with \(n\) throughout this conclusion.
+\end{proof}
+\section{Matching from below and the first minimum}\label{sec:left}
+
+We now work under exclusion, $\rho=0$. Write $v_n(c)=n^3 F_n(c,0)$
+and, for $0<c<1$, set
+\[
+ \delta=1-c,\qquad R=\frac c\delta,\qquad
+ P_*(c)=\frac{c^3}{\delta^5},\qquad N_*(c)=R^2-c^2,\qquad
+ V(c)=P_*(c)-N_*(c).
+\]
+The fixed subcritical coefficient $V$ is due to Alm, Janson and
+Linusson \cite[Theorem~1.1]{AJL14}. Its two terms count path pairs
+that share a directed segment or require opposite orientations at
+$o$, respectively. The pole of order five in the first count dictates
+the left tail of the critical profile. To see this we must retain the
+cancellation in the covariance when $n\delta^3$ grows arbitrarily
+slowly.
+
+\begin{proposition}\label{prop:left}
+For every fixed integer $j\ge0$ and every sequence with $\delta\to0^+$
+and $n\delta^3\to\infty$,
+\[
+ \partial_c^j F_n(c,0)\sim\frac{(j+4)!}{4!\,n^3\delta^{5+j}}.
+\]
+Consequently $H^{(j)}(-L)\sim (j+4)!/(4!\,L^{5+j})$ as
+$L\to+\infty$.
+\end{proposition}
+
+\subsection{The cost of truncating by distance}
+
+Fix $0<c_0<1$ and allow $c_0\le c<1$ with $M=n\delta^3\to\infty$.
+All bounds below may depend on $c_0$. A search at arc probability
+$q$ with $c_0/2\le nq\le 1-\delta/2$ is dominated by a branching
+process with $\mathrm{Bin}(n,q)$ offspring. For its total progeny $T$
+and a sufficiently small constant $\eta>0$,
+\begin{equation}\label{eq:leftprogeny}
+ \mathbb E[T^i e^{\eta\delta^2 T}]=O_i(\delta^{1-2i})
+ \qquad (i=1,2,\ldots).
+\end{equation}
+Indeed, by the cyclic shift argument for the exploration queue
+\cite[Section~9]{reachability-correlations-root-1.0.0}, the mass at $k$ is
+$k^{-1}\Pr(\mathrm{Bin}(kn,q)=k-1)$. Changing the binomial mean to
+$k-1$ gives an atom of order $O(k^{-1/2})$ by Stirling's formula
+for $k\ge2$. The likelihood penalty is at most
+$\exp(-k\delta^2/32)$ for $k\ge4/\delta$. The negative logarithm
+of the penalty at count $u$ has minimum zero at $knq$ and second
+derivative $1/u+1/(kn-u)\ge1/k$ between that mean and $k-1$,
+a distance at least $k\delta/4$. For smaller $k$ the exponential
+can be inserted at bounded cost. Summation proves
+\eqref{eq:leftprogeny}. Both $x=c/n$ and $x/(1-x)$ qualify
+eventually since $1/n=o(\delta)$.
+
+Restrict the two events to paths of length at most
+\[
+ m=\left\lceil 24\delta^{-1}\log M\right\rceil.
+\]
+This choice depends on $M$ because a bound on the probability of
+missing just one specified label can cost too much when compared
+with the covariance. Instead we count missed labels together with
+the size of the other search. Let $K,J$ be the forward and backward
+sizes at $o$, and let $E$ denote forward breadth-first height at
+least $m$. For the dominating process at $x$, survival probabilities
+satisfy $u_{i+1}=1-(1-xu_i)^n\le cu_i-bu_i^2$ with $b>0$ uniform
+by the second derivative on $[0,1]$. Taking reciprocals gives
+$u_i=O(1/i)$. Using $u_{i+1}\le cu_i$ after
+$\lceil 1/\delta\rceil$ steps yields
+\[
+ \Pr(E)=O(\delta M^{-24}),\qquad
+ \mathbb E[K\mathbf 1_E]=O(\delta^{-1}M^{-12})
+\]
+by Cauchy--Schwarz and \eqref{eq:leftprogeny}.
+
+As in Lemma~\ref{lem:mixed}, if the strong component at $o$ is a
+singleton, the backward search can be restricted to $o$ and the
+exterior of the forward set. Dropping the singleton condition
+after this restriction gives a conditional mean $O(\delta^{-1})$.
+Thus this case costs $O(\delta^{-2}M^{-12})$ in
+$\mathbb E[KJ\mathbf 1_E]$. The complementary event $D$ requires
+a return arc into $o$, so its probability conditional on the
+forward bit queries is at most $Kx/(1-x)$. Consequently
+\[
+ \Pr(D\cap E)=O(n^{-1}\delta^{-1}M^{-12}),\qquad
+ \mathbb E[K^2J^2\mathbf 1_D]=O(n^{-1}\delta^{-9}).
+\]
+For the second bound dominate $K^2J^2$ by $K^4+J^4$, condition in
+the corresponding direction and use the fifth moment. Hence $D$
+costs $O(n^{-1}\delta^{-5}M^{-6})$ by Cauchy--Schwarz.
+The same estimates hold with the searches interchanged. A lost
+success requires the corresponding height event. Averaging over
+ordered distinct marks $a,b$ therefore bounds the joint error by
+$O(n^{-2}\delta^{-2}M^{-6})$. For the product of the marginals use
+the single height bound with the other mean $O(\delta^{-1})$.
+Restoring the omitted paths thus costs $O(\delta^{-5}M^{-5})$ in
+$v_n$.
+
+\subsection{Counting shared runs}
+
+We use the two-copy interpolation and path counts of
+\cite[Section~7 and Appendix~A]{reachability-correlations-root-1.0.0}. We recall the construction
+to keep track of which degrees can contribute. At each unordered
+pair independently, use one shared trial with probability $t$ and
+two independent trials otherwise. Test $a\leadsto o$ in copy one
+and $o\leadsto b$ in copy two. For a direction $d$ on a pair $e$
+let $I_d,J_d$ denote the changes in the respective restricted
+indicators on replacing absence by $d$ at $e$. Differentiating the
+joint success probability in $t$ gives a sum over pairs of the
+difference between sharing and independence at one pair, a
+single-trial covariance. Integrating from zero to one gives
+the scaled restricted covariance as $P-N$, where
+\[
+ \begin{aligned}
+ P&=n^3\int_0^1\sum_{e,d} x(1-x)\mathbb E_t[I_d J_d]\,dt,\\
+ N&=n^3\int_0^1\sum_{e,d} x^2\mathbb E_t[I_d J_{-d}]\,dt .
+ \end{aligned}
+\]
+Here $-d$ reverses $d$. Each nonzero summand requires a simple
+path through the pivot in each opened copy.
+
+For upper bounds take path lengths $u,v\le m$. Select the common
+directed arcs whose trials are shared, including the pivot in $P$.
+Write $h$ for their number. All other required off-pivot uses cost
+$x$ apiece, with impossible assignments discarded. Drop the coin
+probabilities for unshared trials. In $P$ there are $h$ choices of
+pivot, cancelling the integral of $t^{h-1}$. In $N$ bound $t^h$ by
+one. Including the pivot coefficient and omitting $1-x$, we have
+the power $x^k$ with $k=u+v-h\le2m$.
+
+The selected arcs form $j$ maximal runs in order along the first
+path. They use $h+j$ distinct vertex slots off $o$, consecutive
+within each run also on the second path by simplicity. In $P$
+the placement counts are $\binom{u-h}{j}$ and
+$j!\binom{v-h}{j}$, by distributing the free slots among gaps.
+In $N$ the runs avoid both ends of the reversed pivot, which uses
+opposite path slots there. If the pivot touches $o$, it is last
+and first respectively, so replace $u,v$ by $u-1,v-1$ in these
+counts and exclude $u=v=1$. Otherwise insert an extra two-vertex
+block for the pivot, giving
+$(j+1)\binom{u-1-h}{j+1}$ and $(j+1)!\binom{v-1-h}{j+1}$.
+The number of free labels is at most $k-2-j-d$ where $d=0,1,2$
+in the three cases. Indeed the matched slots impose $h+j+d$
+identifications off $o$, and the labels $a,b$ are distinct and fixed.
+
+Multiplying by $n^3$ and summing lengths gives the following upper
+bounds, where $[\,\cdot\,]_{\le 2m}$ discards all powers of $c$
+above degree $2m$.
+\[
+ \begin{aligned}
+ P&\le \Big[\sum_{j\ge1} P_j^+\Big]_{\le 2m},&
+ P_j^+&=\delta^{-2} j!\,n^{1-j} R^{3j},\\
+ N&\le \Big[N_*+\sum_{j\ge1} N_j^o+\sum_{j\ge0} N_j^-\Big]_{\le 2m},&
+ N_j^o&=R^2j!(R^3/n)^j,\\
+ &&N_j^-&=(R^4/n)(j+1)^2j!(R^3/n)^j .
+ \end{aligned}
+\]
+Here $N_j^o$ is the case of a pivot incident to $o$ and $N_j^-$
+the other reversed case. Summing $\binom{u-h}{j}c^{u-h}$ over $u\ge h+j$ gives
+$c^j/\delta^{j+1}$, and summing $c^h$ over the positive run
+lengths gives $R^j$. The excluded pair of unit lengths accounts
+for the subtraction in $N_*$. We keep $N_*$ separate.
+
+The tails start at $P_2^+,N_1^o,N_0^-$ since $P_1^+=P_*$. For
+$j+4\le n/(2R^3)$ the ratio to the next full term is at most
+$(j+4)R^3/n\le1/2$. Thereafter compare only retained coefficients.
+At degree $k$ the three binomial factors are
+\[
+ \binom{k+1}{3j+1},\qquad \binom{k-1}{3j+1},\qquad
+ \binom{k-1}{3j+3}.
+\]
+Thus each retained coefficient in the next term is at most its
+predecessor times
+\[
+ \frac{j+4}{n}\left(\frac{2m}{3j+2}\right)^3
+ =O\left(\frac{\log^3 M}{M^3}\right),
+\]
+since now $j\ge M/3$ eventually. A zero coefficient stays zero.
+At the transition use the full bound for the first term to which
+the coefficient comparison applies. The tails therefore cost
+$O(P_2^++N_1^o+N_0^-)=O(\delta^{-5}/M)$ in total. This step removes
+any need to compare $M$ with $\log n$.
+
+For the lower bounds in $P$, take a directed cycle through
+$o,u_0,v_0$ in that order with three positive segment lengths.
+Attach tails from $a$ to $u_0$ and from $v_0$ to $b$, allowing
+zero lengths. The middle segment of length $h$ is shared, with all its other arcs paying $t^{h-1}$ together and its pivot chosen
+anywhere on it. In $N$ take tails from $a$ to $u_0$ and from $u_0$
+to $b$, of nonnegative lengths with positive sum. Open the pivot
+$u_0\to o$ in copy one and its reverse in copy two. Use distinct
+vertices except for the indicated identifications. In either case
+the vertex count is $k$, including the two uses of the pivot in the
+degree count for $N$. The unrestricted length sums of $c^k$ are
+$P_*,N_*$, respectively.
+
+Keep $k\le m$ so both paths qualify. Require each path in its own
+copy and exclude all alternative simple paths there. The resulting
+events are disjoint for each fixed pivot and direction since the
+unique paths determine the shape. The fraction of assignments lost
+to collisions is $O(k^2/n)$. Even if all prescribed arcs are available, the direction around the cycle forces the unique simple route between the entry and exit, and in the reversed case the pivot is an end edge in its own copy. An alternative requires an excursion
+between distinct shape vertices with interior outside the shape,
+other than a prescribed arc. The union bound per ordered pair and
+copy is $\sum_{i\ge1} n^{i-1}x^i=R/n$, since a new direct arc has
+conditional probability at most $x$ and longer excursions use fresh
+trials. Thus the total fractional loss, including $1-x$ in $P$,
+is $O(k^2/(n\delta))$. Integrating over the sharing probability
+again cancels the pivot multiplicity in $P$. Weighting $P_*+N_*$ by
+$k^2$ costs $O(\delta^{-7})$ by applying $(c\,d/dc)^2$. The omitted
+lengths cost at most $c^{m/2}(P_*+N_*)(\sqrt c)=O(M^{-12}\delta^{-5})$.
+Combining both bounds and restoring the paths proves
+\begin{equation}\label{eq:leftreal}
+ v_n(c)=V(c)+O(\delta^{-5}/M).
+\end{equation}
+
+\subsection{Transferring derivatives}
+
+\begin{proof}[Proof of Proposition~\ref{prop:left}]
+For $|z-c|\le\kappa\delta$ with $\kappa$ sufficiently small
+depending on $c_0$, the trial norm satisfies
+\[
+ Z=|1-2z/n|+2|z|/n=1+O(\kappa^2\delta^2/n)
+\]
+by subtracting real parts. Normalizing the absolute weights gives
+arc probability $q=|z|/(nZ)$. Both $nq$ and $nq/(1-q)$ lie
+between $c_0/2$ and $1-\delta/2$ eventually. By
+Lemma~\ref{lem:mixed}, exposing only the pairs needed by the two
+searches costs a tilt at most $\exp(C\kappa^2\delta^2(K+J))$.
+Take $\kappa$ small enough in \eqref{eq:leftprogeny}. The tilted
+mixed moment is $O(\delta^{-2}+n^{-1}\delta^{-5})=O(\delta^{-2})$.
+The one-search bound is $O(\delta^{-1})$, so averaging the marks
+gives $|F_n(z,0)|=O(n^{-2}\delta^{-2})$.
+
+Set $z=c+\kappa\delta w/2$. Then
+$G(w)=\delta^5(v_n(z)-V(z))$ is $O(M)$ on $|w|\le2$ and
+$O(M^{-1})$ on $[-1,1]$ by \eqref{eq:leftreal} with comparable
+gaps and, if needed, a smaller fixed lower endpoint. Apply Lemma~\ref{lem:disk} with $k=\lceil 4\log_2 M\rceil$. For $j=0$ use the real estimate directly. This gives, for each fixed $j\ge0$,
+\begin{equation}\label{eq:leftderivative}
+ v_n^{(j)}(c)-V^{(j)}(c)
+ =O_j\left(\delta^{-5-j}\frac{\log^j M}{M}\right).
+\end{equation}
+As $\delta\to0^+$ the leading term comes from all $j$ derivatives
+acting on $\delta^{-5}$ in $P_*$. This proves the first assertion.
+
+Along any sequence $L\to\infty$, use the convergence assertion of
+Theorem~\ref{thm:crit} at each
+fixed $-L$ to choose $n\ge L^6$ so large that
+$\ell^{4-j}\partial_c^j F_n(1-L/\ell,0)$ differs from
+$H^{(j)}(-L)$ by at most $L^{-6-j}$. Now $\delta=L/\ell\to0$ and
+$M=L^3\to\infty$. Substitution in the first assertion cancels the
+powers of $\ell$ and proves the second.
+\end{proof}
+
+\subsection{Locating the first minimum}
+
+\begin{proposition}\label{prop:sparse}
+For each fixed $.17<d<1$ and all sufficiently large $n$,
+$\partial_c F_n(c,0)<0$ on $(0,.13]$, $\partial_c^2 F_n(c,0)>0$ on $[.13,.17]$,
+and $\partial_c F_n(c,0)>0$ on $[.17,d]$. The unique stationary point
+in $(0,d]$ occurs at density
+\[
+ p=\frac{2\gamma}{n}+O(n^{-2}),\qquad
+ F_n(np/2,0)=\frac{V(\gamma)}{n^3}+O(n^{-4}),
+\]
+where $\gamma$ is the unique zero in $(0,1)$ of
+$5-2(\delta+\delta^3+\delta^4+\delta^5)$ as a function of $c$.
+\end{proposition}
+
+\begin{proof}
+Write $f(c)=5-2(\delta+\delta^3+\delta^4+\delta^5)$. Directly,
+\[
+ V'=c^2\delta^{-6} f,\qquad
+ V''=c\delta^{-7}\big[(2+4c)f+c\delta f'\big].
+\]
+The function $f$ increases strictly, with $-1/4<f(.13)<0<f(.17)$.
+On this bracket $f'>15$ by $\delta\ge .83$, so $V''>0$ there.
+Equation~\eqref{eq:leftderivative} gives the required derivative
+signs on compact subintervals away from zero. By the coefficient
+bound in \cite[Section~8]{reachability-correlations-root-1.0.0}, $v_n$ starts with $-c^3$ and its
+coefficients of degree $k\ge4$ have modulus at most $1000^k$.
+Thus $v_n'=-3c^2+O(c^3)$ uniformly near zero, completing the
+exclusion. The unique minimum is nondegenerate, and its $c$ coordinate
+tends to $\gamma$.
+
+For the stated location precision we remove the logarithm in
+\eqref{eq:leftderivative} at $j=1$ on $[.13,.17]$. Use all paths,
+without truncation, in the interpolation above. Fix the sharing
+coins off the pivot and order the simple through-pivot paths in
+each copy. Choose the first present one in each opened copy.
+A choice contributes exactly when the prescribed paths occur,
+there is no earlier through-pivot path and there is no path
+avoiding the pivot. Thus the disjoint summands, before taking
+the difference, have form
+\[
+ w c^k (1-x)^\epsilon U(c),
+\]
+where $w\ge0$ is independent of $c$, $\epsilon=1$ for $P$ and
+zero for $N$, and $U$ is the conditional probability of no
+forbidden alternative. Here $k$ counts actual required trials
+with the pivot counted once or twice as appropriate. The upper
+run counts apply to the raw weights $wc^k$ by retaining exactly
+the shared directed uses and dropping unshared coin factors.
+
+For the operator $D_c=c\,d/dc$, the remaining trials satisfy
+\[
+ 0\le -D_c U(c)\le
+ \frac{2(2k+1)^2}{n}\sum_{i\ge1} i c^i .
+\]
+To see this, give each free trial an independent fair direction
+and a presence bit of probability $2c/n$. Differentiating the
+product law counts present bits whose deletion removes the last
+forbidden alternative, with a shared bit counted once. Each such
+bit lies on a forbidden path. Split the path at visits to the
+prescribed vertices, of which there are at most $2k+1$. The
+piece containing the bit has fresh trials, including for a
+one-edge piece since the bit is free. For length $i$ there are
+at most $n^{i-1}$ assignments, $i$ positions and probability $x^i$
+per ordered endpoint pair and copy. This proves the bound.
+
+The sums of $k^2wc^k$ are uniformly bounded on the bracket.
+Indeed evaluate the upper run counts at $c=1/5$ to absorb $k^2$
+by the geometric slack. There are at most $n$ runs, and at this
+larger argument the successive ratios within the tails are at most
+$(n+4)/(64n)$, so the tails even with these weights cost $O(1/n)$.
+The sums of $k wc^k(1-x)^\epsilon U$ are consequently bounded above
+by $D_c P_*+O(1/n)$ and $D_c N_*+O(1/n)$, respectively. They are also
+bounded below by the same leading terms up to $O(1/n)$, by the
+unique-path lower counts weighted by $k$. Indeed their prescribed
+overlap and hence degree are fixed, and the additional factor $k$
+leaves the collision and excursion losses summable on the bracket.
+Differentiating $U$ and $1-x$ costs $O(1/n)$ by the preceding bounds.
+It follows that $v_n'=V'+O(1/n)$ there. Since $V''$ is bounded
+below by a positive constant, the minimizing $c$ is
+$\gamma+O(1/n)$, and \eqref{eq:leftreal} gives the claimed height.
+\end{proof}
+\section{From large mean to the dense maximum}\label{sec:upper}
+
+Throughout this section $\rho=0$. Write $q=1-2x$, $h=q/y$ and
+$w=q/y^2=1-x^2/y^2$, where $y=1-x$. The delicate case for the slope
+is $c\to\infty$ with $x=c/n\to0$. In this range the covariance is
+asymptotic to $-y^{2n-2}(1-w^{n-1})$ by
+\cite[Theorem~11.1]{reachability-correlations-root-1.0.0}. When $nx^2\to0$, the second factor
+tends to zero. We need to retain this cancellation while differentiating.
+
+\subsection{The ordinary components}
+
+Suppose until further notice that $c\to\infty$ and $x\to0$. Set
+\[
+ \alpha=y^{n-1},\qquad D=-y\,\partial_c .
+\]
+The derivative always holds $n$ fixed, including in graphs on $N=n+1$
+labels at the same $x$. Write $O_D(v)$ for a quantity whose value and
+$D$ derivative are both $O(v)$ in absolute value.
+At either order call a component small if its size is at most $n/20$
+and large otherwise.
+Let $t_N$ be the probability that a specified ordinary vertex is small.
+
+\begin{lemma}\label{lem:large-ordinary}
+For $N=n,n+1$ and $2\le j\le4$,
+\[
+ t_N\sim Dt_N\sim\alpha,\qquad t_{n+1}-t_n=O_D(x\alpha),
+ \qquad P_j(N,x)=(1-t_N)^j+O_D(x\alpha^2).
+\]
+The probability that two specified labels share a small component,
+even weighted by its size, is $O_D(x\alpha^2)$.
+\end{lemma}
+
+\begin{proof}
+We give the derivative details of the small component comparison
+in \cite[Section~11]{reachability-correlations-root-1.0.0}. At a test value of $x$ put
+$b_*=\lfloor1/(3x)\rfloor+1$ and keep this integer fixed throughout
+the local differentiations. Except with probability $e^{-\Omega(n)}$
+one component leaves fewer than $b_*$ outsiders. Indeed, otherwise
+there is a cut with smaller side $j\ge b_*$. If no component exceeds
+half the graph, use one of size at least $b_*$ or collect smaller ones
+until reaching $b_*$. The union bound is at most
+\[
+ \sum_{b_*\le j\le N/2}
+ \left(\frac{eN}{j}e^{-Nx/2}\right)^j=e^{-\Omega(n)}.
+\]
+These exceptions remain negligible compared with $x\alpha^2$ after
+differentiation. The absolute logarithmic derivative under $D$ of a
+configuration of a bounded number of ordinary or oriented graphs of
+order at most $n+1$ is $O(n^2)$, by differentiating each pair weight.
+Powers of $h,y,w$ of nonnegative integer exponent $O(n^2)$ also cost
+at most a polynomial factor, and $\log(1/(x\alpha^2))=o(n)$.
+
+Write $p_k$ for the rooted size mass at order $N$. For $k\le n/20$,
+\[
+ p_k=\binom{N-1}{k-1}y^{k(N-k)}\Pr(G(k,x)\text{ is connected}),
+ \qquad |Dp_k|\le 2k p_k .
+\]
+The boundary contributes $k(N-k)/n$ to the logarithmic derivative.
+Internal connectivity costs at most $y(k-1)/c$, since every open edge
+whose deletion disconnects the graph belongs to every spanning tree.
+Here differentiation of the product law sums the expected changes on
+deleting present edges, with factor $y/c$ in absolute value. The same
+argument bounds the absolute derivative of the probability of any
+specified collection of disjoint components of total size $s$ by
+$2s$ times that probability, counting common boundary pairs once.
+
+By the tree bound,
+\[
+ p_k\le y^{N-1}(4ec\,e^{-0.9c})^{k-1}.
+\]
+Indeed there are $k^{k-2}$ labelled trees for $k\ge2$, and the
+remaining boundary exponent is $(k-1)(N-k-1)$. Thus every fixed
+nonnegative integer moment over small sizes is asymptotic to $\alpha$,
+with the singleton alone giving the leading term also for $Dt_N$.
+The part with $k\ge2$ costs $O(c\alpha^2)$ for each such moment.
+Use $p_2=(N-1)xy^{2N-4}$ and sum the geometric bound from three,
+recalling $\alpha=e^{-(1+o(1))c}$. Multiplication by $(k-1)/(N-1)$
+gives the pair estimate. On passing from $n$ to $n+1$, the mass ratio
+$ny^k/(n+1-k)$ differs from one by $O(kx)$ and has derivative
+$O(k/n)$ under $D$. This proves the asserted comparison of $t_N$.
+
+For $j$ prescribed labels in distinct small components of sizes $k_i$,
+put $s=\sum_i k_i$ and $S=\sum_{i<l}k_i k_l$. The joint mass is
+$L y^{-S}\prod_i p_{k_i}$, where $L$ is the chance that independent
+uniform sets of the given sizes containing their respective roots are
+disjoint. Thus $1-L=O(s^2/n)$ by counting intersections, and
+$D\log(y^{-S})=-S/n$. The error from replacing the joint mass by the
+product, including its derivative, is bounded by
+\[
+ O(xs^3)y^{-S}\prod_i p_{k_i}.
+\]
+Its sum is $O(x\alpha^j)$, since
+$S\le\binom j2+(j-1)(n/20)\sum_i(k_i-1)$ and $-\log y\le2x$.
+The resulting exponential factor is absorbed by the geometric bound.
+
+If some labels share a component and all are small, the union of
+their components has size $s=j+u\le n/5$. It contains a spanning forest
+of $j-1$ trees each with a distinct prescribed label as root. To see
+this, take spanning trees and split along paths between marked vertices
+until there are $j-1$ parts. Choosing the roots and a parent for each
+nonroot gives at most $j s^{u+1}$ possibilities. Apply the derivative
+bound to the actual component partitions before bounding their total
+mass by the forest count. The cost in value and derivative is at most
+\[
+ \sum_{0\le u\le n/5-j}
+  2s\frac{N^u}{u!}\,j s^{u+1} x^{u+1}y^{s(N-s)}
+ =O(x\alpha^j).
+\]
+Indeed $s(N-s)-j(N-1)=u(N-u-2j)-j(j-1)$, and
+$(j+u)^u/u!\le e^{j+u}$. Hence the probability that all $j$ labels
+are small is $t_N^j+O_D(x\alpha^j)$. Inclusion-exclusion gives the
+probability that none is small. Outside the exceptional set these
+labels are then connected, and the remaining connected case costs
+at most the small pair bound, also for the derivative by the component
+estimate. This proves the lemma.
+\end{proof}
+
+\subsection{Differentiating the directed contribution}
+
+Put $A=t_n^2(1-t_n)^2$, so $DA\sim2\alpha^2$. In
+\eqref{eq:transfer}, $\mathbb E[\mathbf1_U y^K]=W(n+1,x)$ by adding
+one label that must miss the component of $a$. Thus
+Lemma~\ref{lem:large-ordinary} gives
+\[
+ F_n(c,0)=-A+\mathbb E[\mathbf1_U h^{K C_{n-K}}]+O_D(x\alpha^2).
+\]
+Indeed $P_4-P_2^2=O_D(x\alpha^2)$ and $W(n,x)=A+O_D(x\alpha^2)$.
+
+The part with $K=k\le n/20$ contributes $O_D(x\alpha^2)$.
+To check this, put $m=n-k$. With the law fixed, differentiation of
+$h^{k C_m}$ costs $O(k)$ since $D\log h=1/(nq)$. For the change of
+law, couple by adding edges in fixed independent uniform directions.
+The strong component is the intersection of the forward and reverse
+search sets, so its increase is bounded by the sum of their increases.
+Each search has mean $1+(m-1)P_2(m,x)$, whose absolute $D$ derivative
+is $O(m y^{m-1})$ by Lemma~\ref{lem:large-ordinary} applied at order
+$m$ with mean parameter $mx$ and chain factor $m/n$. This is uniform
+since $mx\ge19c/20$. The Lipschitz constant of $h^{k v}$ in $v\ge0$
+is $O(kx)$, so changing the law also costs $O(k)$.
+Sum using the size-weighted pair estimate, observing that requiring
+$o$ to be outside the size-$k$ component introduces only a
+parameter-independent label factor.
+
+For the remaining contribution $S$ write
+\[
+ h^{K C_{n-K}}=y^K w^K h^{K(C_{n-K}-1)} .
+\]
+Absorb $y^K$ by adjoining the extra label as above. At order $N=n+1$
+let $J$ be the probability that $a,b$ share a large component
+missing both $o$ and the new label. By the small pair bound and the
+lemma,
+\[
+ J=W(N,x)+O_D(x\alpha^2)=A+O_D(x\alpha^2).
+\]
+To compare $DS$ with $DJ$, we use the largest ordinary component, whose size increases
+weakly under edge addition even if its identity changes. Write $R$ for
+the number outside this component, capped at $b_*$. For $2\le r\le b_*$
+set
+\[
+ B_r=\frac{(N-r)(N-r-1)r(r-1)}{N(N-1)(N-2)(N-3)},\qquad
+ L_r=B_r w^{N-r} \mathbb E h^{(N-r)(C_{r-1}-1)},
+\]
+and set both to zero at $r=0,1$. By label symmetry,
+\[
+ J=\mathbb E B_R+O_D(e^{-\Omega(n)}),\qquad
+ S=\mathbb E L_R+O_D(e^{-\Omega(n)}).
+\]
+Off the exceptional set the unique large component has size $N-R$.
+Of the two required outsiders only $o$ enters the auxiliary graph,
+which explains the order $r-1$. The estimates on exceptional
+configurations in the proof of the lemma apply also to these bounded
+conditional expectations by using independent auxiliary trials.
+
+For $m=r-1$ we have $mx\le1/3$. On the event of a simple directed
+cycle through $o$, count all occupied arcs with tail reachable from
+$o$, and take zero otherwise. The expected count is at most
+\[
+ x\sum_{j\ge3}j(mx)^{j-1}/(1-mx)=O(x).
+\]
+Indeed the expected number of such cycles of length $j$ is at most
+$x(mx)^{j-1}$. Given one, count its $j$ arcs and charge each additional
+arc to a simple path from the last cycle vertex to its tail, followed
+by the arc. The extra arc is either forbidden by reversal or uses a
+fresh pair. The resulting sum over positive lengths is at most
+$jmx/(1-mx)$. The count bounds $C_m-1$ and the number of occupied
+edges whose deletion changes the strong component, since a lost path
+to or from a member must use an arc with reachable tail.
+Consequently changing the law in the expectation defining $L_r$ costs
+$O(x/c)$ under $D$, by the same deletion formula as for connectivity.
+The explicit $h$ power costs $O(x)$ in expectation, and
+$D\log w=2x/(nq)$. With $\omega=w^{n-1}$ we have
+$w^{N-r}=\omega(1+O(x))$ since $r=O(1/x)$.
+It follows that $|DL_r|=O(x\omega B_r)$ at fixed $r$.
+
+For the change in the law of $R$ we claim
+\[
+ L_r-L_{r-1}\le \omega(1+O(x))(B_r-B_{r-1})\qquad(2\le r\le b_*).
+\]
+The case $r=2$ is exact with factor $\omega$. For $r\ge3$, delete a
+nonroot vertex in the auxiliary graph. The strong component can only
+shrink, so the expectation in $L_{r-1}$ is at least the one in $L_r$
+minus $(1-h)\mathbb E(C_{r-1}-1)=O(x^2)$, accounting for the extra
+unit in the exponent multiplier. Also $1-w=O(x^2)$. Hence the
+additional cost in the increment is $O(\omega x^2 B_{r-1})$.
+This gives the claim since $b_*=o(n)$ and
+\[
+ \frac{B_{r-1}}{B_r-B_{r-1}}=
+ \frac{(N-r+1)(r-2)}{2(N-2r+1)}=O(r).
+\]
+In the common coupling $R$ decreases weakly with $c$, so
+$D\Pr(R\ge r)\ge0$. Expanding the expectation in successive increments
+therefore gives
+\begin{align*}
+ DS
+ &=\mathbb E[(DL)_R]+\sum_{r=2}^{b_*}(L_r-L_{r-1})D\Pr(R\ge r)
+     +O(e^{-\Omega(n)})\\
+ &\le \omega(1+O(x))DJ+O(x\alpha^2)
+  =\omega DA+O(x\alpha^2).
+\end{align*}
+In particular,
+\[
+ DF_n(c,0)\le -(1-\omega)DA+O(x\alpha^2)<0
+\]
+eventually, since $(1-\omega)/x\ge(1-e^{-(n-1)x^2})/x\to\infty$.
+This proves the positive slope along every sequence with diverging
+mean and vanishing density.
+
+\subsection{Densities bounded away from zero}
+
+We now drop the assumption that $x\to0$.
+We recall the cut expansion of \cite[Section~6]{reachability-correlations-root-1.0.0} and explain
+its use on any fixed $[\epsilon,1]$, $0<\epsilon<.48$. Put $k=2n-3$.
+Uniformly on this interval,
+\[
+ \Delta_n(p)=(2p-1)y^k+q^{n-1}+E_n(p),\qquad
+ |E_n(p)|=O_\epsilon(n^2 y^{3n-9}).
+\]
+In the proof there replace $19/25$ by $y$. For separating cuts with
+both sides of size at least three, reflection and the smaller size
+$3+j$ give the bound on the sum denoted there by $V_n$,
+\[
+ V_n\le n^2\sum_{j\ge0}
+ \frac{(n y^{n/2-3})^j}{(j+2)!}=O_\epsilon(n^2),
+\]
+since the extra boundary exponent is $j(n-6-j)\ge j(n/2-3)$.
+The remaining size-one and size-two cut counts and intersections
+use $q\le y^2$, $2ny^{n-5}<1$ and $12/n+9y^{n+1}<1$,
+all valid eventually. In particular the three leading joint cuts give
+$3y^k$, isolation of $o$ gives $q^{n-1}$, and the squared marginal
+subtracts $4y^{k+1}$.
+
+As suggested in \cite[Section~14]{reachability-correlations-root-1.0.0}, Markov's polynomial
+inequality on subintervals of length $1/n$ suffices here. The degree
+of $E_n$ is at most $n(n-1)$, and $y^{3n-9}$ varies by a bounded factor
+on each such interval. Applying the inequality twice gives
+$|E_n^{(i)}(p)|=O_\epsilon(n^{2+5i}y^{3n-9})$ for $i=1,2$, including
+the endpoints by one-sided intervals. Thus
+\[
+ M_n(p)=y^{1-k}\Delta_n'(p)
+ =\tfrac32-(2n-2)(p-\tfrac12)-(n-1)w^{n-2}+y^{1-k}E_n'(p).
+\]
+The last two terms and their first derivatives are exponentially
+small uniformly, since $w,y$ are bounded away from one.
+
+\begin{proposition}\label{prop:upper}
+For all sufficiently large $n$, $\partial_c F_n(c,0)>0$ on
+$8\le c\le .24n$.
+\end{proposition}
+\begin{proof}
+Along a sequence of counterexamples take a subsequence on which $c$
+has a finite limit or tends to infinity, and $x$ converges.
+At a finite limit, \cite[Theorem~10.1 and Section~15.1]{reachability-correlations-root-1.0.0}
+give uniform convergence of $n\partial_c F_n(c,0)$ on compact
+intervals above one to $D_0'$, positive from eight onwards.
+For $c\to\infty$ and $x\to0$
+the preceding component argument applies. If $x$ has positive limit,
+the formula for $M_n$ gives strict positivity since $p\le .48$.
+Each case contradicts the choice of sequence.
+\end{proof}
+
+\begin{proposition}[Dense maximum {\cite[Theorem~14.1]{reachability-correlations-root-1.0.0}}]\label{prop:dense}
+For all sufficiently large $n$ the derivative $\Delta_n'$ has exactly
+one zero $b_n$ on $[.48,1)$, simple with signs positive then negative.
+Moreover,
+\[
+ b_n=\tfrac12+\frac{3}{4(n-1)}+O(.91^n),\qquad
+ \Delta_n(b_n)\sim\frac{3(3/4)^{2n-3}}{2en}.
+\]
+\end{proposition}
+\begin{proof}
+On $[.48,1]$ one has $w\le .52/.76^2<.91$ and $y\le .76$.
+Thus $M_n$ differs from its linear part by $O(.91^n)$ through one
+derivative. It decreases strictly between opposite endpoint signs,
+and the positive normalizing factor preserves simplicity. Solving for
+the zero gives the location. In the cut expansion at this point,
+$2b_n-1\sim 3/(2n)$ and
+$y^k\sim (3/4)^k e^{-1}$ since
+$(1-1/(2(n-1)))^k\to e^{-1}$. The other terms are $o(y^k/n)$,
+which gives the height.
+\end{proof}
+\section{Putting the slopes together}
+The exterior arguments used the near-zero coefficient estimate of \cite[Section 8]{reachability-correlations-root-1.0.0} and its Section 6 cut counts. We isolate the remaining analytic input. It is stronger in derivative order than Theorem~\ref{thm:fixed} and specific to exclusion.
+
+\begin{lemma}[Compact transfer {\cite[Theorem 10.1 and Proposition 10.2, pp. 22--27]{reachability-correlations-root-1.0.0}}]\label{lem:import}
+For each compact interval $I\subset(1,\infty)$,
+\[
+ \max_{0\le j\le2}\sup_{c\in I}
+ |\partial_c^j\{nF_n(c,0)-D_0(c)\}|=O_I(n^{-1}).
+\]
+\end{lemma}
+This follows by applying the cited expansion through order one in $1/n$ in $C^2(I)$ to joint and marginal failures and subtracting the square of the latter. The order-zero terms cancel, and the value calculation identifies the first coefficient with \eqref{eq:coef}. Section 15.1 of that work separately supplies the shape calculation below.
+
+\begin{proof}[Proof of Theorem~\ref{thm:turns}]
+By Proposition~\ref{prop:sparse} there is one simple minimum through $c=.63$. No sequence of nonpositive slopes can survive in $[.63,1.1]$. Take a subsequential limit of $c$. Below one use Proposition~\ref{prop:sparse} on a fixed compact range. Above one use \cite[Theorem 10.1 and Section 15.1]{reachability-correlations-root-1.0.0}, where $D_0'>0$ near that limit. At one pass to a further limit of $\lambda$ in the extended real line. A finite limit contradicts Theorem~\ref{thm:crit} by compact derivative convergence and strict positivity. Negative infinity contradicts Proposition~\ref{prop:left} even though the limiting slope decays to zero. Positive infinity contradicts Theorem~\ref{thm:move}.
+
+On $[1.1,8]$ we use Lemma~\ref{lem:import}. In brief, select small forward or backward searches at the ends of each failed path by inclusion-exclusion. Two large ends on failure have exponentially small probability in the cutoff by fresh complementary exploration. In a union of selected searches each weak component contains a seed, so the number of arcs pays for all free labels. The resulting contributions are analytic in reciprocal order at zero. At reference graph order $n_0=Dk^2$ for union size $k$, with reciprocal-order radius $1/(2n_0)$, exponential size tails absorb the polynomial costs of Cauchy estimates. This is the extra argument that permits curvature transfer.
+
+For clarity, \cite[Section 15.1]{reachability-correlations-root-1.0.0} gives two simple zeros $\gamma_+,\gamma_-$ of $D_0'$ with
+\[
+ 1.19651<\gamma_+<1.19652,\qquad4.26062<\gamma_-<4.26063.
+\]
+One can verify this step with the accompanying \texttt{limiting.py}. In $z=-\log t$ clear the positive denominator of $D_0'$ as there. For its numerator $\sum a_{ik}z^i e^{kz}$ compute the signs of $\sum_{i\le j,k}a_{ik}j!k^{j-i}/(j-i)!$ through $j=1999$. Nonzero runs start at $12,14,48$ with signs $+,-,+$. From 2000 the frequency 11 term divided by $11^j$ is $3-8j/11+2j(j-1)/121>1$ increasing, and the rest costs at most $19137j^7(10/11)^j<1$ decreasing. Dividing by the last power of the first run and differentiating removes one variation, so Rolle's theorem gives at most two positive zeros counting multiplicity. The opposite signs at the two pairs of rational endpoints in the cited calculation follow by enclosing $X=e^z$ at each rational endpoint in $z$ between its degree-140 series and that sum plus twice its next term, since successive omitted ratios are below $6/142$. Take powers of this enclosure for $X^k$, bound the signed monomials and convert by $c=zX/(X-1)$.
+
+Thus on sufficiently small disjoint closed brackets about the two roots, curvature has fixed strict sign bounded away from zero. The slopes at each pair of ends are opposite, and on the closed complement of the bracket interiors the slope stays away from zero. Transfer gives one simple turn per bracket and no others there. Propositions~\ref{prop:upper} and~\ref{prop:dense} meet at $c=.24n$ and give just the last maximum. All exclusions include the joins for every sufficiently large order.
+
+The middle locations in $p$ are $2\gamma_\pm/n+O(n^{-2})$ by the mean value theorem. Their heights are $D_0(\gamma_\pm)/n+O(n^{-2})$, respectively positive and negative to leading order. The sparse minimum has size $O(n^{-3})$, the dense maximum is exponentially small, and the endpoints give zero and an exponentially small value by the cut estimate. This recovers the global conclusion of \cite[Theorem 1.4]{reachability-correlations-root-1.0.0}.
+\end{proof}
+
+\paragraph{Limits of the argument.}
+The conjecture of four simple turns for every $n\ge26$ remains open. Our proof makes no finite interpolation between the eventual result and known small orders. It also gives no turn count for positive reciprocity. A sharper comparison would measure the first reciprocal correction all the way into the critical window. The compact convergence of mixed derivatives only identifies its absence on the leading scale.
+
+\paragraph{Reproduction.}
+The arithmetic supporting Sections~\ref{sec:low} and~\ref{sec:high} is part of the proof. From this article’s directory, find the ten programs in \texttt{verification/code/} and their full transcripts in \texttt{verification/results/}. The pair for \texttt{limiting.py} comes from the original preprint. Run \texttt{negative.py} and \texttt{positive.py} with python-flint at their built-in precisions. Run \texttt{ordinary.py}, \texttt{lower.py} and \texttt{tail.py} with \texttt{BITS=128} in the same directory. Use Python with assertions enabled and check the printed interval endpoints against the bounds in the text. The rational checks are in \texttt{recheck\_profile.py} and \texttt{limiting.py}. The symbolic checks \texttt{coeff.py} and \texttt{move\_checks.py} use SymPy. With Python 3.14.10, python-flint 0.9.0 (FLINT 3.6.0) and SymPy 1.14.0 as applicable, in a fresh directory save each successful standard output under its program name with extension \texttt{.txt}. Run \texttt{margins.py} with the output directory as argument. It checks the stronger printed lower bounds in Appendices~\ref{app:low} and~\ref{app:high} using exact rational subtraction of the printed radii. Compare all ten outputs with the reference files. The program assertions alone in the large-drift calculation would be insufficient.  The core numerical comparisons can be read as follows. The first line is before external debits. The others include the indicated analytic losses.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Drift & Enclosed lower bound & Remaining check\\\midrule
+$\lambda\le0$ & scaled sum $>.4$ & subtract less than $.013$\\
+$[0,25/8]$ & $B_+>.3$ & all 1600 subintervals\\
+$[25/8,8]$ & $P>21.3296$, $J'>-18.322$ & add the bounds\\
+$[8,\infty)$ & $P>20.2186$, $J'>-18$ & include both saddle tails\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent These computations assume correct arithmetic and libraries. In particular, the analytic bounds between nodes and outside the integration ranges are essential.
+\appendix
+\section{Certification through drift 25/8}\label{app:low}
+We use the notation of Section~\ref{sec:low}.
+\subsection{Two estimates for the finite calculations}
+
+The finite tests below use strict ball comparisons with exact
+rational recurrences for the pairing counts. They rely on Arb for
+enclosing the nodes, weights, special functions and arithmetic.
+The analytic error estimates apply to each fixed real parameter
+in the indicated interval.
+
+Write \(f_j=[z^j]f(z)\) and \(f_{\le k}(z)=\sum_{j=0}^k f_j z^j\).
+From \eqref{eq:excursion-series} and \eqref{eq:pairing},
+\[
+ f_{d+1}=\frac{C_d}{2^{3d/2}\Gamma(3d/2)}
+ \le e_d:=\frac{D_d}{2^{3d/2}\Gamma(3d/2)}\quad(d\ge1).
+\]
+We use \(D_0=1\), \(D_d/D_{d-1}=(6d-1)(6d-5)/(24d)\)
+and \(C_d=D_d-d^{-1}\sum_{j=1}^{d-1} j C_jD_{d-j}\).
+Since \(e_1,e_2<1\) and for \(k\ge2\)
+\[
+ \frac{e_{k+1}}{e_{k-1}}
+ =\frac{(6k-5)(6k-1)(6k+1)(6k+5)}
+ {1728k(k-1)(k+1)(3k-1)(3k+1)}
+ \le \min\left\{\frac1{8k},\frac1{12(k-1)}\right\},
+\]
+the two parity sequences \(e_{1+2j},e_{2+2j}\) are each bounded by
+both \(1/(16^j j!)\) and \((j+1)/(24^j j!)\).
+Indeed the inequalities follow by expansion, and for the second
+induction \(1/(12(2j-1))\le(j+1)/(24j^2)\) for \(j\ge1\).
+With \(Z=|z|\), \(y=Z^2/24\), we obtain for \(f\) and its truncations
+\[
+ |f(z)|\le (1+Z)^3\min\{e^{Z^2/16},(1+y)e^y\}.
+\]
+
+For an \(N\)-point Gauss--Legendre rule on a panel of length \(d\),
+suppose the integrand has analytic extensions of modulus at most
+\(A\) on disks of radius \(\eta\) about each point of the panel.
+An absolute error bound is
+\begin{equation}\label{eq:gausserror}
+ \frac{d A(d/\eta)^{2N}}{(2N+1)\binom{2N}{N}^2}.
+\end{equation}
+Indeed the rule integrates the Hermite interpolant matching values and
+first derivatives at the nodes. The interpolation remainder is bounded
+by \(A\eta^{-2N}\) times the squared monic node polynomial by Cauchy's
+estimate. The integral of that square is
+\(d^{2N+1}/((2N+1)\binom{2N}{N}^2)\) by the Legendre norm.
+We take \(N=40\) throughout this section.
+
+\subsection{A compact interval for the nonpositive half-line}
+
+Set \(\beta=1/(1-\lambda)\), \(\alpha=1-\beta\),
+\(t=\beta^2 r^2\), \(u=\beta^2 s^2\). The size measure becomes
+\(\beta p(r)\,dr\), where
+\[
+ p(r)=2f(\beta^3 r^3)
+   \exp\bigl(-(\alpha^2r^2+\alpha\beta^3r^4+\beta^6r^6/3)/2\bigr).
+\]
+Use the local variables
+\begin{align*}
+ X&=r^2,\quad Y=s^2,\quad U=X+Y,\quad V=XY,\quad
+ M=\alpha+\beta^3 U/2,\\
+ D&=\alpha+5\beta^3 U/4,\quad L=\beta^3VM,\quad E=e^{-L},
+ \quad I(L)=\int_0^1 e^{-qL}\,dq .
+\end{align*}
+In \eqref{eq:lownegative}, \(Q(h)=\beta UM\), \(F=E\) and
+\(1-F=LI(L)\). This gives exactly
+\begin{align*}
+ \beta^{-6} B_- &=
+ \int_0^\infty p(r)X^3(\alpha+\beta^3X/2)\,dr
+ -\int_0^\infty\!\!\int_0^\infty p(r)p(s)G(r,s)\,dr\,ds,\\
+ G&=V\bigl[M\{(\alpha U+\beta^3(X^2+Y^2)/2)I(L)+UD E\}-2E\bigr].
+\end{align*}
+The formula is regular even at \(\alpha=1\).
+
+\paragraph{Truncation.}
+For \(z=\beta^3r^3\ge0\), use
+\(2(1+z)^3e^{-z^2/20}\le10^3\) and \(1/6-1/16>1/10\).
+Hence \(p\le10^3\), and \(p(r)\le10^3 e^{-r^2/8}\) for \(r\ge4\).
+Indeed either \(\alpha\ge1/2\) or \(z^2/20\ge r^2/8\) there.
+Bounding each variable by \(\max(1,r,s)\) gives
+\(|G|\le100(1+r^{10}+s^{10})\), also valid for the single multiplier
+with \(s=0\). Integration bounds the mass and tenth moment by
+\(10^4,10^{11}\). Beyond 24 they are below \(10^{-28},10^{-14}\),
+respectively, by continuing \(r^j e^{-r^2/8}\) from 24 with logarithmic
+slope \(-5\) for \(j=0,10\). The union bound therefore charges less
+than \(.001\) for restricting every variable to \([0,24]\).
+
+\paragraph{Quadrature.}
+Take panel endpoints \(0,1/4,1/2,3/4,1\), then multiply by \(5/4\)
+until reaching or passing 24, ending exactly at 24. We claim a
+modulus bound \(10^{26}\) for the two integrands on each disk
+\(|r-x|\le .16\max(1,x)\), \(0\le x\le24\), with \(s\) real
+in \([0,24]\), and likewise on interchanging variables.
+
+If \(x\ge1\), then \(|\arg r|\le\arcsin(.16)\) and
+\(\operatorname{Re} r^6\ge .56|r|^6\). The even powers through six
+have positive real part, so \(|E|,|I(L)|\le1\). For
+\(z=\beta^3|r|^3\), the complex density is bounded by
+\(2(1+z)^3 e^{-.03z^2}<10^4\).
+If \(x<1\), then \(|r|\le1.16\),
+\(\operatorname{Re}r^2\ge-.026\),
+\(\operatorname{Re}r^4\ge-.21\), giving \(|p(r)|<10^4\) directly.
+Both \(|E|\) and \(|I(L)|\) are bounded by the exponential of
+\[
+ .026\alpha\beta^3s^2+.013\beta^6s^4+.105\beta^6s^2
+ \le 1+\alpha\beta^3s^4/2+\beta^6s^6/20 ,
+\]
+by splitting at \(s=2\). Absorbing this exponential into \(p(s)\)
+still leaves a bound \(10^4\) for either product, since
+\(1/6-1/16-1/20>.03\). Substituting 28 for the moduli of \(r,s\)
+in the remaining polynomial factors bounds their sum by \(10^{16}\),
+proving the claim.
+
+With \(\eta\) the minimum radius on each panel, \(d/\eta\le25/16\).
+Apply \eqref{eq:gausserror} one variable at a time, using positivity
+and total weight 24 in the other. The combined quadrature error is below
+\[
+ \frac{(24+2\cdot24^2)10^{26}(25/16)^{80}}
+ {81\binom{80}{40}^2}<.01 .
+\]
+
+\paragraph{Enclosing the sums.}
+Use 80-bit precision and cells \([i/300,(i+1)/300]\) for
+\(0\le i<300\). Subscripts \(-,+\) indicate lower and upper endpoints
+for each of \(\alpha,\beta\) separately, and evaluation there for
+increasing expressions such as \(M,D,L\). Put
+\(z_\pm=\beta_\pm^3r^3\) and
+\(T_\pm=(\alpha_\pm^2X+\alpha_\pm\beta_\pm^3X^2+z_\pm^2/3)/2\).
+For a node of weight \(w_r\), bound \(w_r p(r)\) below and above by
+\begin{align*}
+ l_r&=2w_r f_{\le161}(z_-)e^{-T_+},\\
+ u_r&=2w_r e^{-T_-}
+ \begin{cases}
+ f_{\le161}(z_+)+10^{-4},&z_+\le18,\\
+ (1+z_+)^3 e^{z_+^2/16},&\text{otherwise}.
+ \end{cases}
+\end{align*}
+These follow by positivity and the first parity bound. Indeed at 18
+the omitted series is at most
+\((18^2+18^3)(81/4)^{80}/(80!(1-1/4))<10^{-4}\)
+by summing geometrically.
+
+Use \(l_r X^3(\alpha_-+\beta_-^3 X/2)\) in the single sum.
+In the double sum the signed lower contribution per ordered pair is
+\[
+ 2l_rl_s V e^{-L_+}
+ -u_ru_s V M_+
+ \bigl[(\alpha_+U+\beta_+^3(X^2+Y^2)/2)I(L_-)
+          +U D_+ e^{-L_-}\bigr].
+\]
+Indeed \(I\) and the exponential \(e^{-L}\) decrease. Use
+\(I(L_-)=(1-e^{-L_-})/L_-\) except in the last cell where \(L_-=0\)
+and \(I(0)=1\). Sum one triangle, doubling the strict off-diagonal.
+Only in this double sum omit nodes with \(u_r<10^{-32}\). There are
+fewer than 1000 nodes, their true weighted mass is at most 24000
+and \(|G|<10^{16}\) on the square. The additional error is at most
+\(2\cdot1000\cdot10^{-32}\cdot24000\cdot10^{16}<.001\).
+All quadrature estimates concern the actual analytic functions before
+taking endpoint bounds or dropping nodes.
+
+For example, in cell zero, \(\alpha_-=0,\ \beta_-=299/300\),
+\(\alpha_+=1/300,\ \beta_+=1\). Thus \(T_-=z_-^2/6\),
+\(L_-=(299/300)^6 VU/2\), and the single sum uses
+\(l_r(299/300)^3 X^4/2\). The resulting difference of sums exceeds
+\(.4861987\). All 300 lower enclosures exceed \(.4\).
+The combined external error is less than \(.013\), proving the
+nonpositive part of Proposition~\ref{prop:low}.
+
+\subsection{The convolution estimate at positive drift}
+
+We now bound \eqref{eq:lowpositive}. The error estimates below
+hold for \(0\le\lambda\le13/4\). The finite covering for positivity
+ends at \(25/8\).
+
+\paragraph{Integrands.}
+Put \(t=r^2\), \(q=t(t/2-\lambda)\). To compute \(m,m',m'',S',S''\),
+respectively, integrate
+\[
+ 2f(r^3)e^{\psi_\lambda(t)},\qquad
+ \psi_\lambda(t)=-t^3/24-t(t/2-\lambda)^2/2 ,
+\]
+against \(dr\) with respective multipliers
+\(1,q,q^2-t,t^2q,t^2(q^2-t)\).
+Use \(0\le r\le4\) and replace \(f\) by \(f_{\le881}\).
+For the loss integral in \eqref{eq:lowpositive}, the substitution
+\(t=ph\) in the convolution gives for \(h>0\)
+\[
+ (g*g)(h)=\int_0^1
+ \frac{f((ph)^{3/2})f(((1-p)h)^{3/2})}{\sqrt{p(1-p)}}\,dp .
+\]
+There is no additional power of \(h\). Truncate each factor at degree
+161. The beta integral gives the resulting polynomial \(Y(h^{3/2})\),
+where
+\[
+ Y(z)=\sum_{i,j=0}^{161}
+ f_i f_j\frac{\Gamma((3i+1)/2)\Gamma((3j+1)/2)}
+                  {\Gamma((3i+3j+2)/2)}z^{i+j}.
+\]
+
+For a drift cell \([a,b]\) of width \(d=b-a\), enlarge the interval of
+integration to \([0,2b]\) and raise the factor \(\lambda-h/2\)
+to \(b-h/2\). Throughout this interval, with \(\delta=\lambda-a\),
+\[
+ \psi_\lambda(h)-\psi_a(h)
+ = h\delta(h/2-a-\delta/2)
+ \le 2b\delta(d-\delta/2)\le bd^2 .
+\]
+Thus the upper bound uses \(e^{bd^2}\) times the integral over
+\(0\le r\le\sqrt{2b}\) of
+\[
+ 2rh(b-h/2)e^{\psi_a(h)}Y(r^3),\qquad h=r^2 ,
+\]
+with the absolute error allowance added before multiplication.
+
+\paragraph{Series and tails.}
+For \(Z=|z|\), \(y=Z^2/24\), the second parity bound gives
+\[
+ e^{-y}|f(z)-f_{\le2J+1}(z)|
+ \le \frac{(Z^2+Z^3)(J+1)y^J e^{-y}}
+ {J!\,[1-y(J+2)/(J+1)^2]}
+\]
+when the denominator is positive, by bounding successive ratios.
+For the moments take \(J=440,\ Z\le64,\ y\le4096/24\).
+For the convolution factors take \(J=80,\ Z<17,\ y\le(13/2)^3/24\).
+The respective bounds are \(10^{-55}\) and \(10^{-32}\).
+These comparisons follow by using the maxima indicated, since
+\(y^Je^{-y}\) increases up to \(J\), and bounding \(e^y\) below
+by its Taylor polynomial through degree 400 there.
+
+For the moments the remaining exponential is at most one and the
+multipliers are bounded by \(10^8\). For the convolution the two
+exponentials together cost at most \(e^{h^3/24}\), since
+\(p^3+(1-p)^3\le1\). After division by the respective exponentials
+the factors are bounded by \(10^5\), the beta weight has integral
+\(\pi\), and the outer prefactor is bounded by 200. Hence each
+integrated series error is below \(10^{-18}\).
+For \(r\ge4\), \(t/2-\lambda\ge t/4\). The same majorants bound
+each moment integrand by \(100r^{27}e^{-r^6/32}\), whose integral
+there is below \(10^{-18}\) by logarithmic slope at most \(-100\).
+
+\paragraph{Quadrature.}
+Take panels of length \(1/8\), shortening the last as necessary.
+On disks of radius \(.1\) about the real integration ranges the
+truncated integrands have modulus below \(10^{26}\). To check this
+write \(x=|r|^2\) and let \(l\) be the real drift in the exponent.
+The growth of the series contributes at most \(e^{x^3/24}\) besides
+the polynomial majorants, also for \(Y(r^3)\) by its beta integral.
+For centres below 1 use \(|r|\le1.1\), giving
+\(|\psi_l(r^2)|+x^3/24<12\). Otherwise
+\(|\arg r|\le\arcsin(.1)\), so that
+\[
+ \operatorname{Re}\psi_l(r^2)+x^3/24
+ \le -.095x^3+lx^2/2-.49l^2x<18 .
+\]
+Indeed \(\cos(6\arcsin(.1))=.824768\).
+For \(x\le6.5\), free maximization over \(l\) gives at most
+\(.033x^3\). Above this range take \(l=13/4\) and bound by
+\(-.095x^3+1.625x^2-5x\), whose maximum there is below 18 by
+differentiation. For the moments \(|r|\le4.1\) bounds each of
+\((1+|r|^3)^3(1+x^3/24)\) and the multipliers by \(10^8\).
+For the loss \(|r|<2.65\) gives \(2\cdot10^5\) per series factor
+and 300 for the outer prefactor. Including the beta mass proves
+the claimed disk bound.
+By \eqref{eq:gausserror} the total quadrature error per integral
+is at most
+\[
+ \frac{4\cdot10^{26}(5/4)^{80}}{81\binom{80}{40}^2}
+ <3\cdot10^{-14}.
+\]
+Thus adding a ball of radius \(10^{-12}\) to each integral covers
+all three analytic errors.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:low}]
+Use 96-bit precision and the 400 closed cells
+\([a,b]=[i/128,(i+1)/128]\), \(0\le i<400\). For each one compute
+the upper bound on the loss just described. In each of four equal
+closed subintervals \(A\) with midpoint \(c\), enclose the ordinary
+part \(P=S'-2mm'\) by
+\[
+ P(c)+[-1/1024,1/1024]\,
+ \bigl(S''(A)-2\{m'(A)^2+m(A)m''(A)\}\bigr)
+\]
+using the mean value theorem. Here function values on intervals
+denote ball evaluations of the corresponding moment sums including
+the error radii. Subtracting \(b^2m'(A)/2\) from this enclosure
+gives a lower test for the simpler estimate since \(m'\ge0\).
+It exceeds 1 throughout the cells with \(b\le2\).
+
+For example, the last cell uses \(a=399/128\), \(b=25/8\).
+The loss integrates up to \(r=5/2\) with the final factor
+\(\exp(25/(8\cdot128^2))\), and the four midpoint evaluations use
+\(c=a+(2j+1)/1024\), \(0\le j<4\). After subtracting this common
+loss bound, all four lower endpoints exceed \(.372074662\).
+Over all 1600 subintervals the strict test \(B_+>.3\) succeeds.
+Together with \eqref{eq:lowpositive} and the preceding nonpositive
+estimate this proves the proposition.
+\end{proof}
+\section{Certification from drift 25/8 onwards}\label{app:high}
+We use the notation of Section~\ref{sec:high}.
+\subsection{A bound on the excursion series}
+
+Completing the square in \eqref{eq:ordinary-density} gives
+\[
+ \nu_a(dt)=\frac{A(t)}{\sqrt{2\pi t}}e^{-t(t/2-a)^2/2}\,dt,\qquad
+ A(t)=\sqrt{2\pi}\,f(t^{3/2})e^{-t^3/24}.
+\]
+We need the first two terms of $A$ with explicit errors.
+
+\begin{lemma}\label{lem:amplitude}
+For $t>0$ we have $e^{-t^3/24}\le A(t)\le 1+.63t^{3/2}+t^3/2$.
+For $t\ge4$ we have
+\[
+ -96/t^3\le A(t)-(t^3/2-2)\le48/t^3 .
+\]
+\end{lemma}
+\begin{proof}
+Set $y=t^3/24$ and write
+\[
+ A(t)=e^{-y}\sum_{k\ge0}b_k\frac{y^{k/2}}{\Gamma(1+k/2)} .
+\]
+Here $b_0=1$, $b_1=\pi\sqrt3/2$, and by \eqref{eq:excursion-series},
+for $d=k-1\ge1$,
+\[
+ b_k=\frac{\sqrt{2\pi}\,C_d\,24^{k/2}\Gamma(1+k/2)}
+               {2^{3d/2}\Gamma(3d/2)} .
+\]
+We first prove
+\begin{equation}\label{eq:high-coeff}
+ 3k-1-\frac4{k+2}\le b_k\le3k-1\qquad(k\ge2).
+\end{equation}
+Let $B_k$ denote the same coefficient with the connected pairing count
+$C_d$ replaced by the total normalized count $D_d$ of \eqref{eq:pairing}.
+Stirling's formula gives $B_k/k\to3$. The gamma recurrence gives
+\[
+ r_k=\frac{B_{k+2}}{B_k}
+ =\frac{12(k+2)c(k)c(k+1)}{(3k-3)(3k-1)(3k+1)},\qquad
+ c(d)=\frac{D_d}{D_{d-1}}=\frac{(6d-1)(6d-5)}{24d}.
+\]
+Write $U_k=3k-7/12$, $l_k=U_k-1/k$ and define
+\[
+ F(k,i)=\frac{D_iD_{k-1-i}}{D_{k-1}},\qquad
+ G(k)=\sum_{i=1}^3 F(k,i)+\frac{k}2 F(k,4).
+\]
+The four rational comparisons used for $k\ge30$ are
+\[
+ \begin{gathered}
+ r_k U_k\ge U_{k+2},\qquad r_k l_k\le l_{k+2},\\
+ l_k(1-G(k))\ge 3k-1-4/(k+2),\\
+ U_k\{1-F(k,1)(1-G(k-1))\}\le 3k-1 .
+ \end{gathered}
+\]
+For reproducibility, \texttt{coeff.py} reduces each difference with
+the larger side first and checks nonnegative coefficients of numerator
+and denominator in $k-30$, with denominators positive at zero by their displayed factors. For
+$2\le k\le29$ it checks \eqref{eq:high-coeff} directly by
+$C_d=D_d-\sum_{i=1}^{d-1}i C_iD_{d-i}/d$ and
+$3.14159<\pi<3.14160$. An alternative exact check in
+\texttt{recheck\_profile.py} uses Machin's formula and forward
+differences of the four numerators after clearing positive denominators.
+
+The first two comparisons give $l_k\le B_k\le U_k$ by taking ratios
+to infinity along each parity. For the last two, $F(k,i)$ counts in
+expectation the separated subsets of $2i$ labelled vertices in a
+uniform pairing. Each component has even order. Since $c$ increases,
+$F(k,i)$ decreases up to the midpoint. A union bound through
+$i=\lfloor(k-1)/2\rfloor$ gives $1-C_d/D_d\le G(k)$ for $k\ge29$.
+Conversely, a separated pair of vertices with a connected remainder
+is counted exactly once for $k\ge30$ and the pair itself is connected.
+This gives $1-C_d/D_d\ge F(k,1)(1-G(k-1))$ and proves
+\eqref{eq:high-coeff}.
+
+The sum with $b_k$ replaced by one is
+$W(y)=1+\operatorname{erf}(\sqrt y)$, as follows by differentiating
+the odd part after multiplication by $e^{-y}$. For $k\ge2$ the bound
+$b_k\le3k$ gives at most $6yW(y)$ by shifting the index by two.
+Together with the first two terms this proves the global bounds.
+Using $3k-1$ for all indices gives
+$(6y-1)W(y)+6\sqrt{y/\pi}\,e^{-y}$.
+Correcting the initial two terms adds
+$e^{-y}(2+(b_1-2)\sqrt y/\Gamma(3/2))$.
+By \eqref{eq:high-coeff} the remaining deficit is at most $2W(y)/y$,
+again by an index shift. For $y\ge8/3$ the inequality
+$\operatorname{erfc}(\sqrt y)\le e^{-y}/\sqrt{\pi y}$ shows that the
+Gaussian term covers the loss from replacing $W$ by two in the lower
+bound. For the upper bound $y(2+4.21\sqrt y)e^{-y}<2$ by monotonicity
+from $8/3$. Thus the errors about $12y-2$ lie between $-4/y$ and $2/y$.
+\end{proof}
+
+\subsection{Closed drift intervals through eight}
+
+We give the arithmetic details of the proof of
+Proposition~\ref{prop:high}. All interval computations in this section
+use 128-bit Arb balls. The bounds below use the lower endpoints of the
+reported enclosures, including where a program tests a weaker threshold.
+The rational checks of error allowances are in
+\texttt{recheck\_profile.py}.
+
+\paragraph{Ordinary integrals.}
+Write $I_j=\int t^j\,\nu_a(dt)$ for $0\le j\le4$. We use
+\[
+ \begin{aligned}
+ m&=I_0, & m'&=I_2/2-aI_1,\\
+ S'&=I_4/2-aI_3, & V&=I_4/4-aI_3+a^2I_2,\\
+ R_0&=I_4-8a^2I_2+16a^4I_0 .
+ \end{aligned}
+\]
+In \texttt{ordinary.py} take $a_0=(2i+1)/32$ for $0\le i<128$ and
+$a=a_0+h$, $|h|\le1/32$. The degree-12 Taylor model of each integral
+uses the coefficients of $e^{hQ_{a_0}(t)-th^2/2}$, given by
+\[
+ v_{-1}=0,\quad v_0=1,\quad
+ (k+1)v_{k+1}=Q_{a_0}(t)v_k-tv_{k-1}.
+\]
+Integrate $t^jv_k$ against $\nu_{a_0}$ in $r=\sqrt t$ on $[0,9/2]$
+with 72 equal panels and the 48-point Gauss--Legendre rule on each.
+Truncate $f(r^3)$ after degree 1681 in its argument. The rule uses
+$r=(2j_0+1+x)/32$ on panel $j_0$ numbered from zero, with node $x$
+on $[-1,1]$ and weight divided by 16 to include $dt/\sqrt t=2\,dr$.
+Nodes, weights and series coefficients are enclosed by ball arithmetic.
+
+We justify a radius $10^{-14}$ for each integrated coefficient.
+On the complex disk of radius $1/16$ about any real point of the
+integration interval put $r=\sqrt X e^{i\theta}$. Then $X\le21$.
+By positivity and Lemma~\ref{lem:amplitude} the truncated $f$ is
+bounded by $5000e^{X^3/24}$. After absorbing this exponential, the
+logarithm of the exponential bound at $a_0$ is at most
+\[
+ -X(X/2-a_0)^2/2+(3X^2+a_0^2)/256<6 .
+\]
+Indeed $1-\cos(k\theta)\le k^2\sin^2\theta/2$ for even $k$, and
+$X\sin^2\theta\le1/256$ in the terms of degrees six and two.
+Cauchy's estimate on $|h|=1/32$ gives
+$|v_k|\le e^{13}32^{12}$ since $|Q_{a_0}|\le21(21/2+8)$.
+Including $2X^j$ bounds the modulus by $10^{38}$. The disk radius
+equals the panel length, so \eqref{eq:gausserror} gives total error
+at most
+\[
+ \frac{4.5\cdot10^{38}}{97\binom{96}{48}^2}<10^{-18}.
+\]
+On the real interval $y=t^3/24\le347$. Pairing indices $2j,2j+1$
+from $j=841$ in the series for $A$ bounds each pair by
+$200(j+1)e^{-y}y^j/j!$ using $\Gamma(j+3/2)\ge j!$.
+The bound increases in $y$ and the ratio in $j$ is below $.42$.
+The sum is below $10^{-80}$, which covers the truncation within the
+stated radius even after the coefficient and moment factors.
+
+For the remaining drift powers apply Cauchy's estimate on $|h|=.75$.
+At real $t$ the square exponential has modulus at most
+$e^{t(\operatorname{Im} h)^2/2}$. The total omitted part on $[0,9/2]$ is at most
+\[
+ 45000\cdot21^j e^{21(.75)^2/2}\,24^{-13}\frac{24}{23}.
+\]
+For real $a\le8$ the tail beyond $9/2$ is below $2\cdot10^{-13}$,
+since its integrand is bounded by
+\[
+ 2r^8(1+.63r^3+r^6/2)e^{-r^2(r^2/2-8)^2/2},
+\]
+whose logarithmic derivative is below $-100$ there. Together the last
+two errors cost less than $\eta 21^j$, $\eta=2\cdot10^{-11}$.
+Combine all polynomial expressions before evaluating on the full
+displacement ball. To cover these last errors use radius $.002$ for
+each expression. Indeed $I_j\le45001\cdot21^j$ and the error in $m'$
+is at most $\eta(21^2/2+8\cdot21)<8\cdot10^{-9}$. Thus twice the
+product error in $mm'$ costs less than $.0015$, while the linear
+errors are bounded by $\eta(21^4+8\cdot8^2\cdot21^2+16\cdot8^4)$.
+For $m(0)<2$ the first cell suffices with radius $10^{-6}$.
+
+In the order $4a^2+3-m$, $8.2a+3-m'$, $9a^3+20-V$,
+$160a^3+100-R_0$, $m'-7a$, $P(a)$, the lower endpoints exceed
+\[
+ .8788,\qquad 1.2405,\qquad 9.3050,\qquad 50.5010,\qquad
+ 1.1552,\qquad 21.3296 .
+\]
+The last two tests start at $i=32$ and $i=50$, respectively.
+
+\paragraph{Directed integral.}
+In \texttt{lower.py} use $L\in[i,i+1]/32$, $100\le i<256$.
+Use $t=Lr^2$ for $0\le r\le1$ and $t=Lp$ for $1\le p\le3$.
+The respective density factors are
+\[
+ \frac{A(t)}{\sqrt{2\pi}}e^{-t(t/2-L)^2/2}
+ \quad\text{times}\quad 2\sqrt L\quad\text{or}\quad\sqrt{L/p}.
+\]
+Use closed panels of width $1/512$ and sum lower endpoints times
+the width. In \eqref{eq:secant-high} use the upper bounds
+\eqref{eq:high-moments} in $W,N$ and for $m$ throughout, since
+$q\le0$. In $h$ use $m'\ge7a$ where $a\ge2$ is certified and zero as
+lower bound otherwise. Bound the secant also by $t$, using $t$ alone
+when $a$ may vanish. Cap this lower estimate of $D$ at zero from above.
+In the first line of \eqref{eq:signed-high} use only the bound 2 on
+$B$ when $b\le1/4$ is possible. In both nonpositive estimates use
+the upper bound on $A$ from Lemma~\ref{lem:amplitude}, choosing the
+sharper formula whenever $t\ge4$ is certified. For $p\ge2$ we have
+$t\ge6.25$ and use the positive lower bound $t^3/2-2-96/t^3$.
+Beyond $3L$ the contribution is nonnegative. The combined minimum
+over all 156 drift cells exceeds $-18.322$.
+
+\subsection{Uniform estimates from eight to infinity}
+
+For $L\ge8$ put $\delta=(2L^3)^{-1/2}$ and $s=1/32$. The calculation
+in \texttt{tail.py} uses the whole interval $0\le\delta\le s$ after
+cancelling small powers of $\delta$ analytically. We describe the
+cancellation first, since the separate terms of $P$ grow without bound.
+
+\paragraph{Saddle contribution to the ordinary moments.}
+On $t\ge L$ set $p=t/(2L)$ and $y=(t/2-L)\sqrt t$. Then
+$(p-1)\sqrt p=\delta y$ and $p\ge1/2$.
+Write $\mathcal E$ for integration against the standard Gaussian
+density on $y\ge-1/(2\sqrt2\delta)$ without renormalization.
+Since $dt/\sqrt t=2\,dy/[L(3p-1)]$, the measure becomes $4L^2$
+times this Gaussian measure times
+\[
+ H_0=\frac{2A(t)}{4L^3(3p-1)}
+     =T_3-\delta^2 T_0+\xi,\qquad
+ T_\alpha=\frac{2p^\alpha}{3p-1}.
+\]
+Lemma~\ref{lem:amplitude} gives $|\xi|\le12\delta^4 T_{-3}$ and
+$H_0\le T_3$. Define
+\[
+ \begin{aligned}
+ M&=\delta^{-2}(\mathcal E H_0-1),\\
+ D_*&=\delta^{-3}(\mathcal E[y\sqrt p\,H_0]-2\delta),\\
+ C&=\delta^{-3}\mathcal E[y\sqrt p\,(p^2-2)H_0].
+ \end{aligned}
+\]
+Using $Q_L(t)=2L^2\delta y\sqrt p$, the contributions to $m,m',S'$
+are respectively
+\[
+ 4L^2+2M/L,\qquad 8L+2D_*/L^2,\qquad 64L^3+8(C+2D_*).
+\]
+Those to $V/L^3$ and $R_0/L^3$ are bounded above by
+$8\mathcal E[y^2 T_4]$ and
+$32\mathcal E[y^2(T_4+2T_3+T_2)]$, using $p-1=\delta y/\sqrt p$.
+
+To enclose these integrals set $\sigma=\delta y$.
+On $|p-1|=.58$ we have $|(p-1)\sqrt p|\ge.58\sqrt{.42}>3/8$.
+By Rouch\'e's theorem the branch through $p=1$ is analytic for
+$|\sigma|\le3/8$, and $|T_\alpha|\le128$ for $0\le\alpha\le11/2$.
+In the coefficient integral substitute
+$d\sigma=(3p-1)\,dp/(2\sqrt p)$ to get
+\[
+ [\sigma^k]T_\alpha=\binom{\alpha-1-k/2}{k}.
+\]
+Let $g_i$ be the full standard Gaussian moment of order $i$.
+For $\mathcal E[y^jT_\alpha]$ with powers below $d$ subtracted
+and the result divided by $\delta^d$, the program uses
+\[
+ \sum_{k=d}^{21}\binom{\alpha-1-k/2}{k}g_{k+j}\delta^{k-d}
+ \qquad(0\le j\le2,\ 0\le d\le3).
+\]
+Here the subtractions refer to full Gaussian moments. They give
+exactly the indicated cancellations. Indeed $T_3(0)=1$, the linear
+coefficients of $T_{7/2}$ and $T_{11/2}$ are 2 and 4, and odd moments
+vanish. For the terms from $-\delta^2 T_0$ decrease the divisor
+exponent by two.
+
+Each sum has an error allowance $10^{-4}$. On $|\delta y|\le.30$
+the geometric ratio for Cauchy's bound is at most $.8$. The integrated
+remainder after division costs at most
+\[
+ 640(8/3)^{22}s^{19}\,23!!<.000013
+\]
+by the absolute Gaussian moments through order 24. Outside this
+range put $Y=.30/\delta\ge9.6$. The full polynomial of degree 21
+before division has modulus at most $22\cdot128(|y|/Y)^{21}$.
+The true function where defined is bounded by
+$4(1+|\delta y|)^6\le100(|y|/Y)^{21}$ since $p\le1+|\delta y|$.
+Thus both tails together cost at most
+\[
+ 2\cdot3000(Y/.30)^3Y^2 e^{-Y^2/2}/7<10^{-8}.
+\]
+Here $Y-23/Y>7$ bounds the logarithmic decay rate from below and the
+displayed bound decreases in $Y$. This covers extending the polynomial
+to the whole line across the left endpoint of the physical integral.
+
+Enclose the errors from $\xi$ separately. Integrate $T_{-3}$ times
+$1,|y|\sqrt p,|y(p^2-2)|\sqrt p$ against the Gaussian on $[-9,9]$,
+multiplying by $12s^2,12s,12s$, respectively. Retaining $p^2-2$
+in the last estimate bounds the error after cancellation.
+Use 1800 closed equal panels with range enclosures times their
+lengths. First enclose $p$ by $1+[0,s]y[0,\sqrt2]$, then substitute
+once more into $p=1+\delta y/\sqrt p$ and use its lower endpoint in
+$T_{-3}$. Outside this range $T_{-3}\le32$ and $p\le1+|y|$, so
+the integral of $1000(1+|y|)^4$ against the Gaussian on $|y|>9$
+bounds each scaled error there and is less than $10^{-6}$.
+
+\paragraph{The region $t\le L$.}
+Set $w=L\sqrt t$, $z=\delta^2w^2\le1/2$ and $u=w^2(1-z)$, so
+$q=-u/L$. In these local variables the measure is $f_0(w)\,dw/L$,
+where
+\[
+ f_0(w)=\frac{2}{\sqrt{2\pi}}A(w^2/L^2)e^{-w^2(1-z)^2/2}.
+\]
+Write $x,h,y_0,v$ for the integrals against $f_0(w)\,dw$ on
+$[0,L^{3/2}]$ with multipliers $1,u,uw^4,u^2$, respectively.
+In $R_0$ use $(1-z^2)^2\le1$. Thus with $m_0=2M+x$, $d_0=2D_*-h$
+the two regions give
+\[
+ \begin{aligned}
+ m&=4L^2+m_0/L,\qquad m'=8L+d_0/L^2,\\
+ P&=8C-16m_0+8h-4\delta^4 y_0-4\delta^2m_0d_0 .
+ \end{aligned}
+\]
+The additions to the upper bounds for $V/L^3$ and $R_0/L^3$ are
+$v/512^2$ and $16x$.
+
+For the directed term divide \eqref{eq:secant-high} by $L$ and put
+$\alpha=1-2z=(L-t)/L$. The ordinary bounds \eqref{eq:high-moments},
+once verified for all $a\ge0$, bound $m(a)/L^2$, $V(a)/L^3$ and
+$N/L^{3/2}$ at $a=L-t$ by
+\[
+ \begin{gathered}
+ m_*=4+3/64,\qquad V_*=9+20/512,\\
+ N_*=\sqrt{V_*}+\sqrt{160+100/512+8(8.2+3/8)} .
+ \end{gathered}
+\]
+Through $w=12$ we have $\alpha>1/2$, so $a\ge2$. Using
+$m'(a)\ge7a$ gives
+\[
+ \frac{D(L,t)}L\ge E(7\alpha-um_*)
+ -N_*\sqrt{V_*+u^2m_*/512}\,\frac{1-E}{4\alpha^2},
+ \qquad E=e^{-4w^2\alpha^2}.
+\]
+On $[0,12]$ use 12000 closed equal panels with the global bounds on
+$A$ at $0\le w/L\le w_{\mathrm{upper}}/8$, enclosing each integrand over
+the full panel and multiplying by $.001$. In the last denominator
+take the lower endpoint of $\alpha$.
+
+For the remaining range drop $7\alpha$, bound $E$ multiplying the
+negative term by one and the secant factor by $w^2$. For each ordinary
+integrand and for the magnitude of this negative estimate times $f_0$,
+a majorant is
+\[
+ 500w^6(1+(w/8)^6)e^{-\beta w^2},\qquad
+ \beta=\begin{cases}
+ 9/32,&12\le w\le16,\\
+ 1/8,&16<w\le L^{3/2}.
+ \end{cases}
+\]
+Indeed $u\le w^2$, $N_*<20$, $A(w^2/L^2)\le2(1+(w/8)^6)$, and
+$z\le1/4$ through 16. The logarithmic decay rate exceeds three on
+each piece and the sum of the two initial values is below $.007$.
+Add $[0,.01]$ to each ordinary integral and subtract $.01$ from
+the directed lower bound.
+
+The ordinary calculation, using $s$ in place of $\delta$ in the
+negative term $-4\delta^4y_0$, gives
+\[
+ m_0<0,\quad |d_0|<4,\quad V/L^3<9,\quad R_0/L^3<160,\quad P>20.2186 .
+\]
+This completes \eqref{eq:high-moments} and the lower bound on $m'$,
+independently of the directed calculation. The latter now gives
+\[
+ \int_0^L D(L,t)\,\nu_L(dt)>-7.0651 .
+\]
+
+\begin{proof}[Conclusion of Proposition~\ref{prop:high}]
+It remains to bound the directed part for $L\ge8$ and $t\ge L$.
+Return to the saddle variables. On $p\ge3/4$, use the reference
+integrand obtained by taking $H_0=T_3$ and $B(-b,t)=1/(t+b)$
+in $4L^2 H_0 q B(-b,t)$. It equals
+\[
+ \frac4\delta y K(p),\qquad
+ K(p)=\frac{2p^{7/2}}{(3p-1)(4p-1)} .
+\]
+Here $pK'(p)/K(p)=7/2-3p/(3p-1)-4p/(4p-1)>0$.
+For $y<0$ the magnitude of the possible loss is at most the reference
+magnitude times $1+192\delta^2$, by $H_0\le T_3$,
+$b\ge L/2$, $t+b\le3L$ and \eqref{eq:signed-high}.
+For $y>0$ we have $p\ge1$ and $H_0\ge(1-2\delta^2)T_3$.
+The additional relative loss in \eqref{eq:signed-high} is at most
+$2/[b(t+b)^2]\le\delta^2$. Pair opposite Gaussian arguments.
+Since $K(1)=1/3$, bounding $K$ by this value from above for the
+negative side and from below for the positive side gives a paired
+contribution at least
+\[
+ -\frac{4\cdot195\delta}{3\sqrt{2\pi}}>-3.25 .
+\]
+Unpaired positive arguments can be discarded. On $1/2\le p<3/4$
+we have $D\ge-L^2$ by $q\ge-L^2/2$ and $B\le2$, while
+$H_0\le4$ and $|y|\ge\sqrt3/(8\delta)$. The loss is at most
+$16L^4e^{-3/(128\delta^2)}<.001$, decreasing from $L=8$.
+Together with the small region this gives $J'>-18$ and finishes
+the proof.
+\end{proof}
+\section*{Contributions and AI use}
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The human maintainer observed the nonnegative multiplier product in the critical slope argument and suggested reorganizing the positive-drift estimate. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. The limiting derivative calculation reuses the program and output of the original preprint. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. The numerical checks share arithmetic libraries and a computing environment. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+
+\begin{samepage}
+{\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\
+Corrections and attribution. \href{mailto:corrections@lemmarc.org}{corrections@lemmarc.org}\par}
+
+\end{samepage}
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

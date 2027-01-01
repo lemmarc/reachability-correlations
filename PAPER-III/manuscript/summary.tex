@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Approximating Marked Reachability Across Critical Graph Orders},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.0.0}}
+\pagestyle{empty}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\noindent{\LARGE Approximating Marked Reachability\\Across Critical Graph Orders\par}
+\noindent Lemmarc · Scientific summary · Version 1.0.0 · January 1, 2027\par
+\smallskip\hrule\medskip
+
+\paragraph{Question.}
+Orient each edge of $G(n,2c/n)$ independently and uniformly. For a root $a$, a second terminal $b_0$ and $r$ other distinct labels, how likely are the first $j$ labels to communicate with $a$ in both directions? How likely is $a$ to reach $b_0$ with each of those labels on some directed walk between the terminals? Different walks may be used. We average over the entire experiment.
+
+\paragraph{One answer for a band.}
+The input consists of binary integers $M,C\ge1$, $b\ge2$, $r\ge0$. With $N=M^3$, consider all
+\[
+ N\le n\le2N,\quad n\ge\max(5033,r+2),\quad
+ 1\le c\le3/2,\quad (c-1)n^{1/3}\le C
+\]
+with $n$ integral. For each probability $Y$ and $0\le j\le r$ we produce a polynomial $P$ with rational coefficients in $s=n/N$ and $\mu=M(c-1)$. With primes denoting $c$ derivatives at fixed $n$, we have
+\[
+ |Y-P|\le 2^{-b}Y,\quad
+ n|Y'-MP_\mu|\le2^{-b},\quad
+ n^{2/3}|Y''-M^2P_{\mu\mu}|\le2^{-b}.
+\]
+Deterministic bit cost including output is polynomial in $\log_2(2N)+C^3+b+r$. The last three quantities are charged by numerical value. If the first right side is replaced by $2^{-b}$, the degree per variable is $O(B)$ if $N\ge51^3B$, where $B=10+\lceil\log_2(2N)\rceil+C^3+b$. Extra precision also allows relative values for the chance of exactly $j$ eligible relays among the $r$ labels given success. No relative guarantee applies to derivatives or to the covariance of successive connections.
+
+\paragraph{Why two fits suffice.}
+Condition on the forward size. Either internal set extends to the full forward set by the same rule. Exchangeability converts specified marks into factorial weights on the hidden internal size. A direct inversion could amplify errors. Instead, deletion of a vertex and all its descendants preserves the covered law on survivors. This bounds the action of each normalized mark on the error in the observable rows, even with signed fitted weights.
+
+\paragraph{Where the computation is saved.}
+On the approximation branch each sample requires at most two fits to ordinary connected-graph totals $u_k$ and $(k-1)u_k$. Summing products of polynomial pieces over long intervals can avoid listing every forward size. Interpolation against a truncated analytic formula gives one answer for all orders and controls the derivatives. The sufficient constants can force every order to be sampled even at a billion vertices. The proof establishes asymptotic complexity. It supplies neither a solver on an input graph nor evidence of practical speed.
+
+\medskip
+\noindent See the \href{https://github.com/lemmarc/reachability-correlations/blob/v2.0.0/PAPER-III/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+\end{document}
