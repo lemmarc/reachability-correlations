@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Reachability Correlations in Random Digraphs · Repository version 2.0.0
+Reachability Correlations in Random Digraphs · Repository version 3.0.0
 
 The original manuscripts, scientific summaries and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials. Applicable research software is licensed under the Apache License 2.0.
 

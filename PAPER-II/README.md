@@ -1,12 +1,12 @@
 # Reciprocity and Reachability Covariance in Random Digraphs
 
-Lemmarc · Version 1.0.0 · January 1, 2027
+Lemmarc · Version 2.0.0 · January 2, 2027
 
-A search from one vertex sees the same distribution whether opposite arcs are forbidden or drawn independently. Can two successive searches tell the difference? A two-cycle can change which vertices communicate in both directions, even when every arc keeps its marginal probability.
+A single search cannot detect how opposite arrows are coupled. Two searches can. Read Sections 1 to 3 and 13 to 14 for the critical limits. Sections 4 to 12 explain the slope, the matching estimates and the application to stationary points.
 
 ## Main Results
 
-Take independent unordered pairs with feasible probabilities. For three distinct vertices, study the covariance $F_n$ of reaching a relay and reaching the destination from it. Give each arc probability $c/n$ and both directions probability $\rho(c/n)^2$. Exclusion ($\rho=0$) recovers the orientation model with edge probability $2c/n$. At $c=1+\lambda n^{-1/3}$ the covariance scaled by $n^{4/3}$ has the same limit for bounded nonnegative $\rho$. The limit’s slope in real $\lambda$ is strictly positive. Above that window, if $s=c-1\to0^+$ and $ns^3\to\infty$, then $n\partial_c F_n\to80/3$ with bounded nonnegative $\rho$ held fixed in differentiation. The leading covariance at fixed $c>1$ depends on reciprocity. For $\rho=0$ there are exactly four simple interior stationary points of the covariance in edge density for all sufficiently large orders. The assertion for every $n\ge26$ remains open.
+Give each direction marginal $c/n$ on independent unordered pairs and write $\alpha$ for the conditional chance of the reverse arrow. For $c=1+\lambda n^{-1/3}$ at fixed real drift, the exclusive covariance limit on the $n^{4/3}$ scale persists exactly when $\alpha\to0$. The leading undirected answer emerges exactly when $n^{1/3}(1-\alpha)\to0$. At a finite limiting scaled gap, directed connections between critical components determine the limit. As the scaled gap diverges, rescaling the set of possible relays recovers the joint first-passage law.
 
 ## Manuscript
 
@@ -22,7 +22,7 @@ Not formalized.
 
 ## Citation
 
-Cite the manuscript as version 1.0.0 using the BibTeX entry above.
+Cite the manuscript as version 2.0.0 using the BibTeX entry above.
 
 ## Licensing
 

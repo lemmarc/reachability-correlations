@@ -2,7 +2,7 @@
 
 Lemmarc · Version 1.0.0 · January 1, 2027
 
-How likely is it that specified vertices communicate with a root in both directions, or that a terminal connection succeeds with each of them on some walk between two terminals? Near the critical density these probabilities change with graph size. Direct inversion can magnify small errors. A deletion argument controls this amplification. The probabilities average over the random graph and its orientation. The supplied program illustrates examples only.
+Graph order is given in binary. Iterating once per vertex can already cost exponential time in that input length. The algorithm controls signed errors in observable totals before selecting marked probabilities. Section 8 illustrates why a small unmarked error can be misleading.
 
 ## Main Results
 

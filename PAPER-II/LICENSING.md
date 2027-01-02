@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Lemmarc. *Reciprocity and Reachability Covariance in Random Digraphs*, version 1.0.0, January 1, 2027.
+Lemmarc. *Reciprocity and Reachability Covariance in Random Digraphs*, version 2.0.0, January 2, 2027.
 
 The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials. Applicable research software is licensed under the Apache License 2.0.
 

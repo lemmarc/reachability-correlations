@@ -1,7 +1,7 @@
 # Verification and evidence
 
-How likely is it that specified vertices communicate with a root in both directions, or that a terminal connection succeeds with each of them on some walk between two terminals? Near the critical density these probabilities change with graph size. Direct inversion can magnify small errors. A deletion argument controls this amplification. The probabilities average over the random graph and its orientation. The supplied program illustrates examples only.
+Graph order is given in binary. Iterating once per vertex can already cost exponential time in that input length. The algorithm controls signed errors in observable totals before selecting marked probabilities. Section 8 illustrates why a small unmarked error can be misleading.
 
-The proof bounds the effect of deletion, the cost of fitting observable totals and the precision needed for interpolation. The [program](verification/code/examples.py) checks Section 8 against [recorded output](verification/results/examples.txt). Both graph orders lie below the range of the general theorem. No relative accuracy for covariance follows.
+The proof bounds the effect of deletion, the cost of fitting observable totals and the precision needed for interpolation. The [program](verification/code/examples.py) checks Section 8 against [recorded output](verification/results/examples.txt). The small graph examples use orders 3 and 20, below the theorem’s range. Larger examples calculate budgets only. No relative accuracy for covariance follows.
 
 The proofs have not been formally verified in a proof assistant.

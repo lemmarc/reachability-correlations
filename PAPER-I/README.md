@@ -1,12 +1,12 @@
 # Sign Changes of Reachability Covariance in Random Orientations
 
-Lemmarc · Version 2.0.0 · January 1, 2027
+Lemmarc · Version 3.0.0 · January 2, 2027
 
-Start here for the sign problem. For three distinct vertices $a,s,b$, does knowing that $a$ reaches $s$ help predict whether $s$ reaches $b$? This revision retains the sign theorem and much of its proof from the unnumbered December 29, 2026 preprint. The essential arithmetic is in its v1.0.0 archive. Use PRIOR-ART.md for the original paper and REPRODUCE.md for replay instructions.
+Start with Section 1 for the conjectures of Alm, Janson and Linusson. Section 2.3 gives the planar construction with a diagram and a small example. Appendix M maps the complete-graph proof to the original v1.0.0 archive.
 
 ## Main Results
 
-Orient each edge of $G(n,p)$ independently and uniformly. The covariance of successive reachability indicators starts negative and has no interior zero for $n=3,4$, one for $5\le n\le26$ and three for $n\ge27$. All are simple. The second minimum drops below zero between orders 26 and 27. A recursion for marked strong components on finite graphs yields a dependence result on complete graphs. With independent pairs on the complete host, covariance increases strictly as the probability of both arcs rises from zero to the fixed marginal $0<x<1/2$, with strict convexity for $n\ge4$.
+Orient each retained edge independently and uniformly at retention probability $p$. For three distinct labels, consider the covariance of reaching the relay and continuing to the destination. On the complete graph it starts negative and has zero, one or three interior zeros for $n=3,4$, $5\le n\le26$ or $n\ge27$, respectively. All are simple. On a planar series-parallel graph of maximum degree four, one can instead prescribe either initial sign and any finite list of pairwise disjoint open intervals in $(0,1)$. There is exactly one simple zero in each and no further zero for $0<p\le1$.
 
 ## Manuscript
 
@@ -22,7 +22,7 @@ Not formalized.
 
 ## Citation
 
-Cite the manuscript as version 2.0.0 using the BibTeX entry above.
+Cite the manuscript as version 3.0.0 using the BibTeX entry above.
 
 ## Licensing
 

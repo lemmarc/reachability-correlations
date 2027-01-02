@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Sign Changes of Reachability Covariance in Random Orientations},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 2.0.0}}
+  pdfsubject={Preprint, version 3.0.0}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -19,12 +19,11 @@
 \numberwithin{equation}{section}
 \title{Sign Changes of Reachability Covariance\\in Random Orientations}
 \author{Lemmarc}
-\date{Version 2.0.0 --- January 1, 2027}
+\date{Version 3.0.0 --- January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-When does a path to a vertex make a path from it more likely?
-In a uniformly oriented binomial random graph the covariance of these events starts negative. As edge probability increases it has no interior zeros on three or four vertices, one on five through 26, and three from 27 onwards. All are simple. The second is $C/n+O(n^{-2})$ with $7.5122379010<C<7.5122379014$. We resolve the conjectures of Alm, Janson and Linusson by combining component identities with computer-assisted exclusions between scales. On arbitrary finite hosts we give a positive recursion for mixed derivatives in opposite-arc joint masses at fixed marginals. It yields strict convexity on complete graphs of order at least four for interior reference density and bounds the dependence threshold where exclusion reverses the sign.
+How often can a path into a relay reverse its effect on a path out? In a uniformly oriented binomial random graph the covariance starts negative and has zero, one or three interior zeros at orders three to four, five to 26 or at least 27, respectively. All are simple. Stone identified a crossing near $7.512238/n$. We establish its rank as the second and locate it to order $n^{-2}$. Component identities and computer-assisted exclusions resolve the sign conjectures of Alm, Janson and Linusson. By contrast a planar series-parallel host of maximum degree four can realize exactly one simple crossing in each of any finitely many disjoint open intervals in $(0,1)$, with either initial sign and no others. Yet at fixed marginals every nonempty mixed derivative in opposite-arc joint masses is nonnegative on every finite host.
 \end{abstract}
 \noindent\textit{Keywords.} Random orientations, reachability, covariance, strong connectivity.
 
@@ -83,11 +82,16 @@ For $n\ge4$ the function is strictly convex and in the negative case
 \end{theorem}
 Thus each minus interval in Theorem~\ref{main} is a range in which exclusion can change the answer. Strict increase and positivity at independence determine the sign pattern on each slice once the exclusive sign is known. The bracket estimates how much relaxation is needed. To obtain the upper bound one need only evaluate the initial response to changing one pair at a time. Its validity depends on the interaction of such changes.
 
+\paragraph{Why only three?}
+One might expect that competition between reinforcement and exclusion limits crossings on every host. Theorem~\ref{thm:prescribed-crossings} disproves this even on planar networks of maximum degree four. Two routes whose relative chances change with density can reverse the sign at chosen locations. We give the construction in Section~\ref{app:prescribe}. It uses no numerical certificates. Thus a bound on physical crossings must use information beyond positivity of every mixed response at fixed marginal.
+
 \paragraph{Relation to the preprint.}
-This article substantially revises the sign results of the December 29, 2026 preprint \cite[Sections 1--8, 10--13, part of 14 and Appendices A--K]{reachability-correlations-root-1.0.0}. We retain much of their proof and the corresponding arithmetic. The mixed derivative recursion and the dependence diagram with its convexity bounds extend that work. Here we study zeros. Whether every $n\ge26$ has exactly four simple interior stationary points remains open. In particular dividing by $g$ preserves zeros but can move stationary points.
+This article substantially revises the sign results of the December 29, 2026 preprint \cite[Sections 1--8, 10--13, part of 14 and Appendices A--K]{reachability-correlations-root-1.0.0}. We retain much of their proof and the corresponding arithmetic. The January 1 edition added the mixed derivative recursion and the dependence diagram with its convexity bounds. The prescribed crossings are new to this revision. The reader can go directly from the experiment to Section~\ref{app:prescribe} for that theorem. Here we study zeros. Whether every $n\ge26$ has exactly four simple interior stationary points remains open. In particular dividing by $g$ preserves zeros but can move stationary points.
 
 \paragraph{Prior work.}
 Alm and Linusson \cite[Conjectures 4.1--4.5]{AL09}, then Alm, Janson and Linusson \cite{AJL11}, predicted three crossings starting at 27. Theorem 2.1 and Remark 4.6 of the latter give the limit $(2p-1)/3$ at fixed $p>0$ with exponentially fast convergence away from zero. Section 6 lists the five conjectures. Their sequel \cite{AJL14} identifies the first scale by short path overlaps and asks in Open Problem 1.3 about the second, the sign at logarithmic densities and the eventual total count. For \cite{AJL11} we use the numbering of the authors' second preprint. Their relative covariance divides by the probability of joint failure. The sparse constants in \cite[Section~6]{AJL11} refer to $np$, twice the scale $c$ used here and in \cite{AJL14}. Their rough numerical predictions were $.36$ and $7.5$ in that convention. The first constant and the eventual existence of at least three changes are due to \cite{AJL14}. The question about the second crossing concerns its location \emph{and} rank. Their Maple calculations in \cite[Section~6]{AJL11} motivated the threshold. Remark~4.6 and the discussion before Conjecture~6.3 in \cite{AJL11} already imply a zero exponentially close to one half. The introduction of \cite{AJL14} locates the largest zero asymptotically at one half. Retaining the isolation of $s$ in their cut method gives the displacement terms in Section~6. We also prove a strict consecutive-order comparison from 27.
+
+Stone \cite{StoneA,StoneC} proved negativity at logarithmic densities and the equivalent throughout $p\to0$, $np\to\infty$. His fixed-supercritical calculation \cite[Sections 1 and 8]{StoneB} already identifies the coefficient, its unique simple limiting zero and a crossing with $np$ tending to approximately $7.5122379012$. These results appeared before our December preprint. The ordinal question needs another argument. Opposite signs force at least one crossing. Even uniform convergence of values can leave a cluster of crossings or a multiple zero. Control of the derivative gives local uniqueness and simplicity. Control through mean one then establishes rank, and coverage down to individual orders gives the threshold 27.
 
 The marginal percolation correspondence is attributed to McDiarmid in \cite[Remark~1.2]{AJL14}. We need an additional identity for the two events together. We work throughout with a random number of undirected edges. The unnumbered observation about one crossing below order 27 needs a lower cutoff of five for interior zeros.
 \begin{center}
@@ -98,7 +102,7 @@ Question & Result in this paper\\\midrule
 6.1 & Theorem~\ref{main} also excludes tangencies.\\
 6.2 and 6.3 & Theorem~\ref{thm:scales} gives both scales and $p_3<1/2$.\\
 6.4 and 6.5 & Theorem~\ref{thm:line} includes separate checks at six and seven.\\
-Open Problem 1.3 \cite[p.~3]{AJL14} & Theorems~\ref{main}, \ref{thm:scales} and~\ref{thm:intermediate} give count, rank and sign.\\
+Open Problem 1.3 \cite[p.~3]{AJL14} & Count and rank here, sparse sign in \cite{StoneA,StoneC}.\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -127,7 +131,7 @@ Above one, let $r=1-t$ be the positive survival solution $t=e^{-cr}$ and $m=(1-c
  =2m+4(c-1)tm^2+\frac{1+t^2}{1-ct^2}-cr^2,
  \qquad F_n(c)=\Delta_n(2c/n).
 \]
-Adding one ordinary vertex accounts for the cost of missing a marked component. One must then correct for the directed component in its complement. This is how the terms above arise, after simplification. Above two the positive sum decreases and the subtracted term increases. Their unique balance gives $c_2$. While its equation predicts the constant, only the exclusion through the critical region proves its rank. Two details explain why the calculation can be delicate. Near criticality a lower bound from the variance of the conditional chance of a connection already beats exclusion (Section~2). Above criticality even a rare return cycle in the remaining graph can alter the leading coefficient (Section~9).
+Adding one ordinary vertex accounts for the cost of missing a marked component. Stone's rooted forests give the same balance \cite{StoneB}. One must then correct for the directed component in its complement. This is how the terms above arise, after simplification. Above two the positive sum decreases and the subtracted term increases. Their unique balance gives $c_2$. While its equation predicts the constant, only the exclusion through the critical region proves its rank. Two details explain why the calculation can be delicate. Near criticality a lower bound from the variance of the conditional chance of a connection already beats exclusion (Section~2). Above criticality even a rare return cycle in the remaining graph can alter the leading coefficient (Section~9).
 
 \paragraph{Last crossing.}
 Small cuts now dominate failures. Near half, dividing by $y^{2n-3}$ leaves $2p-1$ plus the contribution $y(q/y^2)^{n-1}$ from isolation of $s$, up to the error in Section~6. At half this contribution is $(3/4)(8/9)^{n-1}$. Dividing by the slope two explains both the displacement $a_n$ and its direction.
@@ -495,6 +499,282 @@ For $n\ge4$ choose another vertex $w$. Leave $\{a,w\},\{w,s\}$ free, require $a\
 \]
 At the root the chord from zero to independence lies strictly above the graph and the tangent at zero strictly below it. Solving the two linear inequalities gives the bracket.
 \end{proof}
+
+\subsection{Prescribing the signs on a planar graph}\label{app:prescribe}
+
+The bound of three crossings in Theorem~\ref{main} depends on the
+complete host. Even graphs of maximum degree four allow every finite
+number of crossings, with the locations specified to arbitrary accuracy.
+
+On a finite simple graph $G$ use the same independent pair law on its
+edges, with no arcs on nonedges. Each direction has probability $x$
+and both occur with probability $d$, where
+$\max(0,2x-1)\le d\le x$. For distinct $a,s,b$ put
+\[
+ C_G(x,d)=\operatorname{Cov}({\bf1}_{\{a\leadsto s\}},
+                              {\bf1}_{\{s\leadsto b\}}).
+\]
+In the exclusive model $x=p/2$ and $d=0$. All the graphs in this construction are
+planar two-terminal series-parallel graphs with terminals $a,b$.
+That is, they can be built from single edges by joining networks in
+series or in parallel, identifying only the required terminals.
+
+Kelmans \cite{Kelmans} realizes crossing counts with prescribed multiplicities for pairs of undirected reliability functions. See also \cite{BKK}. Here one host must realize a sign diagram for the covariance of two observations under a common law. We prescribe locations up to disjoint intervals, insist on simple zeros and keep the degree bounded. The construction below turns relative route probabilities into the sign of this nonlinear statistic.
+
+\begin{theorem}[Prescribed crossings]\label{thm:prescribed-crossings}
+Given any finite list of disjoint nonempty open intervals in $(0,1)$
+and either initial sign, there is such a graph $G$ of maximum degree
+at most four for which $C_G(p/2,0)$ starts with that sign and has
+exactly one zero in each interval. These zeros are simple and there
+are no other zeros in $0<p\le1$.
+\end{theorem}
+
+The signs on closed intervals can also be maintained as the dependence
+between opposite arcs varies. The next result uses the marginal $x$
+itself, allowing values above $1/2$ when the joint mass permits them.
+
+\begin{theorem}[Prescribed signs]\label{thm:prescribed-signs}
+For $r\ge1$ let $I_1,\ldots,I_r$ be pairwise disjoint nonempty compact intervals
+in $(0,1)$, possibly singletons, and prescribe signs
+$\sigma_i\in\{-1,1\}$. For any $0<\eta\le1$ there is a single such
+graph $G$ of maximum degree at most six satisfying
+\[
+ \sigma_i C_G(x,d)>0
+ \quad\text{for }x\in I_i,\quad d\le(1-\eta)x^2
+ \quad\text{whenever }d\text{ is admissible}.
+\]
+If $a,b$ must be adjacent, a degree bound of $2m$ suffices for any
+integer $m>2/(1-\max_i\max I_i)$. For the range
+$d\le(1-\eta)x^3$ a degree bound of four suffices without the
+adjacency requirement.
+\end{theorem}
+
+The quadratic condition includes any prescribed positive lower bound
+on $x^2-d$. Some restriction matters for negative signs. At $d=x^2$
+the arcs are independent and positive association gives $C_G\ge0$.
+By Theorem~\ref{thm:partition} this remains true for $d\ge x^2$.
+The freedom here concerns the variation with $x$.
+
+\subsubsection{Two parallel routes between the outer labels}
+
+Use a network from $a$ to $b$ with one-way connection probability $z$.
+In parallel with it put two isomorphic networks in series, the first
+between $a$ and $s$, the second between $s$ and $b$. In either of
+these let $Q$ be the failure probability in one specified direction
+and $V$ the probability of failure in both directions. The one-way
+probability is the same in either direction by reversal of all arcs.
+
+\begin{center}\setlength{\unitlength}{1pt}
+\begin{picture}(288,86)
+\put(22,19){\makebox(0,0){\rule{4pt}{4pt}}}\put(144,19){\makebox(0,0){\rule{4pt}{4pt}}}\put(266,19){\makebox(0,0){\rule{4pt}{4pt}}}
+\put(22,19){\line(0,1){48}}\put(266,19){\line(0,1){48}}
+\put(22,67){\line(1,0){244}}
+\put(144,71){\makebox(0,10){bypass $z$}}
+\put(22,19){\line(1,0){14}}\put(130,19){\line(1,0){28}}\put(252,19){\line(1,0){14}}
+\put(36,4){\framebox(94,30){two routes $w,w$}}
+\put(158,4){\framebox(94,30){two routes $w,w$}}
+\put(13,12){$a$}\put(141,6){$s$}\put(271,12){$b$}
+\end{picture}
+
+\small The two-branch case. Each line denotes a network. Each box contains two independent copies of the same route. Labels give one-way probabilities.
+\end{center}
+
+If the network joining $a,b$ directly fails from $a$ to $b$, the two observed failures
+have joint probability $Q^2$. If it succeeds, joint failure requires
+failure both ways in each of the other two networks, giving $V^2$.
+Indeed a simple path from $a$ to $s$ can only come directly through
+the first half or through $b$ and the second half. The analogous
+alternatives apply from $s$ to $b$. The reverse connection in the
+network joining $a,b$ is immaterial. Each marginal failure probability
+is $Q(1-z+zQ)$. Subtracting its square gives
+\begin{equation}\label{eq:planar-balance}
+ C_G=z\{V^2-Q^4+(1-z)Q^2(1-Q)^2\}.
+\end{equation}
+
+Within each half put independent branches in parallel. Write $t_j$
+for one-way success on branch $j$ and $u_j$ for success in both
+directions there. Then
+\[
+ Q=\prod_j(1-t_j),\qquad V=\prod_j(1-2t_j+u_j).
+\]
+Suppose that among a fixed number of branches, $k$ have
+$t_j=t(1+o(1))$, the others have $t_j=o(t)$, and all have $u_j=o(t^2)$,
+where $t\to0$. Since $V-Q^2=-kt^2+o(t^2)$ and $1-Q=kt+o(t)$,
+\begin{equation}\label{eq:planar-count}
+ \frac{C_G}{zt^2}=(1-z)k^2-2k+o(1)\qquad(z>0).
+\end{equation}
+One effective branch makes the answer negative. Three suffice for a
+positive answer if $z$ stays below $1/3$ by a fixed margin.
+
+For two identical branches write $t_j=w$, $u_j=u$. At $u=0$ a direct
+expansion of \eqref{eq:planar-balance} gives
+\begin{equation}\label{eq:planar-two}
+ \frac{C_G}{zw^2}
+ =4w-13w^2+12w^3-2w^4-z(1-w)^4(2-w)^2 .
+\end{equation}
+For $u>0$ the change on the right is $O(u/w^2)$, by the formula for
+$V$. Thus when $z,w$ are comparable and small and $u=o(w^3)$, the
+leading term is $4(w-z)$ up to $o(w)$. This cancellation will give
+the degree-four results.
+
+\paragraph{A small example.}
+Take a single bypass edge and use three branches in each half. One is a path of length three. Each of the others consists of two edges in series followed by a diamond made of two parallel paths of length two. Use distinct internal vertices. Under exclusion, $z=x$, the three one-way probabilities are $x^3,x^2(2x^2-x^4),x^2(2x^2-x^4)$, and all three two-way probabilities vanish. The 23 vertices consist of the three labels and ten internal vertices per half. Substituting in \eqref{eq:planar-balance} gives the respective signs $-,+,-,+$ at $x=1/5,1/4,2/5,499/1000$. These four rational tests exhibit at least three changes. Controlling all intermediate zeros requires a different argument.
+
+\subsubsection{Choosing which branch transmits}
+
+Order the intervals from left to right. The function
+\[
+ \psi(x)=\frac{\log(2-x^2)}{\log(1/x)},\qquad 0<x<1,
+\]
+is strictly increasing with positive derivative. It is the average
+of $2v^2/(2-v^2)$ on $[x,1]$ with weight $\mathrm dv/v$, and the
+integrand is strictly increasing. Choose a rational number in each
+gap between successive intervals $\psi(I_i)$. There are affine
+functions $-k_i+l_i v$ with integer coefficients and increasing
+slopes $l_i\ge0$ whose successive intersections occur at these
+numbers. Start with slope zero. For a chosen fraction $A/B$,
+$A,B>0$, increase $k_i$ by $A$ and $l_i$ by $B$ to pass to the next
+line. Add a common integer to all $k_i$ so that $k_i\ge2l_i+1$.
+Between successive intersections one line is strictly highest, by
+comparison of successive differences. In particular line $i$ wins
+on $\psi(I_i)$.
+
+A diamond consists of two parallel paths of length two and transmits
+in one direction with probability $x^2(2-x^2)$. For a positive
+integer $N$, put $Nl_i$ diamonds and $N(k_i-2l_i)$ single edges
+in series. The resulting one-way probability is
+\[
+ T_i=x^{Nk_i}(2-x^2)^{Nl_i}.
+\]
+Its logarithm is $N\log(1/x)$ times the corresponding line at
+$\psi(x)$. Thus on $I_i$ every other $T_j$ is exponentially smaller
+than $T_i$, uniformly. Also $T_i\le x^N$ everywhere.
+
+We use branches with adjustable nonnegative integer lengths $h_i$,
+adding $h_i$ edges in series to chain $i$. To combine the chains with
+bounded degrees, place one at each leaf of a full binary tree of
+depth $H$ with $2^H\ge r$, omitting unused leaves. At each joining
+step extend each present child by one edge at each end and put the
+extended children in parallel. Keep the extensions even when there
+is just one child. Finally put a path of length $N^2$ at one end and
+one edge at the other. Denote the resulting one-way probability by
+$W(h)$. Each terminal has degree one and all internal degrees are at
+most four. All vertices except specified identifications are fresh,
+so the graphs are simple.
+
+Write $S=\sum_iT_i$, $D=x^{N^2+1+2H}$ and $t=DS$. Then
+\begin{equation}\label{eq:planar-chain}
+ W(h)=D\left(\sum_i x^{h_i}T_i+O(S^2)\right).
+\end{equation}
+Indeed one joining step takes the probabilities $v_1,v_2$ to
+$x^2(v_1+v_2)-x^4v_1v_2$, with zero for missing children.
+The linear part of the resulting polynomial gives the stated sum.
+After division by the common access factor $x^{2H}$, every higher
+monomial has a nonnegative power of $x$, since each leaf term uses
+at least one path through all $H$ levels. The implied constant depends
+only on the fixed tree. In particular the error bound holds down to
+$x=0$ by continuity.
+
+On the compact intervals $t\to0$ and $W(h)/t=x^{h_i}+o(1)$ on $I_i$,
+uniformly even for lengths depending on $N$. A two-way connection
+requires both arrows on the initial path of length $N^2$. Thus for
+$j=2$ or $3$ and $d\le(1-\eta)x^j$ the two-way probability is
+$o(t^j)$ uniformly. In fact its ratio to $t^j$ is at most
+\[
+ (1-\eta)^{N^2} x^{-j(1+2H)} S^{-j},
+\]
+and $S^{-1}\le\exp(O(N))$ on the prescribed intervals.
+
+\begin{proof}[Proof of Theorem~\ref{thm:prescribed-signs}]
+For the degree-six assertion use a path joining $a,b$ of fixed length
+$L$ such that $z=x^L<1/3$ throughout the compact intervals. In
+each half use three branches. One has all $h_i=0$. The other two
+have $h_i=0$ on the positive indices and $h_i=N$ on the negative
+ones. In \eqref{eq:planar-count} this gives $k=3$ or $1$, respectively,
+with uniform strict margins. With a single edge joining $a,b$ instead,
+use $m$ branches, one with all $h_i=0$ and $m-1$ adjusted as before.
+Now $z=x$ and $(1-x)m>2$ throughout, again giving the required signs.
+
+For the cubic range take two identical branches in each half with
+$w=W(h)$, and use one further branch of the same construction with
+$z=W(\widetilde h)$ joining $a,b$. Choose
+\[
+ (h_i,\widetilde h_i)=
+ \begin{cases}
+ (0,1)&\sigma_i=1,\\
+ (1,0)&\sigma_i=-1 .
+ \end{cases}
+\]
+Then $w,z$ are comparable to $t$ and
+$(w-z)/t=\sigma_i(1-x)+o(1)$ on $I_i$. By
+\eqref{eq:planar-two} the desired sign follows. In every construction
+the degree at $s$ is twice the number of branches per half and
+that at $a,b$ is one more than the number per half. The internal
+degree bound was checked above. All assertions hold for one
+sufficiently large finite $N$.
+\end{proof}
+
+\subsubsection{Controlling the crossings themselves}
+
+\begin{proof}[Proof of Theorem~\ref{thm:prescribed-crossings}]
+Use two identical branches per half with the length choices in
+the preceding proof, with alternating signs starting at the prescribed sign.
+For $k$ requested crossings take $k+1$ lines. Choose the $k$
+successive rational intersections directly in the images of the
+specified open intervals under $p\mapsto\psi(p/2)$. We work on
+$0<x\le1/2$. Here $d=0$, so $u=0$ exactly.
+
+Normalize the right side of \eqref{eq:planar-two} by dividing by
+$4(1-x)t$, a positive quantity. The resulting function $B_N$ satisfies
+\begin{equation}\label{eq:planar-switch}
+ B_N(x)=\frac{\sum_i\sigma_iT_i}{S}+O(S)
+ \qquad (0<x\le1/2).
+\end{equation}
+Indeed its linear term is $(w-z)/((1-x)t)$, and the remaining terms
+are $O(t)$. Apply \eqref{eq:planar-chain} and use $1-x\ge1/2$.
+On each closed subinterval of $(0,1/2]$ the error in
+\eqref{eq:planar-switch} has derivative $O(N^2 S)$. To see this,
+each monomial of degree at least two in the leaf probabilities
+has derivative at most a constant times $N$ times its magnitude
+there, by the explicit $T_i$ and the bounded added lengths.
+The logarithmic derivatives of $S,D$ are $O(N)$ and $O(N^2)$.
+These estimates also bound the differentiated higher terms of
+\eqref{eq:planar-two} after division by $t$.
+
+Take small disjoint closed neighborhoods of the exchange points
+in $x$, each inside its assigned interval after rescaling. Off these
+neighborhoods the winning line has a uniform positive gap over the
+others, using $\psi(0+)=0$ at the left end. Therefore $B_N$ has
+the prescribed successive signs there for all large $N$, since
+$S\le(k+1)2^{-N}$. With one line alone the conclusion follows
+directly.
+
+Near the exchange of lines $i,i+1$ all other terms are exponentially
+small relative to $T_i+T_{i+1}$. Set $R_i=T_{i+1}/T_i=\exp(Ng_i(x))$.
+Here $g_i$ is $\log(1/x)$ times the difference of the two lines at
+$\psi(x)$, later minus earlier. It has positive derivative at their
+intersection. Shrink the neighborhoods initially so $g_i'$ is bounded
+below by a positive constant there. By \eqref{eq:planar-switch},
+\[
+ B_N(x)=\sigma_i\frac{1-R_i}{1+R_i}+o(1),
+\]
+where the error also tends to zero after one differentiation, by
+the same logarithmic derivative bounds. At any zero $R_i=1+o(1)$,
+so the derivative there is
+$-2\sigma_i Ng_i'(x)R_i/(1+R_i)^2+o(1)$. Hence all zeros in this
+neighborhood are simple and cross in the same direction. The endpoint
+signs are opposite, so there is exactly one. All normalizing factors
+are positive and smooth in the interior, and $p=2x$ preserves
+multiplicity. This proves the assertion.
+\end{proof}
+
+The construction separates two effects. The number of available
+routes controls whether two connections reinforce one another.
+Their relative probabilities determine where the balance changes.
+Both effects persist on graphs of small degree, even with the same
+pair law everywhere. The three crossings on a large complete host
+therefore reflect its structure as well as the rule excluding
+opposite arcs.
 
 \section{Exact finite classification}\label{sec:finite}
 
@@ -1111,6 +1391,7 @@ For $c>1$ let $t$ be the unique solution in $(0,1)$ of $t=e^{-c(1-t)}$, and put 
 \[
  G(c)=2m+4(c-1)tm^2+\frac{1+t^2}{1-ct^2}-cr^2 .
 \]
+Stone \cite[(1)--(3)]{StoneB} obtains the following leading coefficient uniformly on compact intervals. His $d,u,\lambda,\rho$ correspond to $c,t,ct,r$. On subtracting our three groups $2m+4(c-1)tm^2$, $-cr^2$, $(1+t^2)/(1-ct^2)$ from his, the differences are $1,ct^2,-(1+ct^2)$. We retain a quantitative error through differentiation for the root analysis.
 \begin{theorem}\label{thm:super}
 Locally uniformly on $1<c<\infty$,
 \[
@@ -1321,6 +1602,7 @@ Write $f_i,g_i$ for the coefficient sums. Comparing $g-f^2$ with the real calcul
 Finally $G>0$ up to $c=2$ since $2m>2$. For $c\ge2$, $t'=-rtm<-t$. Thus $t,ct,(c-1)t$ and $m$ decrease, while $cr^2$ increases with strictly positive derivative. The derivative of $G$ is strictly negative and $G\to-\infty$. To reproduce the enclosure at the two displayed rational endpoints, bisect $t$ in $[0,1/10]$ for 60 steps, comparing to $e^{-c(1-t)}$ by consecutive Taylor polynomials of degrees 59 and 60. Substitute the endpoint intervals monotonically into $G$ at fixed $c$. The lower endpoint gives positive sign and the upper gives negative sign. The supplement checks the same signs by a different rational test. Its \texttt{super-check.py} makes 52 bisections, enclosing the positive exponential at $v=c(1-t)$ by its degree-39 sum and this sum plus $v^{40}/(40!(1-v/41))$. This proves Theorem~\ref{thm:super}.
 
 \section{All diverging mean degrees at vanishing density}
+This is Stone's sparse equivalent \cite[Sections 1 and 6--7]{StoneC}, including the earlier logarithmic result \cite{StoneA}. Indeed $-\log w\sim x^2$, so $1-w^{n-1}\sim1-\exp(-nx^2)$ even when the latter tends to zero. Stone isolates the interaction of two singleton cuts. We include the derivation by ordinary components to show how the same cancellation enters our estimates.
 \begin{theorem}\label{thm:intermediate}
 Whenever $x\to0$ and $c=nx\to\infty$, put $\alpha=y^{n-1}$, $w=q/y^2$. Then
 \[
@@ -1710,11 +1992,11 @@ endpoint checks.
 On two independent copies the indicator of $A$ on the first times
 the difference of the two indicators of $B$ has expectation $\Delta_n$.
 Its absolute value is at most one. At complex $z$, the sum of
-absolute weights on one pair is $\cosh(\Im z/(4N))$.
+absolute weights on one pair is $\cosh(\operatorname{Im} z/(4N))$.
 There are $n(n-1)$ pairs across the two copies. Thus the entire
 function $Z_n$ satisfies
 \[
- |Z_n(z)|\le \exp((\Im z)^2/32),\qquad
+ |Z_n(z)|\le \exp((\operatorname{Im} z)^2/32),\qquad
  \frac{|Z_n^{(r)}(u)|}{r!}\le\frac{(11/4)^{32}}{32^r}
  \quad(u\in\mathbb R),
 \]
@@ -3539,7 +3821,7 @@ The computational supplement of the preprint \cite{reachability-correlations-roo
 The primary polynomial, interpolation and block programs use integer arithmetic, rational bounds and python-flint with FLINT and Arb for polynomial and ball operations. The supplement also gives separate checks using modular reconstruction, direct enumeration, integer bounds for the dense comparisons and a decimal interval implementation of the supercritical inequalities. The latter uses the same bounding formulas. Arithmetic cross-checks cannot detect every common modelling or truncation error. In particular the passage from finite sums to arbitrary orders requires the analytic estimates in the preceding appendices.
 
 \paragraph{Data and code availability.}
-Use the complete version 1.0.0 release archive of \cite{reachability-correlations-root-1.0.0}. The guide uses the numbering of that preprint. The essential arithmetic is in \texttt{supplement/}. Verify the root manifest and both supplement inventories. With the versions specified there run \texttt{python3 -IB verify.py} in that directory. The complete reference run ends with one \texttt{PASS} line naming six jobs. Items 1--3 of its verification guide support Sections 3--6, the sparse and exterior bounds and the limiting constants. Item 4 supplies Appendix C. Items 5--7 cover D--K. Item 8 checks the joins assuming the component tests. In item 9 use only the derivative witnesses at orders 26 and 27 for Proposition~\ref{prop:minima}. The following index separates the computational obligations from the estimates needed to interpret their output.
+Use the complete \href{https://github.com/lemmarc/reachability-correlations/releases/tag/v1.0.0}{version 1.0.0 release archive} of \cite{reachability-correlations-root-1.0.0}. The guide uses the numbering of that preprint. The essential arithmetic is in \texttt{supplement/}. Verify the root manifest and both supplement inventories. With the versions specified there run \texttt{python3 -IB verify.py} in that directory. The complete reference run ends with one \texttt{PASS} line naming six jobs. Items 1--3 of its verification guide support Sections 3--6, the sparse and exterior bounds and the limiting constants. Item 4 supplies Appendix C. Items 5--7 cover D--K. Item 8 checks the joins assuming the component tests. In item 9 use only the derivative witnesses at orders 26 and 27 for Proposition~\ref{prop:minima}. The following index separates the computational obligations from the estimates needed to interpret their output.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -3565,7 +3847,7 @@ The strict digraph model $\mathrm{SD}(n,p)$ in \cite[Definition~2.3]{Strict} has
 
 \clearpage
 \section*{Contributions and AI use}
-Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. This revision draws on the verification software and computations of the original preprint. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The checks of the original preprint and this revision share software and a computing environment. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. This revision draws on the verification software and computations of the original preprint. OpenAI Codex developed the planar constructions and checked small examples by exact enumeration. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. Separate reviews using OpenAI Codex independently reconstructed selected arguments and checked the results. The checks of the original preprint and this revision share software and a computing environment. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 
 \begin{samepage}
 {\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\

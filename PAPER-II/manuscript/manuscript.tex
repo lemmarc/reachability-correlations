@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={Reciprocity and Reachability Covariance in Random Digraphs},pdfauthor={Lemmarc},
-  pdfsubject={Preprint, version 1.0.0}}
+  pdfsubject={Preprint, version 2.0.0}}
 \theoremstyle{plain}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -19,16 +19,16 @@
 \numberwithin{equation}{section}
 \title{Reciprocity and Reachability Covariance\\in Random Digraphs}
 \author{Lemmarc}
-\date{Version 1.0.0 --- January 1, 2027}
+\date{Version 2.0.0 --- January 2, 2027}
 \begin{document}
 \maketitle
 \begin{abstract}
-How much can the law of an arc given its reverse affect two successive connections? On $n$ labels take independent unordered pairs, arc probability $c/n$ and double probability $\rho(c/n)^2$. We study the covariance of reaching a relay and continuing to a third label. In the critical window of width $n^{-1/3}$ about one, the covariance multiplied by $n^{4/3}$ has a common entire limit with strictly positive real derivative. For bounded nonnegative $\rho$, conditional on terminal connectivity in the prescribed direction, the sizes of the union of terminal walks and the forward set, divided by $n^{1/3}$ and $n^{2/3}$ respectively, have a joint limit described by Brownian first passage. For the covariance, convergence includes all mixed derivatives on compact complex parameter sets. Above this window, as $s=c-1\to0^+$ with $ns^3\to\infty$, the derivative in $c$ multiplied by $n$ tends to $80/3$ uniformly for bounded nonnegative $\rho$. At fixed $c>1$ reciprocity changes the leading covariance. We explain the change by separating the contribution of a singleton strong component from that of a two-cycle in a complementary search. A reversal identity for Brownian first passages and certified integral inequalities control the critical slope. For exclusive orientations we deduce exactly four nondegenerate interior stationary points for every sufficiently large order.
+A single search sees no dependence between opposite arrows. Consider the covariance of reaching a relay and continuing to a third label. On $n$ vertices use independent unordered pairs, marginal $x=c/n$ and conditional reverse probability $\alpha$. For $c=1+\lambda n^{-1/3}$ the original $n^{4/3}$-scaled covariance limit persists exactly when $\alpha$ vanishes. At fixed $\alpha<1$ the scaled walk set grows by $1/(1-\alpha)$, jointly with unchanged forward size. The walk set recruits entire strong components under changes of coupling. When $1-\alpha$ is of order $n^{-1/3}$ the covariance has order $1/n$ and is described by directed connections between critical undirected components. We prove strict increase in real critical drift at fixed $\alpha<1$. Above the window we resolve the response to $\alpha=\rho x$ for bounded $\rho$ for $s=c-1\downarrow0$, $ns^3\to\infty$. Stone's exclusive coefficient supplies the fixed-mean baseline. Under exclusion there are exactly four nondegenerate interior stationary points for all sufficiently large orders.
 \end{abstract}
 \noindent\textit{Keywords.} Random digraphs, reachability, critical window, reciprocity.
 
 \section{What can two searches detect?}
-A search along directed edges never has to test an edge backwards. Even observing the whole search tree, including every failed attempt to find a new vertex, tells us nothing about the coupling of opposite arcs at fixed marginal. Now observe whether a message arrives at a relay and whether that relay can reach a second destination. We shall see the coupling in the leading covariance of the two answers at every fixed supercritical mean. As the mean descends towards one, this dependence becomes unusually hard to detect. Even the limiting \emph{slope} through the transition forgets it.
+A search along directed edges never has to test an edge backwards. Even observing the whole search tree, including every failed attempt to find a new vertex, tells us nothing about the coupling of opposite arcs at fixed marginal. Now observe whether a message arrives at a relay and whether that relay can reach a second destination. We shall see the coupling in the leading covariance of the two answers at every fixed supercritical mean. As the mean descends towards one, this dependence becomes unusually hard to detect. Even the limiting \emph{slope} through the transition forgets bounded $\rho$.
 
 \paragraph{Experiment.}
 Take three distinct labels $a,o,b$ among $n\ge3$ vertices. On each unordered pair independently put no arc, just the first direction, just the other, or both, with probabilities
@@ -43,6 +43,20 @@ At $\rho=1$ all arcs are independent. At $\rho=0$ we uniformly orient the presen
  F_n(c,\rho)=\Pr(A\cap B)-\Pr(A)\Pr(B).
 \]
 We average over the entire experiment. The paths may overlap. At positive marginal, learning $A$ changes the probability of $B$ by $F_n/\Pr(A)$. Throughout, $\partial_c$ holds $n,\rho$ fixed, including at moving evaluation points. The actual mean outdegree is $(1-1/n)c$. Under exclusion write $\Delta_n(p)=F_n(np/2,0)$, so $\partial_p=(n/2)\partial_c$. We continue the finite polynomials to complex parameters.
+
+\paragraph{Two boundaries.}
+There is a distinction between changing a directed answer and recovering an undirected one. Put $\ell=n^{1/3}$ and write $\alpha=d/x$ at $x>0$, the conditional probability of the reverse arrow. In the critical window a vanishing $\alpha$ is necessary and sufficient for the original covariance limit. At fixed $\alpha<1$ one mark grows by $1/(1-\alpha)$ while the other keeps its scale and law. When $1-\alpha$ is of order $n^{-1/3}$, contracting double edges gives an explicit directed law on the masses in Aldous's multiplicative coalescent \cite{AldousMC}. For a giant-component transition with bidirectional arrows see \cite{LC92}. Here we study successive reachability inside the window.
+
+Write $J=\Pr(A\cap B)$, $M_1=H+m^2$ with $m$ defined below, and $B_\lambda$ for the crossover function in Section~\ref{sec:endpoint}. The possible relays are the vertices on walks between the terminals. Close such walks with a return arrow. The walk set becomes one strong component. Changing the coupling can now enlarge it by merging it with a component that neither terminal search saw. In the critical window almost all vertices are unseen. Until the double arrows are themselves critical, the mean size recruited is governed by their subcritical branching mean. It is approximately $1/(1-\alpha)$ for fixed $\alpha<1$. Near one, the double arrows instead form whole critical components, and the remaining single arrows determine which of those components communicate. This gives a finite identity that also explains why the small supercritical correction persists down to the window. Theorems~\ref{thm:dilation}, \ref{thm:signal-full} and~\ref{thm:endpoint} describe the boundaries and response. Whenever $\ell(1-\alpha)\to\infty$, rescaling the walk mark by $1-\alpha$ restores the full directed first-passage measure. Corollary~\ref{cor:object-bridge} recovers this measure from the coalescent. Theorem~\ref{thm:process} follows a single graph across the transition. Read the single search and marked limit first, then Sections~\ref{sec:dilation} and~\ref{sec:endpoint}. The moving estimate also uses Sections~\ref{sec:moving-ordinary} and~\ref{sec:moving-directed}.
+
+\paragraph{A map of the transition.}
+Write $h$ for walk size on terminal success and $K$ for forward size. Let $\lambda=\ell(c-1)$ tend to a finite real limit and set $q_*=\ell(1-\alpha)$. The following statements describe the same experiment at two resolutions.
+\begin{itemize}
+\item For $q_*\to\infty$, the law of $((1-\alpha)h/\ell,K/\ell^2)$ conditional on success tends to the directed first-passage law normalized by its mass. At fixed $\alpha<1$,
+$\ell^4 F_n\to (H+\alpha m^2)/(1-\alpha)$.
+\item For $q_*\to v<\infty$, both sizes have scale $\ell^2$. The limit of $nF_n$ is $B_\lambda(v)$ evaluated at the limiting drift. Its value decreases strictly from the ordinary undirected limit to zero. The entire triple count, divided by $n^2$, has a random limit under a coupling across each bounded time interval. The averaged marked measure recovers the directed law as $v$ tends to infinity.
+\end{itemize}
+Thus a vanishing reverse probability preserves the directed covariance. To recover the undirected covariance one needs a vanishing scaled gap $q_*$. These conclusions concern probabilities and distributions. The derivative limits below distinguish which coordinates are kept fixed.
 
 \paragraph{Three scales.}
 Write $\ell=n^{1/3}$ and $\lambda=\ell(c-1)$. All limits in $n$ are through integers. Put
@@ -87,6 +101,7 @@ For every real sequence $s=c-1\to0^+$ with $M=ns^3\to\infty$, uniformly for $0\l
 In particular $nF_n/s\to80/3$. No rate of divergence of $M$ is required.
 \end{theorem}
 
+Stone \cite[(1)--(3)]{StoneB} gives $D_0$ and its unique zero, uniformly approximating the scaled covariance on compact mean intervals. His $\rho$ denotes survival $r$, whereas ours controls double arrows. In his notation set $d=c$, $u=t$ and $\lambda=ct$. The three differences of normalized terms from \eqref{eq:coef} at exclusion are $1$, $ct^2$ and $-(1+ct^2)$. The result below adds the reciprocal family and an error estimate.
 \begin{theorem}[Fixed supercritical means]\label{thm:fixed}
 On compact subsets of $(1,\infty)\times[0,\infty)$,
 \[
@@ -99,7 +114,9 @@ For fixed $0\le\rho<1$ the coefficient has one zero on $c>1$, simple and downwar
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
-Range & Quantity and limit & Dependence on $\rho$\\\midrule
+Range & Quantity and limit & Coupling range\\\midrule
+$\lambda$ bounded, $\alpha<1$ fixed & $\ell^4 J\to M_1/(1-\alpha)$ & $d=\alpha x$\\
+$\lambda$ fixed, $\ell(1-\alpha)\to v$ & $nF_n\to B_\lambda(v)$ & $0\le v<\infty$\\
 $\lambda$ bounded & $G_n\to H$, $\partial_\lambda G_n\to H'$ & none, complex compacta\\
 $s\to0^+$, $M\to\infty$ & $n\partial_c F_n\to80/3$ & none, bounded real $\rho\ge0$\\
 $c>1$ fixed & $n F_n\to D_\rho$ & strictly increasing, $\rho\ge0$\\
@@ -138,7 +155,7 @@ If $\sqrt M s^3\ge M^\epsilon$ eventually, then
 \begin{proof}
 Subtract the two estimates at the same $c$. The scaled errors are respectively $\widetilde O_R(1/(Ms^3))$ and $\widetilde O_R(1/(\sqrt M s^3))$. Expand the analytic coefficient difference and its derivative.
 \end{proof}
-For $s=n^{-\alpha}$ these tests work for $0<\alpha<1/6$ and $0<\alpha<1/9$ respectively. These are sufficient ranges for resolving an absolute difference. They give neither sharp thresholds nor relative accuracy as $\rho\to0$.
+For $s=n^{-\beta}$ these tests work for $0<\beta<1/6$ and $0<\beta<1/9$ respectively. These direct subtractions lose the signal for slow divergence. Theorem~\ref{thm:signal-full} removes both extra hypotheses by differentiating the pair law first and gives relative accuracy even as $\rho$ tends to zero.
 
 \subsection{Why a critical problem remains}
 After $k$ steps of a single search, fluctuations of order $\sqrt{k}$ compete with depletion of order $k^2/n$ and drift $(c-1)k$. Balancing the three predicts $k\asymp\ell^2$ and bounded $\lambda$. Starting at one seed costs another factor $\ell^{-1}$ in probability to see that size. A specified second label costs a further $\ell^{-1}$, giving marginal scale $\ell^{-2}$. To include the relay, mark it on the union of \emph{walks} between the terminals. This thinner set has scale $\ell$ under successful connection, hence a further factor $\ell/n$. Both the joint probability and the product now have scale $\ell^{-4}$. The estimates below justify this calculation and rule out exact cancellation in the limit.
@@ -153,9 +170,11 @@ If $s=n^{-1/4}$ then $\lambda\to\infty$ while $c\to1$. Neither compact limit alo
 \subsection{Earlier work and proof guide}
 Alm, Janson and Linusson \cite{AJL11,AJL14} studied the sign of this covariance, including the change at fixed density and the competition of overlapping paths below mean one. Enumeration of internally covered terminal sets has antecedents in Ostroff \cite[Sections 2.4 and 2.6]{Ostroff}. For ordinary size intensity and susceptibility see \cite{JS,JW}. The scaling limit for ranked strong components \cite[Theorem 1.3]{GS} and the central limit theorem for the largest strong component \cite[Theorem 1.1]{PP} concern different observables. A directed chain and the empty digraph have identical singleton strong components but completely different possible relays. A walk can cross many strong components. A central limit theorem at a mean bounded away from one leaves the centered derivative along moving sequences undetermined.
 
-This article develops Sections 2, 7--11 and 14--15 of the 76-page December 29, 2026 preprint \cite{reachability-correlations-root-1.0.0}. We reuse its transfer, endpoint scaling, marked-walk argument and compact and dense inputs. That work already gives the entire drift limit at both endpoints, a certified rising interval, the compact exclusive coefficient, eventual global optimizers and finite stationary counts through order 90. Extending the endpoint comparison to complex reciprocity is a short analytic step. The main additional work is the joint law across the window, the all-real slope proof, the uniform moving analysis, the reciprocal comparison beyond the window and exclusion of extra turns. The derivative problem in Section 16 of that preprint is distinct from the earlier conjectures about covariance zeros. A separate revision treats covariance zeros and finite-host comparisons. A companion article studies algorithms for marked probabilities. Neither is an input here.
+Stone's earlier manuscripts \cite{StoneA,StoneB,StoneC} settle the logarithmic and diverging sparse asymptotics and the exclusive supercritical coefficient. The latter already predicts $80/3$ by expansion at one after taking the large-order limit. The moving problem asks for the slope of the finite graph along every approach from above with $ns^3\to\infty$. Neither the order of limits nor differentiation is interchangeable on the strength of the fixed-mean result alone.
 
-We first establish transfer and analytic control, then construct the critical measure and prove the slope inequalities and right matching. The fixed-mean calculation isolates the correction needed in the moving proof. The final sections supply left matching and the exterior signs. Readers interested primarily in moving means can go from the search estimates directly to the fixed and moving proofs.
+The critical dilation, moving response without additional separation and near-undirected transition extend the January 1 edition. This article develops Sections 2, 7--11 and 14--15 of the 76-page December 29, 2026 preprint \cite{reachability-correlations-root-1.0.0}. We reuse its transfer, endpoint scaling, marked-walk argument and compact and dense inputs. That work already gives the entire drift limit at both endpoints, a certified rising interval, the compact exclusive coefficient, eventual global optimizers and finite stationary counts through order 90. Extending the endpoint comparison to complex reciprocity is a short analytic step. The main additional work is the joint law across the window, the all-real slope proof, the uniform moving analysis, the reciprocal comparison beyond the window and exclusion of extra turns. The derivative problem in Section 16 of that preprint is distinct from the earlier conjectures about covariance zeros. A separate revision treats covariance zeros and finite-host comparisons. A companion article studies algorithms for marked probabilities. The last part below reproduces and uses the marked partition argument of the sign paper. The algorithmic paper is independent of this proof.
+
+The four-turn result is an application under exclusion. We first establish transfer and analytic control, then construct the critical measure and prove the slope inequalities and right matching. The fixed-mean calculation isolates the correction needed in the moving proof. The final sections supply left matching and the exterior signs. Readers interested primarily in moving means can go from the search estimates directly to the fixed and moving proofs.
 \section{A one-sided search and a two-sided correction}
 In a forward search query only arcs from processed to undiscovered vertices. Each query uses a new pair. The same holds backwards, giving the ordinary $G(n,x)$ component law in either direction \cite{AJL11}. Write $P_j=P_j(n,x)$ for the ordinary probability that $j$ specified distinct labels lie together, $W=P_2-2P_3+P_4$, $y=1-x$, $h=(1-2x+d)/y$. We explain the extension of \cite[Sections 2 and 10]{reachability-correlations-root-1.0.0} to every feasible $d$ for $x<1$, $n\ge4$.
 
@@ -1337,6 +1356,7 @@ Multiplication by $\sqrt L$ gives the claimed derivative estimate.
 
 Propositions~\ref{prop:low} and~\ref{prop:high} give strict increase on the whole real line. Since the independent covariances are nonnegative by Harris's inequality, $H$ is strictly positive as well. The right-hand slope in Theorem~\ref{thm:crit} is now explained within the limiting experiment. We turn to the finite graph. The fixed calculation will show exactly which estimates must be made uniform as $c$ approaches one.
 
+The shared-root boundary and the exclusion of a two-cycle in \cite[Sections 5--6]{StoneB} indicate where a response might arise. We compute it by the complementary search.
 \begin{proof}[Proof of Theorem~\ref{thm:fixed}]
 By \cite[Theorem 10.1]{reachability-correlations-root-1.0.0} the assertion holds at $\rho=0$ for values, even with any fixed number of derivatives. It suffices to compare the last term of \eqref{eq:transfer}. Work on fixed compact parameter sets. Use the ordinary estimates of \cite[Section 10]{reachability-correlations-root-1.0.0}, with cutoff $L=B\log n$ chosen large enough for polynomially weighted exceptional tails below $n^{-12}$. The sizes $k\le L$ have bounded moments of every fixed order on this event by the tree bound with exponential factor $(ce^{1-c})^k$. On the large band $z=k/n$ is close enough to $r$ that $c(1-z)\le\theta<1$. Its mass is $r+O(n^{-1})$. The first two moments of $z-r$ restricted to this band are $O(n^{-1})$ in signed expectation by marking one and two more labels and using $P_j=r^j+O(n^{-1})$ for $j=2,3$. Weighting by $(k-1)(n-k)/((n-1)(n-2))$ for $U$ preserves these estimates by Taylor expansion and gives mass $r^2t+O(n^{-1})$.
 
@@ -2518,7 +2538,7 @@ $\gamma+O(1/n)$, and \eqref{eq:leftreal} gives the claimed height.
 Throughout this section $\rho=0$. Write $q=1-2x$, $h=q/y$ and
 $w=q/y^2=1-x^2/y^2$, where $y=1-x$. The delicate case for the slope
 is $c\to\infty$ with $x=c/n\to0$. In this range the covariance is
-asymptotic to $-y^{2n-2}(1-w^{n-1})$ by
+asymptotic to $-y^{2n-2}(1-w^{n-1})$ by \cite{StoneC}, including the range of \cite{StoneA}. See also
 \cite[Theorem~11.1]{reachability-correlations-root-1.0.0}. When $nx^2\to0$, the second factor
 tends to zero. We need to retain this cancellation while differentiating.
 
@@ -2816,6 +2836,7 @@ which gives the height.
 \section{Putting the slopes together}
 The exterior arguments used the near-zero coefficient estimate of \cite[Section 8]{reachability-correlations-root-1.0.0} and its Section 6 cut counts. We isolate the remaining analytic input. It is stronger in derivative order than Theorem~\ref{thm:fixed} and specific to exclusion.
 
+For the exclusive leading coefficient and limiting zero see \cite{StoneB}. The derivative estimates used here come from the following quantitative expansion.
 \begin{lemma}[Compact transfer {\cite[Theorem 10.1 and Proposition 10.2, pp. 22--27]{reachability-correlations-root-1.0.0}}]\label{lem:import}
 For each compact interval $I\subset(1,\infty)$,
 \[
@@ -2842,10 +2863,10 @@ The middle locations in $p$ are $2\gamma_\pm/n+O(n^{-2})$ by the mean value theo
 \end{proof}
 
 \paragraph{Limits of the argument.}
-The conjecture of four simple turns for every $n\ge26$ remains open. Our proof makes no finite interpolation between the eventual result and known small orders. It also gives no turn count for positive reciprocity. A sharper comparison would measure the first reciprocal correction all the way into the critical window. The compact convergence of mixed derivatives only identifies its absence on the leading scale.
+The conjecture of four simple turns for every $n\ge26$ remains open. Our proof makes no finite interpolation between the eventual result and known small orders. It also gives no turn count for positive reciprocity. The compact estimate for bounded $\rho$ leaves a smaller reciprocal signal unresolved. The next section isolates it through a finite identity.
 
 \paragraph{Reproduction.}
-The arithmetic supporting Sections~\ref{sec:low} and~\ref{sec:high} is part of the proof. From this article’s directory, find the ten programs in \texttt{verification/code/} and their full transcripts in \texttt{verification/results/}. The pair for \texttt{limiting.py} comes from the original preprint. Run \texttt{negative.py} and \texttt{positive.py} with python-flint at their built-in precisions. Run \texttt{ordinary.py}, \texttt{lower.py} and \texttt{tail.py} with \texttt{BITS=128} in the same directory. Use Python with assertions enabled and check the printed interval endpoints against the bounds in the text. The rational checks are in \texttt{recheck\_profile.py} and \texttt{limiting.py}. The symbolic checks \texttt{coeff.py} and \texttt{move\_checks.py} use SymPy. With Python 3.14.10, python-flint 0.9.0 (FLINT 3.6.0) and SymPy 1.14.0 as applicable, in a fresh directory save each successful standard output under its program name with extension \texttt{.txt}. Run \texttt{margins.py} with the output directory as argument. It checks the stronger printed lower bounds in Appendices~\ref{app:low} and~\ref{app:high} using exact rational subtraction of the printed radii. Compare all ten outputs with the reference files. The program assertions alone in the large-drift calculation would be insufficient.  The core numerical comparisons can be read as follows. The first line is before external debits. The others include the indicated analytic losses.
+The arithmetic supporting Sections~\ref{sec:low} and~\ref{sec:high} is part of the proof. Use the \href{https://github.com/lemmarc/reachability-correlations/tree/v2.0.0/PAPER-II/verification}{archived verification directory}. From this article’s directory, find the ten programs in \texttt{verification/code/} and their full transcripts in \texttt{verification/results/}. The pair for \texttt{limiting.py} comes from the original preprint. Run \texttt{negative.py} and \texttt{positive.py} with python-flint at their built-in precisions. Run \texttt{ordinary.py}, \texttt{lower.py} and \texttt{tail.py} with \texttt{BITS=128} in the same directory. Use Python with assertions enabled and check the printed interval endpoints against the bounds in the text. The rational checks are in \texttt{recheck\_profile.py} and \texttt{limiting.py}. The symbolic checks \texttt{coeff.py} and \texttt{move\_checks.py} use SymPy. With Python 3.14.10, python-flint 0.9.0 (FLINT 3.6.0) and SymPy 1.14.0 as applicable, in a fresh directory save each successful standard output under its program name with extension \texttt{.txt}. Run \texttt{margins.py} with the output directory as argument. It checks the stronger printed lower bounds in Appendices~\ref{app:low} and~\ref{app:high} using exact rational subtraction of the printed radii. Compare all ten outputs with the reference files. The program assertions alone in the large-drift calculation would be insufficient.  The core numerical comparisons can be read as follows. The first line is before external debits. The others include the indicated analytic losses.
 \begin{center}
 \begin{tabular}{@{}lll@{}}
 \toprule
@@ -2858,6 +2879,271 @@ $[8,\infty)$ & $P>20.2186$, $J'>-18$ & include both saddle tails\\
 \end{tabular}
 \end{center}
 \noindent These computations assume correct arithmetic and libraries. In particular, the analytic bounds between nodes and outside the integration ranges are essential.
+\section{How the walk set grows when arrows are paired}\label{sec:dilation}
+
+Vary $\alpha=d/x$ at fixed $x>0$. This is the probability of the reverse arrow given one arrow. Using $\rho$ alone hides the scale at which the law changes. The walk set recruits entire strong components from the vertices seen by neither terminal search.
+
+\begin{theorem}[Dilation of the walk mark]\label{thm:dilation}
+Use $x=(1+\lambda/\ell)/n$, $d=\alpha x$. Write $L=\{a\leadsto b\}$, $K=|\operatorname{out}(a)|$ and $h$ for the number of walk vertices, zero on failure. For the tests of Theorem~\ref{thm:marked},
+\[
+ \ell^2\mathbb E[{\bf1}_L\phi(h/\ell,K/\ell^2)]
+ \longrightarrow\int \phi\left(\frac{w}{1-\alpha},u\right)\,d\mu_\lambda(w,u)
+\]
+locally uniformly in $\lambda\in\mathbb C$, $0\le\alpha<1$, including all fixed drift derivatives at fixed $\alpha$. Moreover, with $J=\Pr(A\cap B)$,
+\[
+ \ell^4 J\longrightarrow\frac{M_1(\lambda)}{1-\alpha},\qquad
+ \ell^4(J-\Pr(A)^2)\longrightarrow
+ \frac{H(\lambda)+\alpha m(\lambda)^2}{1-\alpha}
+\]
+locally uniformly on $\mathbb C\times\{|\alpha|<1\}$ with every fixed mixed derivative. At fixed real $0\le\alpha<1$ the limiting covariance has positive real drift derivative. For real drifts tending to a finite limit the scaled covariance diverges to $+\infty$ if $\alpha\to1$. At such finite limiting drift, among feasible sequences the original critical covariance limit holds exactly when $\alpha\to0$.
+\end{theorem}
+
+\subsection{A finite identity}
+Include each vertex in its own forward and backward sets. Call two vertices incomparable if neither reaches the other. Let $C_j$ be the strong size at a root of a fresh graph on $j$ vertices at the same $x,d$, and $\chi_j=\mathbb E C_j$, with zero convention at $j=0$. Write $z_0=1-2x+d>0$. On $L$ let $V$ be the complement of $\operatorname{out}(a)\cup\operatorname{in}(b)$, and $N=|V|$. For $v\in V$ write $C(v)$ for its strong size and $T_v$ for its forward size in the graph outside $\operatorname{out}(a)$. Terms involving $V$ or $N$ below are zero on failure.
+
+\begin{lemma}\label{lem:jump}
+For every function $f$ of the two integer sizes, at fixed marginal,
+\begin{align*}
+ z_0\partial_d\mathbb E[{\bf1}_L f(h,K)] &=
+ \mathbb E\left[h\sum_{v\in V}
+ \{f(h+C(v),K+T_v)-f(h,K+T_v)\}\right],\\
+ z_0\partial_d\mathbb E h&=\mathbb E[hN\chi_N]=(n-2) z_0\partial_d J.
+\end{align*}
+For a single root both formulas hold (omitting the success condition and the equality involving $J$, with $K$ now its forward size) with $h$ its strong size and $V$ the vertices incomparable to it.
+\end{lemma}
+\begin{proof}
+Adjoin $b\to a$ deterministically. This leaves $\operatorname{out}(a)$ and $\operatorname{in}(b)$ unchanged by simple paths. Success is membership of $b$ in the strong component of $a$. On success that component is the walk set. We use the marked partition idea of the companion sign classification, keeping also the change of forward size.
+
+Remove one pair trial and form the difference of the values with both and neither arrow minus those with the two single arrows. Comparable endpoints give zero since one arrow is redundant. For incomparable endpoints the single arrows merge no strong components. Together they merge just the two endpoint components, since any intervening component would give an old path. Failure cannot become success by this merger, as $b$ already reaches $a$. On success, if neither endpoint belongs to the walk set, at most one direction can enlarge the forward set and the difference vanishes. If one belongs, the other endpoint $v$ belongs to $V$. The outward arrow and the double insertion give the same forward gain $T_v$, since the old forward set can be exited only through the added outward arrow. Only double insertion adds $C(v)$ walk vertices. This proves the indicated increment. The argument for one root omits the success condition. In particular an increasing function of the root strong set has nonnegative response to any individual joint mass even on a deterministic background with independent, possibly unequal pair trials.
+
+Multiply each deleted-pair expectation by $z_0$ to return to the original graph with that pair absent. All pairs counted across the walk set and $V$ are necessarily absent there. This gives exactly $h$ choices for each $v$. Conditional on the two terminal sets, pairs internal to $V$ are fresh. Indeed the two sets can be determined by internal coverage and their boundary prohibitions alone. A path leaving $V$ cannot return, since it cannot enter $\operatorname{in}(b)$ and cannot leave $\operatorname{out}(a)$. Thus both $C(v)$ and $T_v$ are computed inside $V$. They have the joint law of the strong and forward sizes at one vertex of the fresh graph. Finally $\mathbb E h=2\Pr(L)+(n-2)J$ and the single marginal is constant.
+\end{proof}
+
+\subsection{The size recruited at a jump}
+Work first with compact real drift and $0\le\alpha\le A_0<1$. We claim that $\chi_n=1/(1-\alpha)+o(1)$.
+At independent arcs each nonroot vertex in the root strong component is on a walk from the root to some $v$ followed by an arrow $v$ back to the root. Erase all arrows into the root before finding these walks. Indeed use a simple outward path to the vertex and a simple return path up to its last step. The final arrows are independent of the erased graph. By domination by the original walk sets,
+\[
+ \chi_n(0)\le\chi_n(x)\le 1+(n-1)x\,\mathbb E_{\rm ind} h=1+O(1/\ell),
+\]
+where the argument denotes $\alpha$, and Theorem~\ref{thm:marked} supplies the last bound. The first inequality is Lemma~\ref{lem:jump}. Since $\chi_N\le\chi_n$ by adding vertices, its one-root formula gives
+$\partial_\alpha\chi_n\le(nx/z_0)\chi_n^2$.
+Integrate the reciprocal using $nx/z_0=1+o(1)$ uniformly. This gives the desired upper bound. For the lower bound keep just double arrows. Their ordinary root component $D_n$ has size dominated by total progeny with $\operatorname{Bin}(n,d)$ offspring of mean bounded strictly below one. These progenies have uniformly bounded second moments by conditioning on the first generation. Along $\alpha\to a_0$ the size converges to total progeny with Poisson mean $a_0$, since each fixed finite exploration has that limit by the binomial transition law. Its mean tends to $1/(1-a_0)$. Thus $C_n-|D_n|\to0$ in $L^1$, and the strong sizes are uniformly integrable. For $j\le n$ domination gives the same integrability. For $j/n\to1$ the same lower bound and $\chi_j\le\chi_n$ give the same equivalent, even if $j$ lies outside its own critical window.
+\subsection{Transport of successful observations}
+By Lemma~\ref{lem:jump}, $\partial_\alpha\mathbb E h\le (nx/z_0)\chi_n\,\mathbb E h$, so $\ell\mathbb E h=O(1)$ from Theorem~\ref{thm:marked} at zero. Under the weight $\ell h$, $N/n$ tends to one in the sense that the weighted mass of $N<(1-\eta)n$ vanishes for each $\eta>0$. Indeed $h\le n$ and both single searches have exponentially small linear-size tails by Lemma~\ref{lem:mixed} and the marginal correspondence. Hence, uniformly,
+\[
+ \partial_\alpha(\ell\mathbb E h)=\frac{\ell\mathbb E h}{1-\alpha}+o(1).
+\]
+Multiplying by $1-\alpha$ and integrating proves the joint first-moment limit since $\ell\Pr(L)=o(1)$.
+
+To see why the forward mark stays put in the limit, let $g$ be smooth with compact support on the quadrant and set $f(h,K)=g((1-\alpha)h/\ell,K/\ell^2)$. In the derivative of $\ell^2\mathbb E[{\bf1}_L f]$, the explicit derivative of $f$ contributes $-\ell\mathbb E[h g_1]$, with $g_1$ the first partial at the displayed arguments. The law derivative contributes
+\[
+ \frac{\ell x}{z_0}(1-\alpha)\mathbb E[hN\chi_N g_1]+o(1)
+ =\ell\mathbb E[h g_1]+o(1).
+\]
+Here $h,K$ are fixed by the two sets. For the first equality expand the increment by integrating the first partial along it. The discarded tail $C(v)>B$ costs at most a constant times $\ell\mathbb E h$ times the uniform first-moment tail above $B$. With $C(v)\le B$ the shift in the first argument is at most $B/\ell$. For the shift in the second, enlarge the sum for a bad shift to all vertices outside $\operatorname{out}(a)$. Given this forward set and its internal graph, $h$ is known and the exterior is fresh. Thus the expected fraction with $T_v>\eta\ell^2$ is bounded by the ordinary root tail at that threshold on $n$ vertices, $O(1/(\eta\ell))$ by the first size moment. Uniform continuity now suffices, first fixing $B$, then sending $\eta$ down and $B$ up. No independence of the two jumps was used.
+
+Integrating the cancellation gives vague convergence of the transported measures to $\mu_\lambda$ along any converging sequence of real parameters. Total mass converges by the marginal law, and the first transported moment converges by the preceding calculation. Truncation therefore gives uniform integrability of that coordinate. All forward moments are controlled by averaging the terminal over the forward set and using the ordinary moment estimates. This proves the claimed real test convergence.
+\subsection{Analytic consequences}
+For complex drift and real $\alpha$ the normalized pair moduli preserve $\alpha$ exactly, have real marginal $|x|/Z$ with $Z=|1-(2-\alpha)x|+(2-\alpha)|x|=1+O(n^{-5/3})$, and stay critical. The full-pair exposure of Theorem~\ref{thm:marked} costs at most $e^{DK/\ell^2}$ on compact sets. Its depletion argument applies unchanged to the new real law. On increasing the marginal by $1/(n\ell)$ the conditional reverse probabilities after positive and negative answers are $\alpha$ and $(1-\alpha)x/(1-x)$, respectively, nondecreasing. Fresh upper sets have probabilities $x,\alpha x,(2-\alpha)x$ or are trivial. Thus the same likelihood comparison bounds the tilted linear mark by the just proved first moment at increased drift. The remaining terms use only ordinary moments. Normality and uniqueness, also along convergent real $\alpha$ sequences, prove the drift assertion. Continuity of the limiting integrals in real $\alpha$ follows from the domination for \eqref{eq:tilted-measure}.
+
+For sufficiently large $n$ on any bounded real drift interval ($x\le1/2$), the polynomial $\ell^4J$ has nonnegative coefficients in $\alpha$ by the mixed partition recursion of the companion sign paper. Recall the argument. In the graph with the return arrow require mutual communication inside each marked block and incomparability between blocks. The pair difference on incomparable endpoints counts two disjoint possibilities. Both single insertions spoil a valid partition, placing endpoints in distinct marked blocks, or the merger repairs a single split block with marks on both sides. In the first case both violations force marks reaching and reached from each endpoint, hence membership in their blocks. In the second, a new forbidden path would already have violated the split. Each case is a sum over partitions with endpoints marked in the deleted graph, so iteration gives nonnegativity, starting with one block on $a,o,b$. Repeated differentiation in one trial gives zero. The real bound thus bounds the polynomial on every smaller complex $\alpha$ disk.
+
+For clarity, these two bounds imply joint local boundedness. Expand in Chebyshev polynomials of $\lambda$ on $[-1,1]$. Each coefficient of order $k$ is bounded independently of $k,n$ on $|\alpha|\le R<1$ by the cosine integral. On $[0,R/8]$ it is $O_B(B^{-k})$ for every $B>1$, by the drift bound on the ellipse obtained from $|v|=B$ by $\lambda=(v+v^{-1})/2$ and Laurent extraction. This faster than geometric decay propagates to $|\alpha|\le R/8$. Indeed interpolate the coefficient at $m+1$ equidistant points of $[0,R/8]$. The sum of absolute Lagrange weights on the disk is at most $(4e)^m$ by the factorial denominators. The Cauchy remainder on $|\alpha|=R$ costs $O_R((2/7)^{m+1})$ by the nodal product ratio. Take $m$ a sufficiently large multiple of $k$, then $B$ sufficiently large for any desired decay. Hadamard's three-circles theorem propagates that decay to every smaller disk inside $R$. Since the Chebyshev polynomials grow at most geometrically on compact drift sets, this proves the bound. Uniqueness on the real rectangle and Cauchy's formula finish the complex limits and derivatives.
+
+Finally $m$ is nondecreasing by marginal coupling, and $H'>0$. Monotonicity in $\alpha$ and comparison with each fixed $\alpha<1$ give divergence at the endpoint since $M_1>0$. Subsequence selection proves the necessity assertion. In the original coordinates, uniformly on bounded real $\rho$ intervals,
+\[
+ n^{7/3}\partial_\rho F_n(1+\lambda/\ell,\rho)\longrightarrow M_1(\lambda)
+\]
+with every fixed drift derivative, by $\alpha=\rho x$. Integration gives the same limit for the difference from exclusion divided by $\rho$, continuously extended at zero. This linear response matches the scale of the coefficient $16$ since $M_1(L)=H(L)+m(L)^2\sim16L^4$ as $L\to+\infty$. This comparison of limits alone does not justify substitution of a moving drift.
+\subsection{Resolving the moving response without a separation assumption}
+
+\begin{theorem}\label{thm:signal-full}
+Under just the assumptions of Theorem~\ref{thm:move}, uniformly on its reciprocal interval,
+\[
+ n s^{-4}\partial_\rho F_n\to16,\qquad
+ n s^{-3}\partial_c\partial_\rho F_n\to64 .
+\]
+Consequently the same limits hold with $\partial_\rho$ replaced by the difference from exclusion divided by $\rho>0$, even for $\rho$ tending to zero.
+\end{theorem}
+\begin{proof}
+In this proof $h$ again counts walk vertices. Put $P=n\partial_\rho F_n$, $D=c^2r^4t^2$. We use the finite identity to keep the much smaller difference before taking a limit. In the moving regime it gives
+\[
+ P-D=\widetilde O_R(s^4/M).
+\]
+On fixed compact subsets of $c>1$ the same proof gives $P-D=O_R(1/n)$, recovering the reciprocal term of Theorem~\ref{thm:fixed} by integration.
+
+Write $J_b=|\operatorname{in}(b)|$, $Z=K/n$, $Y=J_b/n$, $U=N/n$, $W=h/n$, and use the unnormalized expectation $\mathcal{A}[X]=\mathbb E[{\bf1}_L X]$. Lemma~\ref{lem:jump} gives
+\[
+ P=\frac{c^2 n}{(n-2)z_0}\mathcal{A}[ W U\chi_N] .
+\]
+For either $V_1=Z$ or $Y$,
+\[
+ \mathcal{A}[1]=r^2+\widetilde O(s^2/M),\quad
+ \mathcal{A}[ V_1-r]=\widetilde O(s^3/M),\quad
+ \mathcal{A}[(V_1-r)^2]=\widetilde O(s^4/M).
+\]
+Weight the ordinary size law by $(K-1)/(n-1)=Z+O(1/n)$. Sizes through $T$ contribute $O(1/(ns))$ to the mass and gain $O(s)$ per centered factor by Lemma~\ref{lem:moving-single}. On larger sizes expand $Z=r+(Z-r)$ and use \eqref{eq:moving-centred} through power three. Reverse and interchange terminals for $Y$.
+
+On success expose the forward set and its internal graph. Start the reverse search from the $h$ walk vertices inside the forward set, testing only outsiders as possible new ancestors. The first forward vertex on any outside path to $b$ belongs to the walk set. As in Lemma~\ref{lem:moving-core} there are $J_b$ processed rows and the final retention product is
+\[
+ q_*=(z_0/(1-x))^h(1-x)^{J_b-h}=e^{-cY}+O_R(1/n).
+\]
+The normalized unseen count minus its starting value is a stopped martingale with bounded conditional increment variance. The initial exposure determines success and seeds. Here $B$ denotes a martingale error, separate from the cutoff constant. With $B=N/q_*-(n-K)$ we have $\mathcal{A}[ B]=0$ and $\mathcal{A}[(B/n)^2]=O_R(\mathcal{A}[ Y]/n)=O_R(s^6/M)$.
+
+Put $Q=(1-Z)e^{-cY}$ and $G=Y-(1-Z)(1-e^{-cY})$. Then $U=Q+q_*B/n+O_R(1/n)$ and, by inclusion and exclusion, $W=G+q_*B/n+O_R(1/n)$. At $(r,r)$ we have $Q=t^2$, $G=r^2$, $\nabla G=(r,1-ct^2)$. Both $G$ and $GQ$ have gradients $O(s)$ there and bounded second derivatives on the unit square. Taylor expansion using the signed moments gives
+\[
+ \mathcal{A}[ W]=r^4+\widetilde O_R(s^4/M),\qquad
+ \mathcal{A}[ WU]=r^4t^2+\widetilde O_R(s^4/M).
+\]
+Indeed the linear noise coefficients after replacing $q_*$ by $e^{-cY}$ are Lipschitz. Subtract their central values using $\mathcal{A}[ B]=0$ and apply Cauchy--Schwarz for a cost $\widetilde O_R(s^5/M)$. The quadratic noise costs $O_R(s^6/M)$, and $|B|/n$ is bounded so all $O_R(1/n)$ errors cost $O_R(s^2/n)$.
+
+For $N\ge1$, $\chi_N-1\le\chi_n-1=O_R(ns^4)$ by Lemma~\ref{lem:moving-core}. On $K\ge3ns/2$, $Nx\le1-s/3$, giving $\chi_N-1=O_R(1/M)$. Indeed conditional on the forward transcript of size $k$ a return costs $O_R(k/n)$ and adds at most $k$ vertices. Apply the branching second moment $O(s^{-3})$. For $K<3ns/2$, averaging $b$ gives $\mathbb E[h{\bf1}_{K<3ns/2}]\le\mathbb E[K(K-1){\bf1}_{K<3ns/2}]/(n-1)=O(1/M)$ by Lemma~\ref{lem:moving-single}. Thus replacing $\chi_N$ by one costs $O_R(s^4/M)$, proving the real estimate.
+
+For a fixed compact mean interval use instead the small and large bands at the start of Section~\ref{sec:fixed}. Each moment error above is $O_R(1/n)$ by the two centered ordinary moments there, since the absolute third is bounded by the second. The stopped variance after scaling is $O_R(1/n)$. On the large band the subcritical gap is fixed and $\chi_N-1=O_R(1/n)$ for $N\ge1$. On the small band $\mathbb E[h{\bf1}_{K\ {\rm small}}]=O(1/n)$ by the bounded truncated second moment. Use $\chi_N\le n$ there. The exceptional probability $O(n^{-12})$ suffices even with this last bound.
+
+
+For differentiation continue $c$ to the disk of radius $2s/\sqrt M$ in Section~\ref{sec:moving-directed}. Use the same normalized moduli with real marginal $x_*$ and bounded real parameter $\rho_*$. Determining the two sets costs at most the exponential tilt there. To evaluate $\chi_N$ in the polynomial identity for $P$, reveal one more forward set and complete its internal pairs in the fresh graph. Its modulus is bounded by the expected real strong size with tilt $\exp(AK'/(ns))$ in its forward size. By adding vertices this is bounded by the same expectation at order $n$. Thus it suffices at order $n$ to bound the tilted expectations of strong size and $h$, respectively by $O_R(1+ns^4)$ and $O_R(ns^4)$. For the two-set cost use $e^{u+v}\le(e^{2u}+e^{2v})/2$ and reversal.
+
+For either bound use the single transcript comparison in Theorem~\ref{thm:marked} at fixed $\rho_*$. Both statistics are increasing in internal arcs at fixed transcript. Raise the marginal by $\delta=1/(n^2s^2)$. This changes the mean by $s/M$. For size $k$, the log likelihood ratio is at least
+\[
+ (k-1)\log(1+\delta/x_*)+
+ (kn-k(k+1)/2)\log(1-\delta/(1-x_*))
+ \ \ge\ \frac{u^2}{2}-O_R(1+u),\quad u=k/(ns).
+\]
+Indeed $1/x_*=n(1+O_R(s))$, $n\delta=s/M$ and $k(n\delta)^2=u/M$. This absorbs any fixed linear tilt in $u$. Apply the unweighted real bounds at the raised mean. It follows that $|P|/s^4=O_R(1+ns^4)=O_R(1+M)$ throughout the disk.
+
+Apply Lemma~\ref{lem:disk} to $(P-D)/s^4$ with $s$ in the denominator frozen at the center, radius parameter $s/\sqrt M$ and degree $\lceil4\log_2 M\rceil$. The real estimate is uniform on that interval by the sequential form just proved. Consequently $(P'-D')/s^3=\widetilde O_R(M^{-1/2})$. The expansion $D=16s^4+O(s^5)$ is analytic, proving both limits.
+\end{proof}
+\section{When does the graph behave as undirected?}\label{sec:endpoint}
+There are two different questions. How soon does the directed answer change? Theorem~\ref{thm:dilation} detects any nonvanishing conditional chance of a reverse arrow. How late does the ordinary undirected answer emerge? Here the scale is set by the ordinary critical window.
+
+Keep $\lambda$ real and write $\delta=1-\alpha$, $q=\ell\delta$. For $b_0\ge0$ let $(w_i)$ be the ranked excursion lengths of the standard multiplicative coalescent at time $\lambda-b_0$ \cite[Corollaries 2 and 24]{AldousMC}. Given these weights, draw independent ordered arrows between distinct atoms with probabilities
+\[
+ 1-\exp(-b_0w_i w_j).
+\]
+Write $i\to j$ for reachability by a finite path, including $i=j$. Set
+\[
+ U_i=\sum_{j:i\to j}w_j,\quad
+ Z_{ij}=\sum_{k:i\to k\to j}w_k,\qquad
+ B_\lambda(b_0)=\mathbb E\sum_{i,j}w_i w_j Z_{ij}.
+\]
+In particular $B_\lambda(0)$ is the expected sum of cubes at time $\lambda$.
+
+\begin{theorem}\label{thm:endpoint}
+Allow real drift tending to $\lambda$. If $q\to b_0<\infty$, then $nJ$ and $nF_n$ both tend to $B_\lambda(b_0)$. The number of ordered distinct successful triples divided by $n^2$ converges in distribution to the random sum defining this expectation. For continuous tests of at most linear growth,
+\[
+ \ell^2\mathbb E[{\bf1}_L\phi(h/\ell^2,K/\ell^2)]
+ \longrightarrow \mathbb E\sum_{i\to j}w_iw_j\phi(Z_{ij},U_i).
+\]
+If $q\to\infty$, then $\delta\ell^4J\to M_1(\lambda)$. The function $B_\lambda$ is continuous, strictly decreasing and $B_\lambda(v)\sim M_1(\lambda)/v$ at infinity. Thus $J/P_3(n,x)$ tends to one exactly when $q\to0$, and to zero exactly when $q\to\infty$. The same holds with covariance in the numerator.
+\end{theorem}
+
+\subsection{A directed graph on ordinary components}
+Reveal only double arrows. They form ordinary components at probability $d$, in the window at drift tending to $\lambda-b_0$. Contract these components with masses equal to sizes divided by $\ell^2$. Their ranked masses converge in the square-summable sequence space by Aldous \cite[Corollary 2]{AldousMC}. For varying drift this follows also by monotone sandwich at fixed neighboring drifts. Under edge addition the squared distance between ranked masses is bounded by the increase in squared norm. Indeed match each merged mass to its largest constituent, then use optimality of sorted matching. The expected squared norm tends at fixed drift to the continuous susceptibility $m$ by the single-search correspondence.
+
+Across two components each label pair now has either single arrow with probability $(x-d)/(1-d)$ each and cannot carry both. This probability times $\ell^4$ tends to $b_0$. Independent trials on the product of the two sizes give independent Poisson limits in the two directions for every fixed finite set of positive atoms. Thus finite truncations converge. The issue is whether small discarded components can link two retained ones.
+
+They can be controlled by the total mass of reachable pairs. Indeed for the limiting graph,
+\[
+ \mathbb E\sum_{i\to j}w_iw_j=m(\lambda).
+\]
+For one starting atom the forward set has ordinary component law by the fresh-pair search on each finite truncation and then monotone convergence. The undirected version is exactly the multiplicative coalescent transition over time $b_0$ by \cite[construction (13), Proposition 5 and Corollary 24]{AldousMC}. The expected sum of squares at time $\lambda$ equals $m(\lambda)$, since convergence of the finite ordinary sums is uniformly integrable. In detail, for ordinary component masses $v_i$,
+$\mathbb E\sum_i v_i^j=O_j(1)$ for each integer $j\ge2$ by averaging a root and applying Lemma~\ref{lem:mixed}. The distinct-component part of the second moment of $\sum_i v_i^2$ is bounded by averaging a predetermined root and conditioning on its entire component and using the fresh remainder, dominated by order $n$. The diagonal uses $j=4$. This proves the equality and finiteness. The finite directed graphs with all atoms have the same expected pair mass in the limit, again by the ordinary one-search law.
+
+Use only the first $l$ atoms and paths staying among them. The expected lost reachable pair mass tends to zero as $n$ then $l$ tend to infinity. Indeed truncated expectations have limit inferior at least their limiting counterparts by nonnegativity, and the latter increase to the full common limit. For an explicit check on the marks couple the ranked masses and all finite arrow indicators to converge almost surely along a subsequence, using the representation theorem for weak convergence on a countable product. Zero-mass atoms can be ignored, since their arrows on any fixed finite truncation vanish in the limit. The arrays $w_iw_j{\bf1}_{i\to j}$ then converge in probability in sum norm by the truncation estimate and Markov's inequality. Pass to a further almost surely convergent subsequence. At every positive atom row sums give convergence of $U_i$ after dividing by $w_i$, and the same holds for backward sets. Coordinatewise convergence of reachability on positive atoms and the forward row tail bound give convergence of $Z_{ij}$ as well. This proves convergence of the random test sums for bounded continuous tests.
+
+For linear growth, the expectation of the pair sum weighted by $U_i^2$ is uniformly bounded, since in the finite graph it equals the expected ordinary sum of fourth powers by single search. Fatou gives the limiting bound. Use $Z_{ij}\le U_i$ and truncate. Bounded test sums are uniformly integrable since the underlying graph forgetting direction has ordinary edge probability $2x-d$ in a bounded critical window, and its pair mass dominates. This proves expectation and distributional convergence also for the triple sum. Restoring distinct labels costs $O(n+n(n-1)\Pr(L))=o(n^2)$ in expected triple count, by considering each repeated position. The pair test loses at most the corresponding diagonal contribution, $O(\ell^{-1}(1+\mathbb E K/\ell^2))$ after scaling. The factors for sampling without replacement tend to one and $n\Pr(L)^2\to0$.
+
+\subsection{Matching through the growing gap}
+Here $q\to\infty$. Let $a$ range from zero to $\alpha$ and put $u=1-a$. All bounds below hold uniformly on this interval at $d=ax$. Integration of the reciprocal inequality for $\chi_n$ gives
+\[
+ \chi_n\le (u-O(\ell^{-1}))^{-1}
+ \le u^{-1}+O(1/(\ell u^2)).
+\]
+For $1\le j\le n$, exploration of the ordinary double-edge component of size $D$ on $j$ vertices gives
+\[
+ \mathbb E D\ge (1-jd)^{-1}-O(1/(n u^4)).
+\]
+Indeed the expected discoveries equal $d$ times the expected number of trials, at least $d\mathbb E[D(j-D)]$, and $\mathbb E D^2=O(u^{-3})$ by branching domination since $1-nd\ge u/2$. Hence
+\[
+ \left|\frac jn\chi_j-\frac1u\right|
+ \le C\left(\frac{\ell^{-1}+1-j/n}{u^2}+\frac1{nu^4}\right)
+\]
+also at $j=0$. By the finite identity the upper bound on $\chi_n$ gives $\mathbb E h=O(1/(\ell u))$ upon integration, since $\int_\delta^1 dv/(\ell v^2)=O(1/q)$. This holds also at drift increased by one. The fixed-$a$ depletion comparison used above therefore gives $\mathbb E[h e^{K/\ell^2}]=O(1/(\ell u))$, with constants independent of $a$ since both reverse probabilities are monotone and the likelihood uses only $x$. Reversing and interchanging terminals yields
+$\mathbb E[h(1-N/n)]=O(1/(\ell^2u))$.
+Consequently
+\[
+ |\partial_a(u\ell\mathbb E h)|
+ \le C\left(\frac1{\ell u^2}+\frac1{n u^4}\right).
+\]
+Here $nx/z_0=1+O(\ell^{-1})$. The integral is $O(q^{-1}+q^{-3})$, proving the matching claim from the value at zero.
+
+\subsection{A distribution of response orders}
+The finite-limit assertion along every convergent parameter sequence implies continuity of $B_\lambda$ by diagonal selection. Similarly for any $v_j\to\infty$ choose $n_j$ large enough that at $q=v_j$ the error of $n_j J$ from $B_\lambda(v_j)$ is at most $v_j^{-2}$. The growing-gap result gives $v_j B_\lambda(v_j)\to M_1(\lambda)$.
+
+At fixed drift and sufficiently large order normalize the nonnegative coefficients of $J$ in $\alpha$ by their sum $P_3(n,x)$, and sample an exponent $R_n$ with those probabilities. Its meaning is algebraic. We do not identify it with a path length. At $\alpha=e^{-v/\ell}$ the ratio $J/P_3$ is the Laplace transform of $R_n/\ell$. By continuity at zero and the continuity theorem for Laplace transforms, these variables converge in law to $R$ with transform $B_\lambda(v)/B_\lambda(0)$. The decay at infinity implies $\Pr(R=0)=0$, proving strict decrease and both equivalences by subsequence selection. In fact
+\[
+ \Pr(R\le y)\sim y M_1(\lambda)/B_\lambda(0)\qquad(y\downarrow0).
+\]
+Indeed weight the law of $R/y$ by $e^{-R/y}$ and normalize. Its transforms at $v\ge0$ tend to $1/(1+v)$ by the matching result. The limit is exponential of mean one, so integrating $e^t{\bf1}_{0\le t\le1}$ gives a limit of one. Undoing the normalization proves the assertion.
+
+\subsection{From the coalescent to first passage}
+\begin{corollary}\label{cor:object-bridge}
+If $q\to\infty$ then for the real drifts of Theorem~\ref{thm:endpoint} and every test of Theorem~\ref{thm:marked},
+\[
+ \ell^2\mathbb E[{\bf1}_L\phi(\delta h/\ell,K/\ell^2)]
+ \longrightarrow\int\phi\,d\mu_\lambda .
+\]
+Consequently the directed graph on coalescent masses at time $\lambda-v$, with arrow parameter $v$, satisfies
+\[
+ \lim_{v\to\infty}\mathbb E\sum_{i\to j}w_iw_j\phi(v Z_{ij},U_i)
+ =\int\phi\,d\mu_\lambda .
+\]
+\end{corollary}
+
+\begin{proof}
+Use the transported test $g(uh/\ell,K/\ell^2)$ from Section~\ref{sec:dilation}, smooth with compact support, and the notation and estimates of the growing-gap proof. We must integrate the errors up to $a=1-\delta$ even as this endpoint approaches one. Replacing the drift coefficient $(nx/z_0)(N/n)\chi_N$ in the law derivative by $1/u$ costs $O(1/(\ell u^2)+1/(nu^4))$ as before, since the multiplier $g_1$ is bounded.
+
+For the increment error condition on both sets. At a neutral vertex write $C,T,D$ for its strong, forward and double-edge component sizes in the fresh remainder of size $j=N$. The shift $T$ here counts only vertices outside the old forward set, and cannot reach $\operatorname{in}(b)$ from a neutral vertex, so it is exactly the forward size in that remainder. The error after linearizing in the first coordinate is bounded in the derivative by a constant times
+\[
+ u\ell\,\mathbb E\left[h\frac{N}{n}
+ \mathbb E_N\left\{C\min(1,uC/\ell+T/\ell^2)\right\}\right].
+\]
+Replacing $C$ by $D$ inside both factors costs at most twice $\mathbb E_N(C-D)$ inside the outer expectation, by the Lipschitz bound for the product with the truncated linear function. Since $D\le C$, the two susceptibility bounds above give
+\[
+ \mathbb E_j(C-D)\le C_0\left(
+ \frac{\ell^{-1}+1-j/n}{u^2}+\frac1{nu^4}\right).
+\]
+This has the same integrated error as before using the weighted missing-size bound. For the remaining term use $\mathbb E_j D^2=O(u^{-3})$ and $\mathbb E_j T^2=O(\ell^3)$ by domination at order $n$. Cauchy--Schwarz bounds it by
+$O(1/(\ell u^2)+1/(\ell^{1/2}u^{3/2}))$.
+The integral is $O(q^{-1}+q^{-1/2})$, since $u\ell\mathbb E h$ is bounded. The earlier cancellation now gives convergence for smooth tests. The mass and first transported moment converge by the marginal and growing-gap results. Higher forward moments are uniformly bounded as before. This gives the full test class.
+
+For each fixed $v$ the finite-parameter assertion also applies to $\phi(v Z_{ij},U_i)$ with polynomial forward growth by the same ordinary moments of all orders and truncation. Take any sequence $v_j\to\infty$ and for each term choose an increasing order at which the finite test with $q=v_j$ approximates that expectation to within $1/j$. Since then $\delta h/\ell=v_j h/\ell^2$, the first assertion proves the second.
+\end{proof}
+\subsection{Changing the reverse probability in a single experiment}
+The crossover also admits a simultaneous version. Give each unordered pair an independent uniform mark $U$ on $[0,1]$ and a fair direction, all choices independent. At time $0\le v\le T$ use both directions for $U<x(1-v/\ell)$, the chosen direction alone for $x(1-v/\ell)\le U\le x(1+v/\ell)$, and neither otherwise. The marginal remains $x$. Take $n$ large enough that $\ell>T$ and $x(1+T/\ell)<1$. The process counts successes in one evolving graph.
+
+\begin{theorem}\label{thm:process}
+Fix $0<T<\infty$ and real drifts tending to $\lambda$. The number of ordered distinct successful triples divided by $n^2$ converges in law in the Skorokhod $J_1$ topology on $D[0,T]$ to the following process. Take ordinary coalescent masses $w_i$ at time $\lambda-T$. For each unordered pair of distinct atoms, independently given the masses, use two independent Poisson processes on $(0,T)$ of rate $w_iw_j$ each. Give every point an independent fair direction. A point of the first process contributes both arrows before its time and its chosen arrow thereafter. A point of the second contributes only its chosen arrow from its time onward. Take unions. At each time sum $w_iw_kw_j$ over all $i\to k\to j$. The paths are almost surely right continuous with left limits, and at fixed $v$ the sum has the distribution in Theorem~\ref{thm:endpoint} with $b_0=v$.
+\end{theorem}
+
+\begin{proof}
+The case of a zero horizon follows separately from the endpoint result at zero. Break ties of finite component sizes by least label. Contract the pairs double throughout, that is, take components at ordinary probability $x(1-T/\ell)$. Conditional on these components the cross pairs are independent with uniform marks above that threshold. On each pair of components the two bands below and above $x$ produce the two streams. In time units each label pair contributes point density $x/(\ell(1-x(1-T/\ell)))$ to each stream. Multiplication by $\ell^4$ gives a limit of one. The multinomial law thus gives the stated independent Poisson limits on every finite truncation, with conditional times uniform. A possible tie at a deterministic endpoint has probability zero. Almost surely the finitely many limiting times are distinct. Matching the ordered times by a piecewise linear change of clock proves truncated $J_1$ convergence, since the mass polynomials between jumps are continuous.
+
+A small component could supply a detour at some intermediate time even if its endpoints were already connected in the graph forgetting directions. To control all such detours, condition on the masses $w$ (finite or limiting). Join atoms whenever any point occurs during the whole experiment. This undirected envelope has independent edges of probabilities at most $A w_iw_j$ for a constant $A\ge1$ depending on $T$, for all sufficiently large orders. Count ordered simple paths, including single vertices, weighting each by the product of its endpoint masses. For a path on $m$ distinct vertices the expected weight is bounded by $A^{m-1}$ times the product of their squared masses.
+
+Choose $l_0$ so $A\sum_{i>l_0}w_i^2<1/2$. Put $a_i=Aw_i^2$. For paths using $h$ of the first $l_0$ vertices and $t$ others, the expected total weight is at most
+\[
+ \binom{h+t}{h}\left(\sum_{i\le l_0}a_i\right)^h
+                 \left(\sum_{i>l_0}a_i\right)^t,
+ \qquad h\le l_0 .
+\]
+For paths meeting indices above $l\ge l_0$ replace the last power by
+$t\,2^{1-t}\sum_{i>l}a_i$ for $t\ge1$, using zero for $t=0$. Sum first in $t$. The expected total path weight is finite, and its part visiting discarded atoms tends to zero. The estimates are uniform along any sequence converging in square norm, choosing $l_0$ for the sequence. For random masses use an almost surely convergent representation and conditional Markov bounds capped at one.
+
+Write $S$ for the total path weight and $S_l$ for its discarded part. Each envelope component has mass at most $\sqrt S$, since every pair within it is counted. If an ordered triple is lost at any time by truncation, one of its two required connections loses every simple witness and hence has a path meeting a discarded atom, possibly at an endpoint. Thus the uniform error in triple mass is at most $2\sqrt S\,S_l$. For the limiting graph this tends to zero almost surely by summability, giving the asserted path regularity. For finite graphs it tends to zero in probability in the iterated limit. Repeated labels in the finite mass sum cost at most $3\ell^4 S/n^2$ uniformly, also negligible. Truncated convergence now proves the process assertion. At each deterministic time the limit is almost surely continuous by the uniform approximation and absence of fixed jumps in every truncation. The finite graph at this time has exactly the law of Theorem~\ref{thm:endpoint}, identifying the marginal.
+\end{proof}
+
 \appendix
 \section{Certification through drift 25/8}\label{app:low}
 We use the notation of Section~\ref{sec:low}.
@@ -3545,7 +3831,7 @@ Together with the small region this gives $J'>-18$ and finishes
 the proof.
 \end{proof}
 \section*{Contributions and AI use}
-Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The human maintainer observed the nonnegative multiplier product in the critical slope argument and suggested reorganizing the positive-drift estimate. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. The limiting derivative calculation reuses the program and output of the original preprint. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. The numerical checks share arithmetic libraries and a computing environment. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
+Lemmarc’s human maintainer directed the research and accepts responsibility for the scientific content, attribution, disclosures, publication decisions and corrections. The human maintainer observed the nonnegative multiplier product in the critical slope argument and suggested reorganizing the positive-drift estimate. OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. The limiting derivative calculation reuses the program and output of the original preprint. OpenAI Codex developed the strong component response, the matching argument and the coupled process. Separate reviews using OpenAI Codex examined the mathematical arguments and computational methods and checked the results. The numerical checks share arithmetic libraries and a computing environment. A separate review using OpenAI Codex contributed the signed moment proof of the moving response. These reviews may share underlying assumptions and sources of error. No independent human mathematical verification is claimed. This preprint has not undergone external human peer review. The proofs have not been formally verified in a proof assistant.
 
 \begin{samepage}
 {\small\noindent Correspondence. \href{mailto:research@lemmarc.org}{research@lemmarc.org}\\

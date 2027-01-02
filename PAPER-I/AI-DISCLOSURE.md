@@ -6,7 +6,7 @@ Lemmarc’s human maintainer directed the research and accepts responsibility fo
 
 ## AI contributions
 
-OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. This revision draws on the verification software and computations of the original preprint.
+OpenAI Codex discovered the principal mathematical results, constructed the proofs, investigated prior work, developed the verification software, performed the computations and drafted and revised the manuscript. An earlier exploratory AI discussion suggested weighting and merging components. This revision draws on the verification software and computations of the original preprint. OpenAI Codex developed the planar constructions and checked small examples by exact enumeration.
 
 ## Review and limitations
 

@@ -1,22 +1,22 @@
 # Reachability Correlations in Random Digraphs
 
-[![Repository version](https://img.shields.io/badge/Version-v2.0.0-blue?style=flat-square)](https://github.com/lemmarc/reachability-correlations/releases/tag/v2.0.0) · [![Academic status](https://img.shields.io/badge/Status-Preprint-grey?style=flat-square)](CITATIONS.md)
+[![Repository version](https://img.shields.io/badge/Version-v3.0.0-blue?style=flat-square)](https://github.com/lemmarc/reachability-correlations/releases/tag/v3.0.0) · [![Academic status](https://img.shields.io/badge/Status-Preprint-grey?style=flat-square)](CITATIONS.md)
 
-If a directed path reaches a relay, does that make a path onward more likely? Take three distinct vertices $a,o,b$ and compare the events that $a$ reaches $o$ and that $o$ reaches $b$. Their covariance measures how much the chance of both exceeds the product of their chances. A shared segment can help both paths. If they need opposite directions on the same edge, one can rule out the other.
+If a message reaches a relay, does that make a path onward more likely? The answer can reverse three times on a large complete graph. On a planar network with at most four neighbors per vertex, it can reverse as many times as we choose.
 
-Start with Paper I for the exact sign changes as edges become more common. Paper II asks what changes when a pair can carry both arcs. Paper III turns from limits to computation. Can one approximate a whole range of graph sizes without solving each size separately?
+**Paper I** explains how competing routes control these reversals. **Paper II** follows the transition from directed to undirected behavior as opposite arrows become more likely to occur together. **Paper III** shows how one calculation can cover many graph sizes.
 
-**Returning readers.** Paper I revises the December 29, 2026 preprint. Papers II and III are new. The [original paper, citations and arithmetic](PAPER-I/PRIOR-ART.md) remain at v1.0.0. Replaying Paper I requires that separate archive.
+**Earlier results.** Blake Stone obtained the exclusive supercritical coefficient, a crossing on that scale and the sparse negative law before our first edition. See [prior work](PAPER-I/PRIOR-ART.md) for the original manuscripts and the distinction between locating a crossing and proving its rank. The complete sign proof still needs the separate v1.0.0 archive.
 
 ## Main Results
 
 ### Paper I
 
-Orient each edge of $G(n,p)$ independently and uniformly. The covariance of successive reachability indicators starts negative and has no interior zero for $n=3,4$, one for $5\le n\le26$ and three for $n\ge27$. All are simple. The second minimum drops below zero between orders 26 and 27. A recursion for marked strong components on finite graphs yields a dependence result on complete graphs. With independent pairs on the complete host, covariance increases strictly as the probability of both arcs rises from zero to the fixed marginal $0<x<1/2$, with strict convexity for $n\ge4$.
+Orient each retained edge independently and uniformly at retention probability $p$. For three distinct labels, consider the covariance of reaching the relay and continuing to the destination. On the complete graph it starts negative and has zero, one or three interior zeros for $n=3,4$, $5\le n\le26$ or $n\ge27$, respectively. All are simple. On a planar series-parallel graph of maximum degree four, one can instead prescribe either initial sign and any finite list of pairwise disjoint open intervals in $(0,1)$. There is exactly one simple zero in each and no further zero for $0<p\le1$.
 
 ### Paper II
 
-Take independent unordered pairs with feasible probabilities. For three distinct vertices, study the covariance $F_n$ of reaching a relay and reaching the destination from it. Give each arc probability $c/n$ and both directions probability $\rho(c/n)^2$. Exclusion ($\rho=0$) recovers the orientation model with edge probability $2c/n$. At $c=1+\lambda n^{-1/3}$ the covariance scaled by $n^{4/3}$ has the same limit for bounded nonnegative $\rho$. The limit’s slope in real $\lambda$ is strictly positive. Above that window, if $s=c-1\to0^+$ and $ns^3\to\infty$, then $n\partial_c F_n\to80/3$ with bounded nonnegative $\rho$ held fixed in differentiation. The leading covariance at fixed $c>1$ depends on reciprocity. For $\rho=0$ there are exactly four simple interior stationary points of the covariance in edge density for all sufficiently large orders. The assertion for every $n\ge26$ remains open.
+Give each direction marginal $c/n$ on independent unordered pairs and write $\alpha$ for the conditional chance of the reverse arrow. For $c=1+\lambda n^{-1/3}$ at fixed real drift, the exclusive covariance limit on the $n^{4/3}$ scale persists exactly when $\alpha\to0$. The leading undirected answer emerges exactly when $n^{1/3}(1-\alpha)\to0$. At a finite limiting scaled gap, directed connections between critical components determine the limit. As the scaled gap diverges, rescaling the set of possible relays recovers the joint first-passage law.
 
 ### Paper III
 

@@ -1,6 +1,6 @@
 # Licensing and Attribution
 
-Lemmarc. *Sign Changes of Reachability Covariance in Random Orientations*, version 2.0.0, January 1, 2027.
+Lemmarc. *Sign Changes of Reachability Covariance in Random Orientations*, version 3.0.0, January 2, 2027.
 
 The original manuscript, scientific summary and their editable sources are publicly available for reading and scholarly reference. This edition grants no additional public reuse license for these materials.
 

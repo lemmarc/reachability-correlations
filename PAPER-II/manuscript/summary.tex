@@ -2,43 +2,43 @@
 \usepackage[letterpaper,margin=1.12in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Reciprocity and Reachability Covariance in Random Digraphs},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 1.0.0}}
+\hypersetup{pdftitle={Reciprocity and Reachability Covariance in Random Digraphs},pdfauthor={Lemmarc},pdfsubject={Scientific summary, version 2.0.0}}
 \pagestyle{empty}
 \raggedbottom
 \setlength{\emergencystretch}{2em}
 \begin{document}
 \noindent{\LARGE Reciprocity and Reachability Covariance\\in Random Digraphs\par}
-\noindent Lemmarc · Scientific summary · Version 1.0.0 · January 1, 2027\par
+\noindent Lemmarc · Scientific summary · Version 2.0.0 · January 2, 2027\par
 \smallskip\hrule\medskip
 
 \paragraph{Question.}
-At a relay $o$ on $n\ge3$ labels, consider the covariance $F_n$ of the indicators of $a\leadsto o$ and $o\leadsto b$ for distinct $a,o,b$. Each unordered pair is independent of the others. Each arc has marginal $x=c/n$ and both directions occur with probability $d=\rho x^2$. Assume $0\le x\le1$ and $(2x-1)_+\le d\le x$. At $\rho=0$ this uniformly orients $G(n,2c/n)$. At $\rho=1$ all arcs are independent. A single search sees the same law in either case. Can two searches distinguish them?
+On $n\ge3$ labels let $F_n$ be the covariance of $a\leadsto o$ and $o\leadsto b$ for distinct $a,o,b$. Unordered pairs are independent. Each arc has marginal $x=c/n$ and both directions occur with probability $d=\rho x^2$. Assume $0\le x\le1$ and $(2x-1)_+\le d\le x$. At $\rho=0$ this uniformly orients $G(n,2c/n)$. At $\rho=1$ all arcs are independent. Can two successive searches distinguish these laws?
 
-\paragraph{A universal response.}
-Write $\lambda=(c-1)n^{1/3}$. Then
+\paragraph{Two boundaries.}
+Write $\ell=n^{1/3}$, $c=1+\lambda/\ell$ with fixed real $\lambda$, and $\alpha=d/x$, the conditional chance of a reverse arc. At fixed $0\le\alpha<1$,
 \[
- n^{4/3} F_n(1+\lambda n^{-1/3},\rho)\longrightarrow H(\lambda)
- \quad\text{locally uniformly on }\mathbb C^2
+ \ell^4 F_n \longrightarrow \frac{H(\lambda)+\alpha m(\lambda)^2}{1-\alpha},
+ \qquad m=\lim\ell^2\Pr(a\leadsto o).
 \]
-for the polynomial extensions, with all fixed mixed derivatives. The limit is entire and $H,H'>0$ on the real line. Given $a\leadsto b$, the number of vertices on the union of terminal walks and the forward size have a common joint limit after division by $n^{1/3}$ and $n^{2/3}$ respectively, at fixed real drift for bounded nonnegative $\rho$. Conditioning further on $a\leadsto o\leadsto b$ weights this law in proportion to its first coordinate. In these limits the probability that the scaled forward size is at most $\delta$ falls from order $\sqrt\delta$ to order $\delta$ as $\delta\downarrow0$ when the relay is required.
+The limiting slope in drift is positive. The exclusive limit $H$ persists exactly when $\alpha\to0$. On connection, the walk set absorbs whole strong components. Its limiting size in units of $\ell$ is multiplied by $1/(1-\alpha)$, jointly with the unchanged forward size in units of $\ell^2$.
 
+When $\ell(1-\alpha)$ has a finite limit, double edges form critical ordinary components. Directed arrows between these weighted components determine the limiting covariance in units of $1/n$. The undirected leading term holds exactly when $\ell(1-\alpha)\to0$. Under a common coupling the successful triple count divided by $n^2$ converges in law as a process on bounded time intervals. If $\ell(1-\alpha)\to\infty$, multiplying the walk mark by $1-\alpha$ restores the directed joint limit.
 \paragraph{Matching slopes.}
 As real $L\to\infty$, $H'(-L)\sim5L^{-6}$ and $H'(L)\to80/3$. For every $s=c-1\to0^+$ with $ns^3\to\infty$,
 \[
  n\partial_c F_n(c,\rho)\to80/3,\qquad n F_n(c,\rho)/s\to80/3
 \]
-uniformly for bounded nonnegative $\rho$, held fixed in the derivative. This moving limit requires a separate estimate on a shrinking complex disk.
+uniformly for bounded nonnegative $\rho$, held fixed in the derivative. 
 
 \paragraph{Where reciprocity enters.}
-For fixed $c>1$ and $\rho\ge0$, let $t=e^{-c(1-t)}$ in $(0,1)$ and $r=1-t$. Then
+Relative to Stone's exclusive coefficient, for $c>1$ and $\rho\ge0$, let $t=e^{-c(1-t)}$ in $(0,1)$ and $r=1-t$. Then
 \[
  n\{F_n(c,\rho)-F_n(c,0)\}\to\rho c^2r^4t^2 .
 \]
-The effects of singleton strong components and two-cycles partially cancel. As $s=c-1\downarrow0$ the limiting correction is $16\rho s^4+O_\rho(s^5)$, while the leading coefficient is linear because a quadratic survival factor multiplies three singular terms.
-
+For every moving sequence above, $n\partial_\rho F_n\sim16s^4$ and $n\partial_c\partial_\rho F_n\sim64s^3$, uniformly for bounded nonnegative $\rho$.
 \paragraph{Consequence and limits.}
-Under exclusion there are eventually exactly four simple interior turns in edge density, successively a minimum, maximum, minimum and maximum. The middle two are the global extrema. The claim for every $n\ge26$ remains open. The argument includes certified integral bounds for the real critical slope.
+Under exclusion there are eventually exactly four simple interior turns in edge density, successively a minimum, maximum, minimum and maximum. The middle two are the global extrema. The claim for every $n\ge26$ remains open. The slope proof uses certified integral bounds.
 
 \medskip
-\noindent See the \href{https://github.com/lemmarc/reachability-correlations/blob/v2.0.0/PAPER-II/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
+\noindent See the \href{https://github.com/lemmarc/reachability-correlations/blob/v3.0.0/PAPER-II/manuscript/manuscript.pdf}{full manuscript} for proofs, references and Contributions and AI use.
 \end{document}
